@@ -1,0 +1,24 @@
+id: memory.remote_access_chain
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Remote access chain: RDP → WinRM → SMB admin share → SSH lateral movement.
+  status: draft
+  rationale: >
+    Multiple ATT&CK techniques chained together indicate a coordinated adversary operation.
+  references:
+    - "MITRE ATT&CK T1021.001 https://attack.mitre.org/techniques/T1021.001/"
+    - "MITRE ATT&CK T1021.006 https://attack.mitre.org/techniques/T1021.006/"
+    - "MITRE ATT&CK T1021.002 https://attack.mitre.org/techniques/T1021.002/"
+    - "MITRE ATT&CK T1021.004 https://attack.mitre.org/techniques/T1021.004/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - {technique: T1021.001, attack_version: "20.0"}
+  - {technique: T1021.006, attack_version: "20.0"}
+  - {technique: T1021.002, attack_version: "20.0"}
+  - {technique: T1021.004, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_chain.yaml]
+  negative: [cases/negative_single.yaml]

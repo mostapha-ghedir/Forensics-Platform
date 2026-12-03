@@ -1,0 +1,33 @@
+id: memory.ssdt_hook_detected
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [ssdt_hook]
+signal:
+  weight: 2.5
+  group: rootkit_kernel_threats
+  baseline_artifact: ssdt_hook
+  confidence: 0.9
+  description: >
+    System Service Descriptor Table (SSDT) hook detected. SSDT hooking is a classic rootkit technique
+    to intercept system calls. Legitimate SSDT modifications are extremely rare on modern Windows
+    (PatchGuard prevents this on 64-bit). Any SSDT hook is highly suspicious.
+  status: experimental
+  rationale: >
+    On 64-bit Windows, PatchGuard (Kernel Patch Protection) prevents SSDT modification.
+    Any SSDT hook indicates either a rootkit, a test-signed driver, or a system with PatchGuard disabled.
+    This is a high-confidence indicator of kernel-level compromise.
+  references:
+    - "Russinovich, Solomon, Ionescu - Windows Internals Part 1, 7th Ed., Ch. 3 (System Service Dispatching)"
+    - "MITRE ATT&CK T1014 (Rootkit), T1068 (Exploitation for Privilege Escalation)"
+    - "https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/kernel-patch-protection"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1014
+    attack_version: "20.0"
+  - technique: T1068
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_ssdt_hook.yaml]
+  negative: [cases/negative_clean_ssdt.yaml]

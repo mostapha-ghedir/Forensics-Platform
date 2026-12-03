@@ -1,0 +1,25 @@
+id: memory.web_session_cookie_theft
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: ['process']
+signal:
+  weight: 2.4
+  group: credential_access_artifacts
+  baseline_artifact: process
+  confidence: 0.75
+  description: >
+    Detection of web session cookie theft (T1550.004): cookie exfiltration patterns.
+  status: experimental
+  rationale: >
+    Stolen session cookies allow adversaries to bypass authentication and MFA.
+  references:
+    - "MITRE ATT&CK T1550.004 https://attack.mitre.org/techniques/T1550.004/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1550.004
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_cookie_steal.yaml]
+  negative: [cases/negative_clean.yaml]

@@ -1,0 +1,13 @@
+id: memory.injection_candidate
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Possible code injection. Malfind or RWX region detected. Corroborate with thread/handle signals.
+    Conservative weight; malfind can flag JIT/packed software.
+  status: draft
+attack:
+  - {technique: T1055, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_malfind.yaml]
+  negative: [cases/negative_clean.yaml]

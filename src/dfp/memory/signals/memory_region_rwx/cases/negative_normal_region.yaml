@@ -1,0 +1,6 @@
+description: normal RX memory region (no write)
+artifacts:
+  memory_region:
+    - {owner_pid: 23001, start_addr: 0x20000000, end_addr: 0x20001000, protection: "PAGE_EXECUTE_READ", is_private: true, mapped_file: ""}
+expect:
+  any_hits: false

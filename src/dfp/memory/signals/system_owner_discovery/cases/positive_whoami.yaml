@@ -1,0 +1,6 @@
+description: whoami user discovery
+artifacts:
+  process:
+    - {pid: 43000, ppid: 1234, name: 'cmd.exe', create_time: '2026-01-01T12:00:00Z', eprocess_addr: 430000, cmdline: 'whoami /groups', image_path: 'C:\\Windows\\System32\\cmd.exe'}
+expect:
+  any_hits: true

@@ -1,0 +1,6 @@
+description: localhost connection, no external exfiltration
+artifacts:
+  connection:
+    - {owner_pid: 7001, protocol: "TCPv4", local_addr: "127.0.0.1", local_port: 49205, remote_addr: "127.0.0.1", remote_port: 8080, state: "ESTABLISHED"}
+expect:
+  any_hits: false

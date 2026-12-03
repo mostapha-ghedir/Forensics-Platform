@@ -1,0 +1,27 @@
+id: memory.yara_scan_hit
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [scan_hit]
+signal:
+  weight: 2.5
+  group: scan_artifacts
+  baseline_artifact: scan_hit
+  confidence: 0.8
+  description: >
+    Detection of YARA scan hits (T1027): YARA rules matched known malware
+    signatures or suspicious patterns in memory.
+  status: experimental
+  rationale: >
+    YARA hits provide direct evidence of known malware or suspicious code
+    patterns present in memory.
+  references:
+    - "MITRE ATT&CK T1027 (Obfuscated Files or Information) https://attack.mitre.org/techniques/T1027/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1027
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_yara_hit.yaml]
+  negative: [cases/negative_no_yara.yaml]

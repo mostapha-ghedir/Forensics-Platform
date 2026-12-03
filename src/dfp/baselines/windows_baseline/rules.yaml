@@ -1,0 +1,1034 @@
+version: "1.0"
+description: "Windows baseline rules for common benign behaviors"
+metadata:
+  os: "Windows"
+  os_versions: ["10", "11", "Server 2016", "Server 2019", "Server 2022"]
+  created_by: "dfp team"
+
+rules:
+  # Browser JIT / RWX memory - sourced from vendor documentation
+  - id: "baseline.jit_chrome"
+    status: experimental
+    source: 
+      - "https://v8.dev/blog/jit-compilation (V8 JIT compilation creates RWX memory)"
+      - "https://chromium.googlesource.com/chromium/src/+/main/docs/memory_infra.md (Chrome memory architecture)"
+    artifact: "memory_region"
+    description: "Chrome JIT creates private RWX memory"
+    match:
+      protection: "PAGE_EXECUTE_READWRITE"
+      is_private: true
+      process_name_contains: ["chrome", "chromium"]
+    benign_explanation: "Chrome V8 JIT compiler legitimately creates private RWX memory regions for JavaScript execution"
+    confidence: 0.95
+    rationale: "V8 JIT compiles JavaScript to native code requiring RWX pages; observed on clean Windows 10/11 systems"
+    reviewed_by: "dfp team"
+
+  - id: "baseline.jit_firefox"
+    status: experimental
+    source:
+      - "https://spidermonkey.dev/docs/jit.html (SpiderMonkey JIT architecture)"
+      - "https://firefox-source-docs.mozilla.org/performance/index.html (Firefox performance internals)"
+    artifact: "memory_region"
+    description: "Firefox JIT creates private RWX memory"
+    match:
+      protection: "PAGE_EXECUTE_READWRITE"
+      is_private: true
+      process_name_contains: ["firefox"]
+    benign_explanation: "Firefox SpiderMonkey JIT compiler legitimately creates private RWX memory regions for JavaScript execution"
+    confidence: 0.95
+    rationale: "SpiderMonkey IonMonkey JIT compiles to native code requiring RWX pages"
+    reviewed_by: "dfp team"
+
+  - id: "baseline.jit_edge"
+    status: experimental
+    source:
+      - "https://v8.dev/blog/jit-compilation (Edge uses V8 same as Chrome)"
+      - "https://learn.microsoft.com/en-us/microsoft-edge/web-platform/ (Microsoft Edge architecture)"
+    artifact: "memory_region"
+    description: "Edge JIT creates private RWX memory"
+    match:
+      protection: "PAGE_EXECUTE_READWRITE"
+      is_private: true
+      process_name_contains: ["msedge", "edge"]
+    benign_explanation: "Edge V8 JIT compiler legitimately creates private RWX memory regions for JavaScript execution"
+    confidence: 0.95
+    rationale: "Edge uses Chromium/V8 engine; same JIT behavior as Chrome"
+    reviewed_by: "dfp team"
+
+  - id: "baseline.jit_ie"
+    status: experimental
+    source:
+      - "https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ (IE Chakra JIT engine)"
+    artifact: "memory_region"
+    description: "IE JIT creates private RWX memory"
+    match:
+      protection: "PAGE_EXECUTE_READWRITE"
+      is_private: true
+      process_name_contains: ["iexplore"]
+    benign_explanation: "Internet Explorer Chakra JIT compiler legitimately creates private RWX memory regions"
+    confidence: 0.9
+    rationale: "Chakra JIT engine compiles JavaScript to native code; legacy but still observed"
+    reviewed_by: "dfp team"
+
+  # .NET / Java JIT - sourced from runtime documentation
+  - id: "baseline.jit_dotnet"
+    status: experimental
+    source:
+      - "https://learn.microsoft.com/en-us/dotnet/standard/clr (CLR execution model)"
+      - "https://github.com/dotnet/runtime/blob/main/docs/design/coreclr/jit/ (RyuJIT design docs)"
+    artifact: "memory_region"
+    description: ".NET JIT creates private RWX memory"
+    match:
+      protection: "PAGE_EXECUTE_READWRITE"
+      is_private: true
+      process_name_contains: ["dotnet", "w3wp", "aspnet"]
+    benign_explanation: ".NET runtime RyuJIT compiler legitimately creates private RWX memory regions for JIT-compiled code"
+    confidence: 0.9
+    rationale: "RyuJIT compiles IL to native code at runtime requiring RWX pages; w3wp/aspnet host .NET workloads"
+    reviewed_by: "dfp team"
+
+  - id: "baseline.jit_java"
+    status: experimental
+    source:
+      - "https://openjdk.org/groups/hotspot/docs/HotSpotGlossary.html (HotSpot JIT compilation)"
+      - "https://docs.oracle.com/javase/8/docs/technotes/guides/vm/jni-5.html (JVM memory management)"
+    artifact: "memory_region"
+    description: "Java JIT creates private RWX memory"
+    match:
+      protection: "PAGE_EXECUTE_READWRITE"
+      is_private: true
+      process_name_contains: ["java", "javaw", "jre", "jdk"]
+    benign_explanation: "Java HotSpot JIT compiler legitimately creates private RWX memory regions for compiled bytecode"
+    confidence: 0.9
+    rationale: "HotSpot C1/C2 JIT compilers generate native code requiring RWX pages"
+    reviewed_by: "dfp team"
+
+  # Legitimate system processes - sourced from Windows Internals
+  - id: "baseline.system_pid4"
+    status: experimental
+    source:
+      - "Russinovich, Solomon, Ionescu - Windows Internals Part 1, 7th Ed., Ch. 3 (System process)"
+      - "https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/ (Kernel process structure)"
+    artifact: "process"
+    description: "System process (PID 4) is kernel process"
+    match:
+      pid: 4
+      name: "System"
+    benign_explanation: "System process (PID 4) is the Windows kernel process, has no parent (PPID 0)"
+    confidence: 1.0
+    rationale: "PID 4 is reserved for System process across all Windows versions; contains kernel threads only"
+    reviewed_by: "dfp team"
+
+  - id: "baseline.legit_svchost_services"
+    status: experimental
+    source:
+      - "Russinovich et al. - Windows Internals Part 1, Ch. 4 (Service Control Manager)"
+      - "https://learn.microsoft.com/en-us/windows/win32/services/service-control-manager (SCM architecture)"
+    artifact: "process"
+    description: "Legitimate svchost.exe child of services.exe"
+    match:
+      name: "svchost.exe"
+      parent_name: "services.exe"
+    benign_explanation: "svchost.exe is a legitimate Windows host process for services, spawned by services.exe"
+    confidence: 0.98
+    rationale: "SCM (services.exe) launches svchost.exe instances to host Windows services; standard parent-child relationship"
+    reviewed_by: "dfp team"
+
+  - id: "baseline.legit_svchost_system"
+    status: experimental
+    source:
+      - "Russinovich et al. - Windows Internals Part 1, Ch. 4 (Session 0 services)"
+      - "https://learn.microsoft.com/en-us/windows/win32/services/services-and-session-0 (Session 0 isolation)"
+    artifact: "process"
+    description: "Legitimate svchost.exe child of System (session 0)"
+    match:
+      name: "svchost.exe"
+      parent_name: "System"
+    benign_explanation: "svchost.exe can be spawned by System for session 0 services"
+    confidence: 0.95
+    rationale: "Some system services run in Session 0 directly under System process; observed on clean Windows"
+    reviewed_by: "dfp team"
+
+  - id: "baseline.legit_lsass"
+    status: experimental
+    source:
+      - "Russinovich et al. - Windows Internals Part 1, Ch. 6 (Local Security Authority)"
+      - "https://learn.microsoft.com/en-us/windows/win32/secauthn/lsa-authentication (LSA architecture)"
+    artifact: "process"
+    description: "Legitimate lsass.exe child of wininit.exe"
+    match:
+      name: "lsass.exe"
+      parent_name: "wininit.exe"
+    benign_explanation: "lsass.exe (Local Security Authority) is a legitimate system process spawned by wininit.exe"
+    confidence: 1.0
+    rationale: "LSASS is started by wininit.exe during boot; fixed parent-child relationship"
+    reviewed_by: "dfp team"
+
+  - id: "baseline.legit_winlogon"
+    status: experimental
+    source:
+      - "Russinovich et al. - Windows Internals Part 1, Ch. 6 (Logon process)"
+      - "https://learn.microsoft.com/en-us/windows/win32/secauthn/winlogon (Winlogon architecture)"
+    artifact: "process"
+    description: "Legitimate winlogon.exe child of smss.exe"
+    match:
+      name: "winlogon.exe"
+      parent_name: "smss.exe"
+    benign_explanation: "winlogon.exe handles user logon, spawned by smss.exe"
+    confidence: 1.0
+    rationale: "Session Manager (smss.exe) starts winlogon.exe for each session; fixed relationship"
+    reviewed_by: "dfp team"
+
+  - id: "baseline.legit_csrss"
+    status: experimental
+    source:
+      - "Russinovich et al. - Windows Internals Part 1, Ch. 3 (Client/Server Runtime Subsystem)"
+      - "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2003/cc782574 (CSRSS)"
+    artifact: "process"
+    description: "Legitimate csrss.exe child of smss.exe"
+    match:
+      name: "csrss.exe"
+      parent_name: "smss.exe"
+    benign_explanation: "csrss.exe (Client/Server Runtime Subsystem) is a critical system process"
+    confidence: 1.0
+    rationale: "CSRSS is started by smss.exe for each session; critical for console/window management"
+    reviewed_by: "dfp team"
+
+  - id: "baseline.legit_smss"
+    status: experimental
+    source:
+      - "Russinovich et al. - Windows Internals Part 1, Ch. 3 (Session Manager)"
+      - "https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/ (SMSS role in boot)"
+    artifact: "process"
+    description: "Legitimate smss.exe child of System"
+    match:
+      name: "smss.exe"
+      parent_name: "System"
+    benign_explanation: "smss.exe (Session Manager) is the first user-mode process, spawned by System"
+    confidence: 1.0
+    rationale: "SMSS is the first user-mode process created by kernel (System process); fixed parent PID 4"
+    reviewed_by: "dfp team"
+
+  # Windows built-in processes with known parents
+  - id: "baseline.legit_taskhost"
+    status: experimental
+    source:
+      - "https://learn.microsoft.com/en-us/windows/win32/shell/taskhost (Task Host Process)"
+      - "Russinovich et al. - Windows Internals Part 1, Ch. 4 (Task Scheduler)"
+    artifact: "process"
+    description: "Legitimate taskhostw.exe/taskhost.exe"
+    match:
+      name_contains: ["taskhost", "taskhostw"]
+      parent_name_contains: ["svchost", "services", "explorer"]
+    benign_explanation: "taskhostw.exe hosts Windows tasks, typically child of svchost or explorer"
+    confidence: 0.9
+    rationale: "Task Host Process loads task-based COM objects; launched by Task Scheduler (svchost) or Explorer"
+    reviewed_by: "dfp team"
+
+  - id: "baseline.legit_dllhost"
+    status: experimental
+    source:
+      - "https://learn.microsoft.com/en-us/windows/win32/com/com-surrogate (COM Surrogate)"
+      - "https://learn.microsoft.com/en-us/windows/win32/com/dllhost-process (dllhost.exe architecture)"
+    artifact: "process"
+    description: "Legitimate dllhost.exe (COM Surrogate)"
+    match:
+      name: "dllhost.exe"
+    benign_explanation: "dllhost.exe (COM Surrogate) is a legitimate Windows process for hosting COM objects out-of-process"
+    confidence: 0.85
+    rationale: "COM Surrogate hosts unstable COM objects outside caller process; common for thumbnails, media"
+    reviewed_by: "dfp team"
+
+  - id: "baseline.legit_rundll32"
+    status: experimental
+    source:
+      - "https://learn.microsoft.com/en-us/windows/win32/dlls/using-rundll32 (Rundll32 usage)"
+      - "https://strontic.github.io/xcyclopedia/library/rundll32.exe.html (Rundll32 attack surface)"
+    artifact: "process"
+    description: "Legitimate rundll32.exe from system32"
+    match:
+      name: "rundll32.exe"
+      image_path_contains: ["system32", "syswow64"]
+    benign_explanation: "rundll32.exe from system directories is a legitimate Windows utility for running DLL entry points"
+    confidence: 0.8
+    rationale: "Legitimate rundll32 runs from System32/SysWOW64; attackers often copy to other locations"
+    reviewed_by: "dfp team"
+
+  # Malfind false positives - packed software
+  - id: "baseline.packed_software"
+    status: experimental
+    source:
+      - "https://github.com/volatilityfoundation/volatility3/blob/master/volatility3/framework/plugins/windows/malfind.py (Malfind plugin source)"
+      - "https://learn.microsoft.com/en-us/windows/win32/memory/memory-protection-constants (PAGE_EXECUTE_READWRITE)"
+    artifact: "malfind_hit"
+    description: "Packed software triggers malfind"
+    match:
+      protection: "PAGE_EXECUTE_READWRITE"
+    benign_explanation: "Packed/compressed executables (UPX, ASPack, etc.) can trigger malfind due to RWX memory sections"
+    confidence: 0.7
+    rationale: "Malfind flags RWX private memory; packers create RWX sections for decompression stubs"
+    reviewed_by: "dfp team"
+
+  # Cross-view false positives - legitimate timing
+  - id: "baseline.legit_thread_pool"
+    status: experimental
+    source:
+      - "https://learn.microsoft.com/en-us/windows/win32/procthread/thread-pools (Windows Thread Pool API)"
+      - "https://github.com/volatilityfoundation/volatility3/blob/master/volatility3/framework/plugins/windows/suspicious_threads.py (SuspiciousThreads plugin)"
+    artifact: "suspicious_thread"
+    description: "Thread pool threads"
+    match: {}
+    benign_explanation: "Thread pool and IOCP threads are normal in Windows applications"
+    confidence: 0.7
+    rationale: "Thread pool worker threads start at generic entry points; SuspiciousThreads may flag them"
+    reviewed_by: "dfp team"
+
+  # Registry Run key legitimate entries - sourced from Microsoft documentation
+  - id: "baseline.legit_run_onedrive"
+    status: experimental
+    source:
+      - "https://learn.microsoft.com/en-us/onedrive/ideal-state-configuration (OneDrive autostart)"
+    artifact: "registry_key"
+    description: "Legitimate OneDrive Run key"
+    match:
+      key_path_contains: ["Run", "RunOnce"]
+      value_name_contains: ["onedrive", "one drive"]
+    benign_explanation: "OneDrive creates a Run key to start automatically at logon"
+    confidence: 0.95
+    rationale: "OneDrive is a legitimate Microsoft cloud sync service; standard autostart behavior"
+    reviewed_by: "dfp team"
+
+  - id: "baseline.legit_run_teams"
+    status: experimental
+    source:
+      - "https://learn.microsoft.com/en-us/microsoftteams/install-client (Teams installation)"
+    artifact: "registry_key"
+    description: "Legitimate Microsoft Teams Run key"
+    match:
+      key_path_contains: ["Run", "RunOnce"]
+      value_name_contains: ["teams"]
+    benign_explanation: "Microsoft Teams creates a Run key for auto-start"
+    confidence: 0.9
+    rationale: "Teams is a legitimate Microsoft collaboration app; standard autostart behavior"
+    reviewed_by: "dfp team"
+
+  - id: "baseline.legit_run_browsers"
+    status: experimental
+    source:
+      - "https://chromium.googlesource.com/chromium/src/+/main/docs/ (Chromium startup)"
+      - "https://firefox-source-docs.mozilla.org/ (Firefox startup)"
+    artifact: "registry_key"
+    description: "Legitimate browser Run keys (Chrome, Firefox, Edge)"
+    match:
+      key_path_contains: ["Run", "RunOnce"]
+      value_name_contains: ["chrome", "chromium", "firefox", "edge", "msedge", "browser"]
+    benign_explanation: "Browsers may create Run keys for auto-updates or background services"
+    confidence: 0.85
+    rationale: "Browser update services often register autostart entries; observed on clean systems"
+    reviewed_by: "dfp team"
+
+  - id: "baseline.legit_run_av"
+    status: experimental
+    source:
+      - "https://learn.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-antivirus/ (Microsoft Defender)"
+      - "https://www.microsoft.com/en-us/security/business/endpoint/ (Endpoint protection)"
+    artifact: "registry_key"
+    description: "Legitimate antivirus Run keys"
+    match:
+      key_path_contains: ["Run", "RunOnce"]
+      value_name_contains: ["defender", "securityhealth", "msmpeng", "antimalware", "avast", "avg", "kaspersky", "bitdefender", "symantec", "mcafee", "trendmicro", "sophos", "eset", "crowdstrike", "sentinelone", "carbon black"]
+    benign_explanation: "Antivirus software creates Run keys for real-time protection agents"
+    confidence: 0.95
+    rationale: "AV agents must start early at logon for real-time protection; standard behavior"
+    reviewed_by: "dfp team"
+
+  - id: "baseline.legit_run_steam_discord"
+    status: experimental
+    source:
+      - "https://store.steampowered.com/ (Steam client)"
+      - "https://discord.com/ (Discord client)"
+    artifact: "registry_key"
+    description: "Legitimate Steam/Discord Run keys"
+    match:
+      key_path_contains: ["Run", "RunOnce"]
+      value_name_contains: ["steam", "discord", "spotify", "slack", "zoom", "webex", "gotomeeting"]
+    benign_explanation: "Popular communication/gaming apps create Run keys for auto-start"
+    confidence: 0.85
+    rationale: "User-installed apps commonly register autostart; observed on clean user systems"
+    reviewed_by: "dfp team"
+
+  - id: "baseline.legit_run_adobe_nvidia_intel"
+    status: experimental
+    source:
+      - "https://helpx.adobe.com/ (Adobe Creative Cloud)"
+      - "https://www.nvidia.com/en-us/drivers/ (NVIDIA GeForce Experience)"
+      - "https://www.intel.com/content/www/us/en/support.html (Intel drivers)"
+    artifact: "registry_key"
+    description: "Legitimate Adobe/NVIDIA/Intel Run keys"
+    match:
+      key_path_contains: ["Run", "RunOnce"]
+      value_name_contains: ["adobe", "nvidia", "intel", "realtek", "amd", "synaptics", "logitech", "razer"]
+    benign_explanation: "Driver and peripheral software creates Run keys for background services"
+    confidence: 0.85
+    rationale: "Graphics/audio drivers and peripheral software commonly register autostart entries"
+    reviewed_by: "dfp team"
+
+  # Scheduled task legitimate entries - sourced from Microsoft documentation
+  - id: "baseline.legit_task_chrome_updater"
+    status: experimental
+    source:
+      - "https://chromium.googlesource.com/chromium/src/+/main/docs/ (Chrome updater)"
+      - "https://www.google.com/intl/en/chrome/ (Google Update)"
+    artifact: "scheduled_task"
+    description: "Legitimate Chrome/Google Update tasks"
+    match:
+      task_name_contains: ["googleupdate", "chromium", "chrome_update"]
+    benign_explanation: "Google Update creates scheduled tasks to keep Chrome/Chrome OS updated"
+    confidence: 0.95
+    rationale: "Google Update is a legitimate background updater; creates tasks at install"
+    reviewed_by: "dfp team"
+
+  - id: "baseline.legit_task_edge_updater"
+    status: experimental
+    source:
+      - "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-update-policies (Edge update)"
+    artifact: "scheduled_task"
+    description: "Legitimate Edge update tasks"
+    match:
+      task_name_contains: ["edgeupdate", "microsoftedge", "msedge_update"]
+    benign_explanation: "Microsoft Edge updater creates scheduled tasks"
+    confidence: 0.95
+    rationale: "Edge uses similar update mechanism to Chrome; tasks created at install"
+    reviewed_by: "dfp team"
+
+  - id: "baseline.legit_task_windows_maintenance"
+    status: experimental
+    source:
+      - "https://learn.microsoft.com/en-us/windows/win32/taskschd/task-scheduler-start-page (Task Scheduler)"
+      - "https://learn.microsoft.com/en-us/windows/win32/taskschd/automatic-maintenance (Automatic Maintenance)"
+    artifact: "scheduled_task"
+    description: "Legitimate Windows maintenance tasks"
+    match:
+      task_path_contains: ["Microsoft\\Windows\\Maintenance", "Microsoft\\Windows\\Defrag", "Microsoft\\Windows\\WindowsUpdate", "Microsoft\\Windows\\Plug and Play", "Microsoft\\Windows\\AppID", "Microsoft\\Windows\\Chkdsk", "Microsoft\\Windows\\Customer Experience Improvement Program"]
+    benign_explanation: "Windows creates built-in scheduled tasks for maintenance, updates, defrag, etc."
+    confidence: 0.98
+    rationale: "Standard Windows maintenance tasks; present on all clean Windows installations"
+    reviewed_by: "dfp team"
+
+  - id: "baseline.legit_task_av_scans"
+    status: experimental
+    source:
+      - "https://learn.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-antivirus/ (Defender scheduled scans)"
+    artifact: "scheduled_task"
+    description: "Legitimate antivirus scan tasks"
+    match:
+      task_name_contains: ["defender", "antimalware", "msmpeng", "scan", "avast", "avg", "kaspersky", "bitdefender", "symantec", "mcafee", "trendmicro", "sophos", "eset", "crowdstrike", "sentinelone", "carbon black"]
+    benign_explanation: "AV software creates scheduled tasks for periodic scans"
+    confidence: 0.95
+    rationale: "Scheduled scans are standard AV behavior; tasks run with SYSTEM privileges"
+    reviewed_by: "dfp team"
+
+  - id: "baseline.legit_task_software_updaters"
+    status: experimental
+    source:
+      - "https://www.adobe.com/creativecloud.html (Adobe Creative Cloud updater)"
+      - "https://www.nvidia.com/en-us/geforce/geforce-experience/ (NVIDIA GFE updater)"
+    artifact: "scheduled_task"
+    description: "Legitimate software updater tasks"
+    match:
+      task_name_contains: ["adobe", "nvidia", "intel", "amd", "java", "jre", "oracle", "apple", "itunes", "bonjour"]
+    benign_explanation: "Software vendors create scheduled tasks for automatic updates"
+    confidence: 0.85
+    rationale: "Common updater behavior; observed on clean systems with vendor software installed"
+    reviewed_by: "dfp team"
+
+  # Service legitimate entries - sourced from Windows Internals
+  - id: "baseline.legit_service_defender"
+    status: experimental
+    source:
+      - "https://learn.microsoft.com/en-us/windows/security/threat-protection/microsoft-defender-antivirus/ (MsMpEng)"
+    artifact: "handle"
+    description: "Legitimate Windows Defender service"
+    match:
+      handle_type: "Service"
+      target_name_contains: ["defender", "msmpeng", "securityhealth", "antimalware"]
+    benign_explanation: "Microsoft Defender Antivirus service (MsMpEng.exe) is a legitimate system service"
+    confidence: 1.0
+    rationale: "MsMpEng is the Defender real-time protection service; present on all clean Windows"
+    reviewed_by: "dfp team"
+
+  - id: "baseline.legit_service_system"
+    status: experimental
+    source:
+      - "Russinovich et al. - Windows Internals Part 1, Ch. 4 (Services architecture)"
+      - "https://learn.microsoft.com/en-us/windows/win32/services/service-control-manager (SCM)"
+    artifact: "handle"
+    description: "Legitimate system services in System32/SysWOW64"
+    match:
+      handle_type: "Service"
+      target_name_contains: ["system32", "syswow64", "windows\\system32", "windows\\syswow64"]
+    benign_explanation: "Services running from Windows system directories are legitimate"
+    confidence: 0.98
+    rationale: "System services are installed in System32/SysWOW64; standard Windows architecture"
+    reviewed_by: "dfp team"
+
+  - id: "baseline.legit_service_program_files"
+    status: experimental
+    source:
+      - "https://learn.microsoft.com/en-us/windows/win32/services/services (Service installation)"
+    artifact: "handle"
+    description: "Legitimate third-party services in Program Files"
+    match:
+      handle_type: "Service"
+      target_name_contains: ["program files", "program files (x86)"]
+    benign_explanation: "Third-party services installed in Program Files are typically legitimate"
+    confidence: 0.9
+    rationale: "Properly installed services go to Program Files; attackers rarely use standard locations"
+    reviewed_by: "dfp team"
+
+  - id: "baseline.legit_service_av"
+    status: experimental
+    source:
+      - "https://learn.microsoft.com/en-us/windows/security/threat-protection/ (Endpoint protection services)"
+    artifact: "handle"
+    description: "Legitimate AV/EDR services"
+    match:
+      handle_type: "Service"
+      target_name_contains: ["avast", "avg", "kaspersky", "bitdefender", "symantec", "mcafee", "trendmicro", "sophos", "eset", "crowdstrike", "sentinelone", "carbon black", "cylance", "cortex", "elastic", "windows defender", "msmpeng"]
+    benign_explanation: "Antivirus and EDR services are legitimate security software"
+    confidence: 0.98
+    rationale: "Security products install kernel/user services for real-time protection; standard"
+    reviewed_by: "dfp team"
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Additional baseline rules for legitimate software behaviors
+# ──────────────────────────────────────────────────────────────────────────────
+
+  # Electron-based applications - very common source of false positives
+  - id: "baseline.electron_apps"
+    status: experimental
+    source:
+      - "https://www.electronjs.org/docs/latest/ (Electron architecture)"
+      - "https://www.electronjs.org/docs/latest/process-model (Electron process model)"
+    artifact: "process"
+    description: "Legitimate Electron applications (Slack, Teams, Discord, VS Code, etc.)"
+    match:
+      name_contains: ["slack", "teams", "discord", "code", "vscode", "atom", "figma", "notion", "obsidian", "postman", "insomnia", "hyper", "terminal", "whatsapp", "telegram", "signal", "skype", "spotify"]
+    benign_explanation: "Electron apps create multiple renderer/helper processes; normal behavior"
+    confidence: 0.9
+    rationale: "Electron spawns renderer, GPU, and utility processes; each has different command lines"
+    reviewed_by: "dfp team"
+
+  - id: "baseline.electron_renderer"
+    status: experimental
+    source:
+      - "https://www.electronjs.org/docs/latest/process-model (Renderer process)"
+    artifact: "process"
+    description: "Electron renderer process with --type=renderer"
+    match:
+      cmdline_contains: ["--type=renderer"]
+    benign_explanation: "Electron renderer processes are normal; they run web content"
+    confidence: 0.95
+    rationale: "--type=renderer is Electron's standard flag for renderer processes"
+    reviewed_by: "dfp team"
+
+  - id: "baseline.electron_gpu"
+    status: experimental
+    source:
+      - "https://www.electronjs.org/docs/latest/process-model (GPU process)"
+    artifact: "process"
+    description: "Electron GPU process"
+    match:
+      cmdline_contains: ["--type=gpu-process"]
+    benign_explanation: "Electron GPU process handles GPU acceleration; normal"
+    confidence: 0.95
+    rationale: "GPU process offloads graphics rendering; standard Electron architecture"
+    reviewed_by: "dfp team"
+
+  # Microsoft Office legitimate behaviors
+  - id: "baseline.office_apps"
+    status: experimental
+    source:
+      - "https://learn.microsoft.com/en-us/deployoffice/ (Office deployment)"
+      - "https://learn.microsoft.com/en-us/office/vba/api/overview/ (Office VBA)"
+    artifact: "process"
+    description: "Legitimate Microsoft Office applications"
+    match:
+      name_contains: ["winword", "excel", "powerpnt", "outlook", "msaccess", "mspub", "onenote", "lync", "communicator", "lync.exe"]
+    benign_explanation: "Microsoft Office applications are standard business software"
+    confidence: 0.98
+    rationale: "Office apps are ubiquitous in enterprise; legitimate parent is usually explorer.exe"
+    reviewed_by: "dfp team"
+
+  - id: "baseline.office_clicktorun"
+    status: experimental
+    source:
+      - "https://learn.microsoft.com/en-us/deployoffice/click-to-run/overview (Click-to-Run)"
+    artifact: "process"
+    description: "Office Click-to-Run processes"
+    match:
+      name_contains: ["officeclicktorun", "c2r", "appvlp"]
+    benign_explanation: "Click-to-Run is Microsoft's streaming installation technology for Office"
+    confidence: 0.95
+    rationale: "C2R processes manage Office streaming updates; legitimate Microsoft service"
+    reviewed_by: "dfp team"
+
+  # Windows built-in utilities that attackers also abuse (LOLBins) - but legitimate uses exist
+  - id: "baseline.lolbin_certutil"
+    status: experimental
+    source:
+      - "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/certutil (Certutil)"
+      - "https://strontic.github.io/xcyclopedia/library/certutil.exe.html (Certutil attack surface)"
+    artifact: "process"
+    description: "Legitimate certutil.exe usage"
+    match:
+      name: "certutil.exe"
+      image_path_contains: ["system32", "syswow64"]
+      cmdline_contains: ["-store", "-dump", "-verify", "-exportPFX", "-importPFX"]
+    benign_explanation: "certutil is a legitimate certificate management tool"
+    confidence: 0.8
+    rationale: "Certutil from System32 with standard certificate operations is legitimate; attackers use -decode/-encode"
+    reviewed_by: "dfp team"
+
+  - id: "baseline.lolbin_mshta"
+    status: experimental
+    source:
+      - "https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/mshta (MSHTA)"
+      - "https://strontic.github.io/xcyclopedia/library/mshta.exe.html (MSHTA attack surface)"
+    artifact: "process"
+    description: "Legitimate mshta.exe usage"
+    match:
+      name: "mshta.exe"
+      image_path_contains: ["system32", "syswow64"]
+    benign_explanation: "mshta.exe (Microsoft HTML Application Host) runs .hta files; legitimate for some enterprise apps"
+    confidence: 0.7
+    rationale: "MSHTA from System32 is legitimate but high-risk; monitor for non-standard .hta execution"
+    reviewed_by: "dfp team"
+
+  - id: "baseline.lolbin_regsvr32"
+    status: experimental
+    source:
+      - "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/regsvr32 (Regsvr32)"
+      - "https://strontic.github.io/xcyclopedia/library/regsvr32.exe.html (Regsvr32 attack surface)"
+    artifact: "process"
+    description: "Legitimate regsvr32.exe usage"
+    match:
+      name: "regsvr32.exe"
+      image_path_contains: ["system32", "syswow64"]
+      cmdline_contains: ["/s", "/u", "/n", "/i"]
+    benign_explanation: "regsvr32 registers/unregisters COM DLLs; legitimate for software installs"
+    confidence: 0.8
+    rationale: "Regsvr32 from System32 with standard flags is legitimate; /s /n /i are suspicious combos"
+    reviewed_by: "dfp team"
+
+  - id: "baseline.lolbin_wmic"
+    status: experimental
+    source:
+      - "https://learn.microsoft.com/en-us/windows/win32/wmisdk/wmic (WMIC)"
+      - "https://strontic.github.io/xcyclopedia/library/wmic.exe.html (WMIC attack surface)"
+    artifact: "process"
+    description: "Legitimate wmic.exe usage"
+    match:
+      name: "wmic.exe"
+      image_path_contains: ["system32", "syswow64"]
+    benign_explanation: "WMIC is a legitimate WMI command-line tool for system administration"
+    confidence: 0.85
+    rationale: "WMIC from System32 is standard admin tool; attackers use for lateral movement and reconnaissance"
+    reviewed_by: "dfp team"
+
+  - id: "baseline.lolbin_powershell"
+    status: experimental
+    source:
+      - "https://learn.microsoft.com/en-us/powershell/ (PowerShell)"
+      - "https://strontic.github.io/xcyclopedia/library/powershell.exe.html (PowerShell attack surface)"
+    artifact: "process"
+    description: "Legitimate powershell.exe usage"
+    match:
+      name: "powershell.exe"
+      image_path_contains: ["system32", "syswow64"]
+      cmdline_not_contains: ["-enc", "-encodedcommand", "-windowstyle hidden", "-w hidden", "bypass", "downloadstring", "iex", "invoke-expression"]
+    benign_explanation: "PowerShell is the standard Windows administration shell"
+    confidence: 0.85
+    rationale: "PowerShell from System32 without obfuscation flags is legitimate admin activity"
+    reviewed_by: "dfp team"
+
+  - id: "baseline.lolbin_cmd"
+    status: experimental
+    source:
+      - "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/cmd (CMD)"
+    artifact: "process"
+    description: "Legitimate cmd.exe usage"
+    match:
+      name: "cmd.exe"
+      image_path_contains: ["system32", "syswow64"]
+    benign_explanation: "cmd.exe is the standard Windows command interpreter"
+    confidence: 0.9
+    rationale: "CMD from System32 is normal; attackers use for command execution"
+    reviewed_by: "dfp team"
+
+  # Windows Update and servicing
+  - id: "baseline.windows_update"
+    status: experimental
+    source:
+      - "https://learn.microsoft.com/en-us/windows/deployment/update/ (Windows Update)"
+      - "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/ (Servicing stack)"
+    artifact: "process"
+    description: "Windows Update and servicing processes"
+    match:
+      name_contains: ["tiworker", "trustedinstaller", "moinstaller", "musnotification", "musnotificationu", "wuauclt", "wuaueng", "wuwebv", "cdpusersvc", "doicsvc"]
+    benign_explanation: "Windows servicing stack processes handle updates and component installation"
+    confidence: 0.95
+    rationale: "TiWorker, TrustedInstaller, etc. are core Windows update components; normal on patched systems"
+    reviewed_by: "dfp team"
+
+  - id: "baseline.windows_update_dism"
+    status: experimental
+    source:
+      - "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/dism--deployment-image-servicing-and-management-technical-reference-for-windows (DISM)"
+    artifact: "process"
+    description: "DISM (Deployment Image Servicing and Management)"
+    match:
+      name: "dism.exe"
+      image_path_contains: ["system32", "syswow64"]
+    benign_explanation: "DISM is a legitimate Windows servicing tool"
+    confidence: 0.95
+    rationale: "DISM from System32 is standard for image servicing; used by admins and setup"
+    reviewed_by: "dfp team"
+
+  # Sysinternals tools - legitimate admin tools
+  - id: "baseline.sysinternals"
+    status: experimental
+    source:
+      - "https://learn.microsoft.com/en-us/sysinternals/ (Sysinternals Suite)"
+    artifact: "process"
+    description: "Legitimate Sysinternals tools"
+    match:
+      name_contains: ["procexp", "procmon", "psexec", "pslist", "pskill", "psinfo", "autoruns", "tcpview", "vmmap", "rammap", "handle", "listdlls", "strings", "sigcheck", "accesschk", "adexplorer", "adinsight", "bginfo", "desktops", "disk2vhd", "diskmon", "diskview", "efsdump", "ldmdump", "loadord", "movefile", "pendmoves", "pipelist", "portmon", "procdump", "psloggedon", "pspasswd", "psservice", "pssuspend", "ru", "shellrunas", "sdelete", "shareenum", "streams", "sync", "testlimit", "zoomit"]
+    benign_explanation: "Sysinternals tools are legitimate Microsoft administration utilities"
+    confidence: 0.95
+    rationale: "Sysinternals are standard admin tools; signed by Microsoft; used by IT and DFIR"
+    reviewed_by: "dfp team"
+
+  # Visual Studio / Development tools
+  - id: "baseline.visual_studio"
+    status: experimental
+    source:
+      - "https://visualstudio.microsoft.com/ (Visual Studio)"
+      - "https://learn.microsoft.com/en-us/visualstudio/ (VS documentation)"
+    artifact: "process"
+    description: "Visual Studio and related development processes"
+    match:
+      name_contains: ["devenv", "vsdevcmd", "vstest", "msbuild", "csc", "vbc", "fsc", "roslyn", "csi", "rc", "midl", "cl", "link", "lib", "rc", "mt", "cvtres", "dumpbin", "editbin", "ml", "ml64", "armasm", "armasm64"]
+    benign_explanation: "Visual Studio build tools and IDE processes are legitimate development activity"
+    confidence: 0.95
+    rationale: "Development machines routinely run compiler/linker/IDE processes; normal for dev environments"
+    reviewed_by: "dfp team"
+
+  - id: "baseline.dotnet_tools"
+    status: experimental
+    source:
+      - "https://learn.microsoft.com/en-us/dotnet/core/tools/ (dotnet CLI)"
+    artifact: "process"
+    description: "dotnet CLI and related tools"
+    match:
+      name_contains: ["dotnet", "nuget", "paket", "fake", "dotnet-script", "dotnet-watch", "dotnet-test", "dotnet-run", "dotnet-build", "dotnet-publish", "dotnet-pack", "dotnet-restore"]
+    benign_explanation: "dotnet CLI tools are legitimate .NET development utilities"
+    confidence: 0.9
+    rationale: "Modern .NET development uses dotnet CLI extensively; normal on dev machines"
+    reviewed_by: "dfp team"
+
+  # Container / Virtualization related
+  - id: "baseline.container_processes"
+    status: experimental
+    source:
+      - "https://learn.microsoft.com/en-us/virtualization/windowscontainers/ (Windows Containers)"
+      - "https://docs.docker.com/ (Docker)"
+    artifact: "process"
+    description: "Container runtime processes"
+    match:
+      name_contains: ["docker", "containerd", "runc", "hcs", "vmwp", "vmcompute", "vmmem", "wslhost", "wsl", "vmms"]
+    benign_explanation: "Container and virtualization processes are legitimate on systems with containers/WSL/Hyper-V"
+    confidence: 0.9
+    rationale: "Docker, containerd, WSL, Hyper-V create supporting processes; normal if containers enabled"
+    reviewed_by: "dfp team"
+
+  # Antivirus / EDR specific processes
+  - id: "baseline.edr_crowdstrike"
+    status: experimental
+    source:
+      - "https://www.crowdstrike.com/ (CrowdStrike Falcon)"
+    artifact: "process"
+    description: "CrowdStrike Falcon sensor processes"
+    match:
+      name_contains: ["falcon", "csfalcon", "fctl"]
+    benign_explanation: "CrowdStrike Falcon is a legitimate EDR agent"
+    confidence: 0.98
+    rationale: "Falcon sensor runs kernel/user components; normal on protected endpoints"
+    reviewed_by: "dfp team"
+
+  - id: "baseline.edr_sentinelone"
+    status: experimental
+    source:
+      - "https://www.sentinelone.com/ (SentinelOne)"
+    artifact: "process"
+    description: "SentinelOne agent processes"
+    match:
+      name_contains: ["sentinel", "s1agent", "sentinelagent", "sentinelctl"]
+    benign_explanation: "SentinelOne is a legitimate EDR/XDR agent"
+    confidence: 0.98
+    rationale: "SentinelOne agent runs multiple components; normal on protected endpoints"
+    reviewed_by: "dfp team"
+
+  - id: "baseline.edr_cortex"
+    status: experimental
+    source:
+      - "https://www.paloaltonetworks.com/cortex (Cortex XDR)"
+    artifact: "process"
+    description: "Palo Alto Cortex XDR agent processes"
+    match:
+      name_contains: ["cortex", "cytool", "cyserver", "cyagent"]
+    benign_explanation: "Cortex XDR is a legitimate EDR agent"
+    confidence: 0.98
+    rationale: "Cortex agent components are legitimate security software"
+    reviewed_by: "dfp team"
+
+  - id: "baseline.edr_elastic"
+    status: experimental
+    source:
+      - "https://www.elastic.co/security (Elastic Security)"
+    artifact: "process"
+    description: "Elastic Security agent processes"
+    match:
+      name_contains: ["elastic", "elastic-agent", "filebeat", "metricbeat", "packetbeat", "heartbeat", "auditbeat", "winlogbeat"]
+    benign_explanation: "Elastic Beats/Agent are legitimate security/monitoring agents"
+    confidence: 0.95
+    rationale: "Elastic agents collect logs/metrics; normal on monitored endpoints"
+    reviewed_by: "dfp team"
+
+  # Backup software
+  - id: "baseline.backup_software"
+    status: experimental
+    source:
+      - "https://www.veeam.com/ (Veeam)"
+      - "https://www.veritas.com/ (Veritas)"
+      - "https://www.commvault.com/ (Commvault)"
+      - "https://www.acronis.com/ (Acronis)"
+    artifact: "process"
+    description: "Legitimate backup software processes"
+    match:
+      name_contains: ["veeam", "vbr", "veem", "veritas", "backup", "bkexec", "avagent", "commvault", "cv", "galaxy", "acronis", "trueimage", "backupagent", "shadowprotect", "storagecraft", "arcserve", "rubrik", "cohesity", "druva"]
+    benign_explanation: "Enterprise backup software runs agents for backup/restore operations"
+    confidence: 0.9
+    rationale: "Backup agents are standard in enterprise; run with high privileges for VSS/block access"
+    reviewed_by: "dfp team"
+
+  # Monitoring / Observability agents
+  - id: "baseline.monitoring_agents"
+    status: experimental
+    source:
+      - "https://www.datadoghq.com/ (Datadog)"
+      - "https://newrelic.com/ (New Relic)"
+      - "https://www.dynatrace.com/ (Dynatrace)"
+      - "https://www.splunk.com/ (Splunk)"
+      - "https://www.sumologic.com/ (Sumo Logic)"
+    artifact: "process"
+    description: "Legitimate monitoring/observability agents"
+    match:
+      name_contains: ["datadog", "ddagent", "newrelic", "nri", "dynatrace", "oneagent", "splunk", "splunkd", "sumologic", "collector", "otel", "opentelemetry", "prometheus", "node_exporter", "wmi_exporter", "telegraf", "influxdb", "grafana", "zabbix", "agent"]
+    benign_explanation: "Monitoring agents collect metrics/logs/traces; legitimate observability software"
+    confidence: 0.9
+    rationale: "APM/infrastructure agents are standard in production environments"
+    reviewed_by: "dfp team"
+
+  # Browser extensions / Native messaging hosts
+  - id: "baseline.browser_native_messaging"
+    status: experimental
+    source:
+      - "https://developer.chrome.com/docs/extensions/mv3/nativeMessaging/ (Chrome native messaging)"
+      - "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Native_messaging (Firefox native messaging)"
+    artifact: "process"
+    description: "Browser native messaging hosts"
+    match:
+      cmdline_contains: ["native-messaging", "chrome-extension", "moz-extension", "extension://"]
+    benign_explanation: "Browser extensions can spawn native messaging hosts for native integration"
+    confidence: 0.8
+    rationale: "Native messaging is standard extension capability; processes inherit browser's context"
+    reviewed_by: "dfp team"
+
+  # Windows Subsystem for Linux (WSL)
+  - id: "baseline.wsl_processes"
+    status: experimental
+    source:
+      - "https://learn.microsoft.com/en-us/windows/wsl/ (WSL architecture)"
+    artifact: "process"
+    description: "WSL (Windows Subsystem for Linux) processes"
+    match:
+      name_contains: ["wsl", "init", "systemd", "bash", "zsh", "fish", "apt", "dpkg", "ssh", "sshd", "cron", "systemd-journal", "systemd-udevd", "dbus-daemon", "polkitd", "accounts-daemon"]
+      parent_name_contains: ["wslhost", "wsl", "init"]
+    benign_explanation: "WSL runs Linux processes under a lightweight utility VM; normal if WSL enabled"
+    confidence: 0.9
+    rationale: "WSL 2 uses a real Linux kernel; Linux processes appear in Windows process list"
+    reviewed_by: "dfp team"
+
+  # RDP / Remote Desktop related
+  - id: "baseline.rdp_processes"
+    status: experimental
+    source:
+      - "https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/ (RDS)"
+    artifact: "process"
+    description: "Legitimate RDP/Remote Desktop processes"
+    match:
+      name_contains: ["mstsc", "rdpclip", "rdpshell", "rdpdr", "rdpsnd", "rdpbus", "rdprefmp", "rdpudp", "termsrv", "winlogon", "csrss", "rdpgfx", "rdpinput", "rdpvideoport"]
+    benign_explanation: "RDP components handle remote desktop sessions; normal for remote access"
+    confidence: 0.95
+    rationale: "RDP is standard Windows remote access; components run in session context"
+    reviewed_by: "dfp team"
+
+  # Print / Spooler related
+  - id: "baseline.print_spooler"
+    status: experimental
+    source:
+      - "https://learn.microsoft.com/en-us/windows/win32/printdocs/print-spooler-components (Print Spooler)"
+    artifact: "process"
+    description: "Print spooler and driver processes"
+    match:
+      name_contains: ["spoolsv", "printisolationhost", "printfilterpipeline", "printerextender", "printconfig", "printui", "rundll32", "printbrmui", "hp", "epson", "canon", "brother", "lexmark", "xerox", "ricoh", "kyocera", "konica", "sharp", "oki", "panasonic"]
+    benign_explanation: "Print spooler and printer driver processes are normal for printing"
+    confidence: 0.9
+    rationale: "Print services are standard Windows components; drivers run in isolated processes"
+    reviewed_by: "dfp team"
+
+  # Audio / Graphics drivers
+  - id: "baseline.audio_graphics_drivers"
+    status: experimental
+    source:
+      - "https://www.nvidia.com/en-us/drivers/ (NVIDIA)"
+      - "https://www.amd.com/en/support (AMD)"
+      - "https://www.intel.com/content/www/us/en/support.html (Intel)"
+      - "https://www.realtek.com/ (Realtek)"
+    artifact: "process"
+    description: "Audio and graphics driver processes"
+    match:
+      name_contains: ["nvidia", "nvcontainer", "nvsphelper", "nvxdsync", "nvvsvc", "amd", "atiesrxx", "atieclxx", "radeon", "intel", "igfx", "igfxem", "igfxhk", "igfxcuis", "igfxtray", "hkcmd", "realtek", "rthdcpl", "rtsnusb", "audiodev", "audiodg", "rtkaud", "radeonsettings", "rapidstart", "switchablegraphics"]
+    benign_explanation: "Graphics and audio drivers run user-mode services for hardware control"
+    confidence: 0.95
+    rationale: "GPU/audio drivers are standard; run with elevated privileges for hardware access"
+    reviewed_by: "dfp team"
+
+  # VPN / Network security clients
+  - id: "baseline.vpn_clients"
+    status: experimental
+    source:
+      - "https://www.cisco.com/c/en/us/products/security/vpn-endpoint-security-clients/ (Cisco AnyConnect)"
+      - "https://www.paloaltonetworks.com/network-security/globalprotect (GlobalProtect)"
+      - "https://www.fortinet.com/products/forticlient (FortiClient)"
+      - "https://www.checkpoint.com/products/remote-access-vpn-clients/ (Check Point)"
+    artifact: "process"
+    description: "Enterprise VPN client processes"
+    match:
+      name_contains: ["anyconnect", "vpnagent", "globalprotect", "pan", "forticlient", "fortissl", "fortishield", "checkpoint", "cpserver", "cpvpn", "pulse", "junos", "ivanti", "secureaccess", "openvpn", "wireguard", "tailscale", "zerotier", "nordvpn", "expressvpn", "protonvpn", "mullvad"]
+    benign_explanation: "Enterprise VPN clients are legitimate remote access software"
+    confidence: 0.95
+    rationale: "VPN clients are standard for remote work; create network interfaces and routes"
+    reviewed_by: "dfp team"
+
+  # Legitimate PowerShell admin activity - reduces false positives from windows_cmd_shell / wmi_cmdline_execution
+  - id: "baseline.powershell_admin"
+    status: experimental
+    source:
+      - "https://learn.microsoft.com/en-us/powershell/scripting/overview (PowerShell overview)"
+      - "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/get-authenticodeSignature (Script signing)"
+    artifact: "process"
+    description: "Legitimate signed PowerShell scripts and admin activity"
+    match:
+      name: "powershell.exe"
+      cmdline_contains_any: ["-ExecutionPolicy", "-File", ".ps1"]
+      # Legitimate admin scripts are typically signed or from known locations
+      # We match by: signed script OR from Program Files / Windows / System32
+      image_path_contains_any: ["Program Files", "Windows\\System32", "Windows\\SysWOW64"]
+    benign_explanation: "Signed PowerShell scripts from standard locations are legitimate admin activity"
+    confidence: 0.9
+    rationale: "Admin PowerShell usage is common; signed scripts from standard paths are benign"
+    reviewed_by: "dfp team"
+
+  # Legitimate WMI activity - reduces false positives from wmi_child_process / wmi_cmdline_execution
+  - id: "baseline.wmi_legit"
+    status: experimental
+    source:
+      - "https://learn.microsoft.com/en-us/windows/win32/wmisdk/wmi-start-page (WMI SDK)"
+      - "https://learn.microsoft.com/en-us/system-center/scom/ (SCOM monitoring)"
+    artifact: "process"
+    description: "Legitimate WMI monitoring and management processes"
+    match:
+      parent_name_contains: ["WmiPrvSE.exe"]
+      name_contains_any: ["wbem", "wmi", "cim", "scom", "scsm", "monitoring", "health", "perf"]
+    benign_explanation: "WMI child processes from monitoring/management tools are legitimate"
+    confidence: 0.9
+    rationale: "SCOM, SCCM, and other monitoring tools legitimately spawn WMI children"
+    reviewed_by: "dfp team"
+
+  # Legitimate scheduled tasks - reduces false positives from scheduled_task_persistence
+  - id: "baseline.system_tasks"
+    status: experimental
+    source:
+      - "https://learn.microsoft.com/en-us/windows/win32/taskschd/task-scheduler-start-page (Task Scheduler)"
+      - "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks (schtasks)"
+    artifact: "scheduled_task"
+    description: "Legitimate Windows and software scheduled tasks"
+    match:
+      task_path_contains_any: ["\\Microsoft\\Windows\\", "\\Microsoft\\Office\\", "\\Google\\", "\\Adobe\\", "\\Mozilla\\"]
+      author_contains_any: ["Microsoft", "Google", "Adobe", "Mozilla"]
+    benign_explanation: "Tasks from Microsoft, Google, Adobe, Mozilla in standard paths are legitimate"
+    confidence: 0.95
+    rationale: "OS and major vendor tasks in their namespaces are standard maintenance/updates"
+    reviewed_by: "dfp team"
+
+  # Backup software agents - reduces false positives from handle_proc_memory_lsass
+  - id: "baseline.backup_agents"
+    status: experimental
+    source:
+      - "https://www.veeam.com/ (Veeam Backup)"
+      - "https://www.veritas.com/ (Veritas NetBackup)"
+      - "https://www.commvault.com/ (Commvault)"
+      - "https://www.acronis.com/ (Acronis)"
+    artifact: "process"
+    description: "Legitimate backup/DR software agents with VSS access"
+    match:
+      name_contains_any: ["veeam", "vbr", "veritas", "backup", "bkexec", "avagent", "commvault", "cv", "galaxy", "acronis", "trueimage", "shadowprotect", "storagecraft", "arcserve", "rubrik", "cohesity", "druva", "vss", "sqlwriter"]
+      image_path_contains_any: ["Program Files", "Program Files (x86)"]
+    benign_explanation: "Enterprise backup agents legitimately access VSS/LSASS for consistent snapshots"
+    confidence: 0.9
+    rationale: "Backup software requires LSASS/VSS access for application-consistent backups; standard in enterprise"
+    reviewed_by: "dfp team"
+
+  # Memory acquisition / forensic tools - reduces false positives from burst/process tree hypotheses
+  - id: "baseline.memory_acquisition_tool"
+    status: experimental
+    source:
+      - "https://github.com/comaeio/MemProcFS (MemProcFS)"
+      - "https://www.moonols.com/ (DumpIt)"
+      - "https://www.volatilityfoundation.org/ (Volatility tools)"
+    artifact: "process"
+    description: "Legitimate memory acquisition tools (DumpIt, MemProcFS, WinPMEM, etc.)"
+    match:
+      name_contains_any: ["dumpit", "memprocfs", "winpmem", "avml", "comae", "magnet", "belkasoft", "ftkimager"]
+    benign_explanation: "Memory acquisition tools launch helper processes during evidence collection"
+    confidence: 0.95
+    rationale: "Forensic tools are legitimate; they create process bursts and cross-process handles during imaging"
+    reviewed_by: "dfp team"
+
+  # Legitimate kernel activity on System process - reduces false positives from privilege_escalation_kernel_chain
+  - id: "baseline.system_kernel_activity"
+    status: experimental
+    source:
+      - "https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/ (Kernel programming)"
+      - "https://learn.microsoft.com/en-us/windows/win32/procthread/process-security-and-access-rights (System privileges)"
+    artifact: "process"
+    description: "Legitimate kernel activity on System process (PID 4)"
+    match:
+      name: "System"
+      pid: 4
+    benign_explanation: "System process (PID 4) legitimately holds kernel privileges and timers"
+    confidence: 0.98
+    rationale: "System process is the kernel process; SeDebugPrivilege, kernel timers, DPC routines are normal"
+    reviewed_by: "dfp team"

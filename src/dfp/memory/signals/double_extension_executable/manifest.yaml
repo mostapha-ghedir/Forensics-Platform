@@ -1,0 +1,25 @@
+id: memory.double_extension_executable
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process]
+signal:
+  weight: 2.0
+  group: masquerading_artifacts
+  baseline_artifact: process
+  confidence: 0.7
+  status: experimental
+  description: >
+    A process image whose file name has a document/media extension followed by an executable one (for example invoice.pdf.exe).
+  rationale: >
+    Double extensions disguise executables as documents (T1036.007). Only the image path is inspected, because the 15-character process name is truncated.
+  references:
+    - "MITRE ATT&CK T1036.007 (Double File Extension)"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1036.007
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_invoice_pdf_exe.yaml]
+  negative: [cases/negative_normal_names.yaml]

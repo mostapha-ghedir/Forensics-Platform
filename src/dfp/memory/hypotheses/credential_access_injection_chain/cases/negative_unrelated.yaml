@@ -1,0 +1,14 @@
+description: malfind in chrome.exe (JIT) + handle to lsass from system process (legit) + no pe injection
+artifacts:
+  process:
+    - {pid: 710, ppid: 600, name: lsass.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 20000}
+    - {pid: 8888, ppid: 400, name: chrome.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 25000}
+    - {pid: 9999, ppid: 600, name: services.exe, create_time: "2026-01-01T12:05:00Z", eprocess_addr: 30000}
+  malfind_hit:
+    - {owner_pid: 8888, start_vpn: 90000, end_vpn: 100000, protection: PAGE_EXECUTE_READWRITE, note: "v8 jit"}
+    - {owner_pid: 8888, start_vpn: 110000, end_vpn: 120000, protection: PAGE_EXECUTE_READ, note: "wasm"}
+  handle:
+    - {owner_pid: 9999, handle_type: Process, target_name: "lsass.exe", target_pid: 710, granted_access: 2035711}
+  hollow_process: []
+expect:
+  findings: []

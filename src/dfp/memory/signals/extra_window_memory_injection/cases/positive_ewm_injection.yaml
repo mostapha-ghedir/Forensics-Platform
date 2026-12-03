@@ -1,0 +1,12 @@
+description: malware.exe injects into explorer.exe via EWM, target has user32.dll and RWX region
+artifacts:
+  process:
+    - {pid: 1000, ppid: 4, name: malware.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 10000}
+    - {pid: 2000, ppid: 4, name: explorer.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 20000}
+  handle:
+    - {owner_pid: 1000, target_pid: 2000, target_name: "explorer.exe", handle_type: "Process", granted_access: 40}
+  memory_region:
+    - {owner_pid: 2000, start_addr: 140700000000000, end_addr: 140700001000000, protection: "RX", mapped_file: "C:\\Windows\\System32\\user32.dll", is_private: false}
+    - {owner_pid: 2000, start_addr: 140700002000000, end_addr: 140700003000000, protection: "RWX", mapped_file: "", is_private: true}
+expect:
+  pids: [1000]

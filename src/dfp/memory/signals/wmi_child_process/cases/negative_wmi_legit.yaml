@@ -1,0 +1,8 @@
+description: WmiPrvSE.exe spawns a legitimate management process (must not fire)
+artifacts:
+  process:
+    - {pid: 4, ppid: 0, name: System, create_time: "2026-01-01T00:00:00Z", eprocess_addr: 4096}
+    - {pid: 800, ppid: 4, name: WmiPrvSE.exe, create_time: "2026-01-01T00:01:00Z", eprocess_addr: 8192}
+    - {pid: 1600, ppid: 800, name: wmiadap.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 12288}
+expect:
+  pids: []

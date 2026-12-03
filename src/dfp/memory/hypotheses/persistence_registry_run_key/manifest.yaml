@@ -1,0 +1,23 @@
+id: memory.persistence_registry_run_key
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Suspicious registry Run/RunOnce/Winlogon key indicating persistence (T1547.001). Legitimate software
+    also uses these keys; the signal includes baseline filtering for known benign entries.
+  status: experimental
+  rationale: >
+    Registry Run keys are a classic and well-documented persistence mechanism. The signal already filters
+    known legitimate entries (OneDrive, browsers, AV). A finding here indicates a suspicious autostart
+    entry that warrants investigation.
+  references:
+    - "MITRE ATT&CK T1547.001 (Registry Run Keys / Startup Folder)"
+    - "https://github.com/volatilityfoundation/volatility3/blob/master/volatility3/framework/plugins/windows/registry/printkey.py"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1547.001
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_suspicious.yaml]
+  negative: [cases/negative_legitimate.yaml]

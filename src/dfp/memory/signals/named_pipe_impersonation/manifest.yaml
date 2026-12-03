@@ -1,0 +1,32 @@
+id: memory.named_pipe_impersonation
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, handle]
+signal:
+  weight: 1.9
+  group: privilege_escalation_artifacts
+  baseline_artifact: handle
+  confidence: 0.73
+  description: >
+    A non-system process holds a handle to a named pipe AND has SeImpersonatePrivilege
+    or is running from a user-writable path. Named pipe impersonation (CreateNamedPipe +
+    ImpersonateNamedPipeClient) is the mechanism behind Potato-family exploits and
+    PrintSpoofer. T1134.001 Access Token Manipulation: Token Impersonation/Theft.
+  status: experimental
+  rationale: >
+    Named pipe impersonation requires a process to create a pipe, wait for a privileged
+    client to connect, then call ImpersonateNamedPipeClient. The handle to a named pipe
+    from a user-writable path process is a reliable indicator. Verified against ATT&CK
+    T1134.001 and Potato exploit documentation.
+  references:
+    - "MITRE ATT&CK T1134.001 https://attack.mitre.org/techniques/T1134/001/"
+    - "https://itm4n.github.io/printspoofer-abusing-impersonate-privileges/"
+    - "https://jlajara.gitlab.io/Potatoes_Windows_Privesc"
+  weight_basis: expert_guess
+attack:
+  - technique: T1134.001
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_pipe_from_temp.yaml]
+  negative: [cases/negative_system_pipe.yaml]

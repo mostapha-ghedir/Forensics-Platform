@@ -1,0 +1,8 @@
+description: single signal only - should not report chain
+artifacts:
+  process:
+    - {pid: 30001, ppid: 1234, name: injector.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 300001, cmdline: "injector.exe", image_path: "C:\\Temp\\injector.exe"}
+  handle:
+    - {owner_pid: 30001, target_pid: 30002, handle_type: "Process", granted_access: 0x001F0FFF, target_name: "target.exe"}
+expect:
+  findings: []

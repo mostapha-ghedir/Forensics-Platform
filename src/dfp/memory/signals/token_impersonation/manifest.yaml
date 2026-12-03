@@ -1,0 +1,25 @@
+id: memory.token_impersonation
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: ['process']
+signal:
+  weight: 2.6
+  group: credential_access_artifacts
+  baseline_artifact: process
+  confidence: 0.8
+  description: >
+    Detection of token impersonation (T1134.001): Incognito, token manipulation cmdlines.
+  status: experimental
+  rationale: >
+    Token impersonation allows adversaries to assume the security context of another user.
+  references:
+    - "MITRE ATT&CK T1134.001 https://attack.mitre.org/techniques/T1134.001/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1134.001
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_incognito.yaml]
+  negative: [cases/negative_clean.yaml]

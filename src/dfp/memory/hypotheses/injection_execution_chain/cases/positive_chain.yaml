@@ -1,0 +1,12 @@
+description: injection chain - handle + RWX + YARA on same entity
+artifacts:
+  process:
+    - {pid: 30000, ppid: 1234, name: injector.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 300000, cmdline: "injector.exe", image_path: "C:\\Temp\\injector.exe"}
+  handle:
+    - {owner_pid: 30000, target_pid: 30001, handle_type: "Process", granted_access: 0x001F0FFF, target_name: "target.exe"}
+  memory_region:
+    - {owner_pid: 30000, start_addr: 0x40000000, end_addr: 0x40001000, protection: "PAGE_EXECUTE_READWRITE", is_private: true, mapped_file: ""}
+  scan_hit:
+    - {owner_pid: 30000, rule: "Trojan.Injector.A", offset: 0x40000000}
+expect:
+  findings: [memory.injection_execution_chain]

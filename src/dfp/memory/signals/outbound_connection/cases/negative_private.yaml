@@ -1,0 +1,11 @@
+description: private, loopback, link-local and non-established connections are ignored
+artifacts:
+  process:
+    - {pid: 800, ppid: 4, name: app.exe, create_time: "2026-01-01T00:00:00Z", eprocess_addr: 4096}
+  connection:
+    - {owner_pid: 800, protocol: TCPv4, remote_addr: 192.168.1.10, remote_port: 445, state: ESTABLISHED}
+    - {owner_pid: 800, protocol: TCPv4, remote_addr: 172.20.0.1, remote_port: 80, state: ESTABLISHED}
+    - {owner_pid: 800, protocol: TCPv4, remote_addr: 127.0.0.1, remote_port: 8080, state: ESTABLISHED}
+    - {owner_pid: 800, protocol: TCPv4, remote_addr: 93.184.216.34, remote_port: 443, state: TIME_WAIT}
+expect:
+  pids: []

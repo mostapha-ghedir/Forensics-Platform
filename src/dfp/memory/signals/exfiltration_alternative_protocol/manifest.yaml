@@ -1,0 +1,27 @@
+id: memory.exfiltration_alternative_protocol
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [connection]
+signal:
+  weight: 2.2
+  group: command_control_artifacts
+  baseline_artifact: connection
+  confidence: 0.75
+  description: >
+    Detection of exfiltration over alternative protocol (T1048): adversaries use
+    non-standard protocols like DNS, ICMP, or custom protocols for exfiltration.
+  status: experimental
+  rationale: >
+    Alternative protocol exfiltration bypasses standard port monitoring by using
+    DNS, ICMP, or other non-HTTP protocols.
+  references:
+    - "MITRE ATT&CK T1048 (Exfiltration Over Alternative Protocol) https://attack.mitre.org/techniques/T1048/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1048
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_dns_exfil.yaml]
+  negative: [cases/negative_standard_protocol.yaml]

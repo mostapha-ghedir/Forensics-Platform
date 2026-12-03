@@ -1,0 +1,9 @@
+description: executable regions that are file-backed or not writable are normal
+artifacts:
+  process:
+    - {pid: 800, ppid: 4, name: notepad.exe, create_time: "2026-01-01T00:00:00Z", eprocess_addr: 4096}
+  memory_region:
+    - {owner_pid: 800, start_addr: 65536, end_addr: 69632, protection: PAGE_EXECUTE_READWRITE, is_private: false, mapped_file: 'C:\Windows\System32\ntdll.dll'}
+    - {owner_pid: 800, start_addr: 131072, end_addr: 135168, protection: PAGE_EXECUTE_READ, is_private: true}
+expect:
+  pids: []

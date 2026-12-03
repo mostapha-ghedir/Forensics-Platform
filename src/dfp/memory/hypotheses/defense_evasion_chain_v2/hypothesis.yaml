@@ -1,0 +1,21 @@
+title: Defense Evasion Chain v2
+description: >
+  Defense evasion chain: disable security tools → timestomp → inhibit system recovery.
+prior: -3.2
+synergy: 2.9
+roles:
+  disable:
+    signal: memory.disable_security_tools
+    required: true
+  timestomp:
+    signal: memory.timestomp
+    required: false
+  inhibit:
+    signal: memory.inhibit_system_recovery
+    required: false
+relations:
+  - {kind: same_entity, roles: [disable, timestomp]}
+  - {kind: same_entity, roles: [disable, inhibit]}
+benign_explanations: []
+verify:
+  - {artifact: process, params: {}}

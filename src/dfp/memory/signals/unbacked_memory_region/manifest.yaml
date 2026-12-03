@@ -1,0 +1,34 @@
+id: memory.unbacked_memory_region
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [memory_region, malfind_hit, scan_hit]
+signal:
+  weight: 2.2
+  group: injection_artifacts
+  baseline_artifact: memory_region
+  confidence: 0.75
+  description: Private memory region with no backing file - potential hollowed process or memory-only malware
+  status: experimental
+  rationale: |
+    Private memory regions (MEM_PRIVATE) with no file backing are suspicious when they have
+    executable permissions (RWX, RX). Legitimate uses: JIT compilation, thread stacks, heap.
+    Malicious: Process hollowing, process doppelgänging, process ghosting, reflective injection,
+    COFF loaders, shellcode execution. This signal correlates unbacked executable memory with
+    malfind/scan hits to reduce false positives from JIT.
+  references:
+    - "https://attack.mitre.org/techniques/T1055/ (Process Injection)"
+    - "https://attack.mitre.org/techniques/T1055/012/ (Process Hollowing)"
+    - "https://attack.mitre.org/techniques/T1055/013/ (Process Doppelgänging)"
+    - "https://learn.microsoft.com/en-us/windows/win32/memory/memory-protection-constants (Memory protection)"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1055
+    attack_version: "20.0"
+  - technique: T1055.012
+    attack_version: "20.0"
+  - technique: T1055.013
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_unbacked.yaml]
+  negative: [cases/negative_jit.yaml]

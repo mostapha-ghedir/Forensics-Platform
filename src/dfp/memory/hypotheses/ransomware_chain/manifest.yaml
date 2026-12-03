@@ -1,0 +1,17 @@
+id: memory.ransomware_chain
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Ransomware execution chain: a process inhibits system recovery (shadow copy deletion)
+    combined with private RWX memory and outbound network activity. The triad of
+    recovery inhibition + injected code + C2 communication is the canonical ransomware
+    pre-encryption pattern (T1490 + T1055 + T1071).
+  status: draft
+attack:
+  - {technique: T1490, attack_version: "20.0"}
+  - {technique: T1055, attack_version: "20.0"}
+  - {technique: T1071, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_full_chain.yaml]
+  negative: [cases/negative_inhibit_only.yaml]

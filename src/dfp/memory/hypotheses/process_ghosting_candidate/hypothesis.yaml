@@ -1,0 +1,15 @@
+title: Possible process ghosting
+description: >
+  Volatility processghosting reported an indicator. Conservative and uncalibrated; semantics
+  UNVERIFIED on real images (Phase 0).
+prior: -0.5
+synergy: 1.0
+roles:
+  ghost: {signal: memory.process_ghosting_indicator}
+  network: {signal: memory.outbound_connection, required: false}
+relations:
+  - {kind: same_entity, roles: [ghost, network]}
+benign_explanations:
+  - Validate with real-image context; indicator semantics may vary by Vol3 output.
+verify:
+  - {artifact: ghost_process, params: {}}

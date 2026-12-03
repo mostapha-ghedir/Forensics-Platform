@@ -1,0 +1,33 @@
+description: Chrome JIT - unbacked RWX memory but legitimate
+artifacts:
+  process:
+    - pid: 1234
+      ppid: 4
+      name: "chrome.exe"
+      image_path: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+      create_time: "2026-01-01T12:00:00Z"
+  memory_region:
+    - owner_pid: 1234
+      start_addr: 4294967296
+      end_addr: 4295067296
+      protection: "PAGE_EXECUTE_READWRITE"
+      is_private: true
+      mapped_file: ""
+  malfind_hit:
+    - owner_pid: 1234
+      start_vpn: 4294967296
+      end_vpn: 4295067296
+      protection: "PAGE_EXECUTE_READWRITE"
+      note: "V8 JIT code"
+  scan_hit:
+    - owner_pid: 1234
+      rule: "baseline.jit_chrome"
+      offset: 4096
+  loaded_module:
+    - owner_pid: 1234
+      base_addr: 4294967296
+      size: 100000
+      module_name: "chrome.dll"
+      path: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.dll"
+expect:
+  any_hits: false

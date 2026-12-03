@@ -1,0 +1,19 @@
+id: memory.lsass_handle_user_path
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, handle]
+signal:
+  weight: 2.5
+  group: credential_access
+  baseline_artifact: handle
+  confidence: 0.8
+  description: >
+    A process running from a user-writable directory holds a process handle to lsass.exe.
+    Security tools do this too, but not from Temp or AppData.
+attack:
+  - technique: T1003.001
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_temp_to_lsass.yaml]
+  negative: [cases/negative_system_to_lsass.yaml]

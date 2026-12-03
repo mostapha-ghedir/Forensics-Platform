@@ -1,0 +1,8 @@
+description: a rule hit inside a process
+artifacts:
+  process:
+    - {pid: 800, ppid: 4, name: app.exe, create_time: "2026-01-01T00:00:00Z", eprocess_addr: 4096}
+  scan_hit:
+    - {owner_pid: 800, rule: demo_beacon_config, offset: 65536}
+expect:
+  pids: [800]

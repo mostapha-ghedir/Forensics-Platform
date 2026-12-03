@@ -1,0 +1,25 @@
+title: Network Discovery Chain
+description: >
+  Network discovery chain: service discovery → network config → owner/user discovery → network share connection.
+prior: -2.5
+synergy: 2.2
+roles:
+  net_service:
+    signal: memory.network_service_discovery
+    required: true
+  net_config:
+    signal: memory.system_network_config_discovery
+    required: false
+  owner_user:
+    signal: memory.system_owner_discovery
+    required: false
+  net_share:
+    signal: memory.network_share_connection
+    required: false
+relations:
+  - {kind: same_entity, roles: [net_service, net_config]}
+  - {kind: same_entity, roles: [net_service, owner_user]}
+  - {kind: same_entity, roles: [net_service, net_share]}
+benign_explanations: []
+verify:
+  - {artifact: process, params: {}}

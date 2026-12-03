@@ -1,0 +1,36 @@
+id: memory.ifeo_debugger
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, registry_key]
+signal:
+  weight: 2.0
+  group: persistence_artifacts
+  baseline_artifact: registry_key
+  confidence: 0.85
+  description: >
+    Image File Execution Options (IFEO) Debugger value set for a system binary or common application.
+    When a Debugger value exists under HKLM\...\Image File Execution Options\<exe>, the specified
+    debugger is launched instead of the target executable. This is a classic persistence and defense
+    evasion technique (T1546.003) used by malware to intercept execution of system binaries
+    (e.g., sethc.exe, utilman.exe, magnify.exe) or security tools.
+    Legitimate IFEO debuggers are extremely rare (some debuggers/EDRs use it); baseline rules
+    cover known legitimate cases. High weight and confidence due to rarity of legitimate use.
+  status: experimental
+  rationale: >
+    IFEO Debugger is a well-documented technique for persistence and privilege escalation
+    (e.g., sticky keys sethc.exe replacement). Malware commonly targets accessibility binaries.
+    Verified against Windows Internals and ATT&CK T1546.003.
+  references:
+    - "MITRE ATT&CK T1546.003 (Image File Execution Options Injection) https://attack.mitre.org/techniques/T1546/003/"
+    - "https://learn.microsoft.com/en-us/windows/win32/devnotes/debugging-using-image-file-execution-options"
+    - "Russinovich, Solomon, Ionescu - Windows Internals Part 1, 7th Ed., Ch. 3 (IFEO)"
+    - "https://github.com/volatilityfoundation/volatility3/blob/master/volatility3/framework/plugins/windows/registry/printkey.py"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1546.003
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_ifeo_sethc.yaml]
+  negative: [cases/negative_ifeo_legitimate.yaml]

@@ -1,0 +1,6 @@
+description: normal
+artifacts:
+  process:
+    - {pid: 2001, ppid: 1500, name: "setup.exe", image_path: "C:\\Users\\u\\Downloads\\setup.exe", create_time: "2026-01-01T12:00:00Z", eprocess_addr: 4096}
+expect:
+  findings: []

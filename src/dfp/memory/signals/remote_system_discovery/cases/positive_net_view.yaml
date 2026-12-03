@@ -1,0 +1,8 @@
+description: net view to enumerate remote systems
+artifacts:
+  process:
+    - {pid: 6000, ppid: 1234, name: cmd.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 60000, cmdline: "net view \\\\10.0.0.100", image_path: "C:\\Windows\\System32\\cmd.exe"}
+  connection:
+    - {owner_pid: 6000, protocol: "TCPv4", local_addr: "10.0.0.5", local_port: 49202, remote_addr: "203.0.113.100", remote_port: 445, state: "ESTABLISHED"}
+expect:
+  pids: [6000]

@@ -1,0 +1,17 @@
+title: Low-and-slow intrusion spread over a process tree
+description: >
+  Several processes under one parent are each only mildly suspicious, but together they cover many attack stages, were started close in time, and report to the same outside address. Built only from meta-signals so evidence is not counted twice.
+prior: -2.0
+synergy: 1.0
+roles:
+  tree: {signal: memory.meta_suspicious_subtree}
+  burst: {signal: memory.meta_process_burst, required: false}
+  infra: {signal: memory.meta_shared_endpoint, required: false}
+relations:
+  - {kind: edge, roles: [tree, burst], edge_kind: parent_of, max_hops: 6}
+  - {kind: edge, roles: [tree, infra], edge_kind: parent_of, max_hops: 6}
+benign_explanations:
+  - A software installer or updater launches helpers that touch several system areas in a short burst.
+  - Remote-administration or endpoint-security tools legitimately span execution, persistence and network activity.
+verify:
+  - {artifact: scan_hit, params: {}}

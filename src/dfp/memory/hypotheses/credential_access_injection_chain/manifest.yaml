@@ -1,0 +1,28 @@
+id: memory.credential_access_injection_chain
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Correlates malfind in sensitive process (required) + lsass handle from user path + classic PE injection
+    correlation. High-confidence credential access chain via code injection.
+  status: experimental
+  rationale: >
+    Malfind in sensitive process (lsass.exe, etc.) + user-mode handle to lsass + PE injection correlation
+    forms a high-confidence chain for T1003.001 via T1055. Single signals have high false-positive rates;
+    correlation across three independent indicators dramatically increases specificity.
+  references:
+    - "MITRE ATT&CK T1003.001 (LSASS Memory), T1055.001 (Process Injection), T1055.012 (Process Hollowing)"
+    - "Russinovich, Solomon, Ionescu - Windows Internals Part 1, 7th Ed., Ch. 6 (LSASS)"
+    - "Measured on Challenge.raw: malfind hits in explorer.exe (sensitive process)"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1003.001
+    attack_version: "20.0"
+  - technique: T1055.001
+    attack_version: "20.0"
+  - technique: T1055.012
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_chain.yaml]
+  negative: [cases/negative_unrelated.yaml]

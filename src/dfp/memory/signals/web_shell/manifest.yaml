@@ -1,0 +1,33 @@
+id: memory.web_shell
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, connection, registry_key]
+signal:
+  weight: 2.6
+  group: persistence_artifacts
+  baseline_artifact: connection
+  confidence: 0.8
+  description: >
+    Web Shell (T1505.003) — a web server process (w3wp.exe, httpd.exe, nginx.exe, tomcat*.exe, php-cgi.exe)
+    has an active network connection on a web port (80, 443, 8080, 8443) and the process has suspicious
+    child processes (cmd.exe, powershell.exe, bash, sh) or the web directory contains suspicious script files
+    (asp, aspx, jsp, php) with recent modifications. Detects via registry_key for web root paths and
+    connection artifact for active web connections.
+  status: experimental
+  rationale: >
+    T1505.003 (Web Shell) is a common persistence mechanism on compromised web servers. The web server
+    process spawns shells or executes commands via web-accessible scripts. Verified against web server
+    architectures and ATT&CK.
+  references:
+    - "MITRE ATT&CK T1505.003 (Web Shell) https://attack.mitre.org/techniques/T1505/003/"
+    - "https://github.com/volatilityfoundation/volatility3/blob/master/volatility3/framework/plugins/windows/netscan.py"
+    - "https://github.com/volatilityfoundation/volatility3/blob/master/volatility3/framework/plugins/windows/registry/printkey.py"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1505.003
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_web_shell.yaml]
+  negative: [cases/negative_legitimate_iis.yaml]

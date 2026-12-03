@@ -1,0 +1,6 @@
+description: directory search for sensitive files
+artifacts:
+  process:
+    - {pid: 5000, ppid: 1234, name: cmd.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 50000, cmdline: "dir C:\\Users\\admin\\Documents /s /b *.pdf *.docx *.key", image_path: "C:\\Windows\\System32\\cmd.exe"}
+expect:
+  pids: [5000]

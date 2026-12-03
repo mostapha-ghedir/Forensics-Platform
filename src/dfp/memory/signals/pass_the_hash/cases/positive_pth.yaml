@@ -1,0 +1,6 @@
+description: pth with hash
+artifacts:
+  process:
+    - {pid: 51000, ppid: 1234, name: 'mimikatz.exe', create_time: '2026-01-01T12:00:00Z', eprocess_addr: 510000, cmdline: 'sekurlsa::pth /user:admin /domain:corp /hash:aad3b435b51404eeaad3b435b51404ee', image_path: 'C:\\Temp\\mimikatz.exe'}
+expect:
+  any_hits: true

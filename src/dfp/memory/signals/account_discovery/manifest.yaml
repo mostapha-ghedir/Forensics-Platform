@@ -1,0 +1,27 @@
+id: memory.account_discovery
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process]
+signal:
+  weight: 1.6
+  group: discovery_artifacts
+  baseline_artifact: process
+  confidence: 0.7
+  description: >
+    Detection of account discovery (T1087): adversaries enumerate local or domain
+    accounts using net user, net localgroup, dsquery, Get-LocalUser, or similar.
+  status: experimental
+  rationale: >
+    Account discovery helps adversaries identify valid accounts for lateral
+    movement, privilege escalation, or credential access.
+  references:
+    - "MITRE ATT&CK T1087 (Account Discovery) https://attack.mitre.org/techniques/T1087/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1087
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_net_user.yaml]
+  negative: [cases/negative_legitimate_admin.yaml]

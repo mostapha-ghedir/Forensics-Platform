@@ -1,0 +1,27 @@
+id: memory.javascript
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process]
+signal:
+  weight: 1.8
+  group: execution_artifacts
+  baseline_artifact: process
+  confidence: 0.7
+  description: >
+    Detection of JavaScript (T1059.007): adversaries use JScript or JavaScript
+    for script execution.
+  status: experimental
+  rationale: >
+    JavaScript is used for malicious script execution, often delivered via email
+    attachments or drive-by downloads.
+  references:
+    - "MITRE ATT&CK T1059.007 (JavaScript) https://attack.mitre.org/techniques/T1059/007/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1059.007
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_jscript.yaml]
+  negative: [cases/negative_legitimate_admin.yaml]

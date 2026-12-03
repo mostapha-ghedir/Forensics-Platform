@@ -1,0 +1,11 @@
+description: Masqueraded process (taskhost.exe no path) with C2 + RWX memory region
+artifacts:
+  process:
+    - {pid: 1044, ppid: 484, name: "taskhost.exe", image_path: "taskhost.exe", cmdline: "taskhost.exe", create_time: "2024-01-15T10:30:00Z"}
+    - {pid: 484, ppid: 4, name: "services.exe", image_path: "C:\\Windows\\System32\\services.exe", cmdline: "C:\\Windows\\System32\\services.exe", create_time: "2024-01-15T10:00:00Z"}
+  connection:
+    - {owner_pid: 1044, protocol: "TCPv4", remote_addr: "203.0.113.42", remote_port: 443, state: "ESTABLISHED"}
+  memory_region:
+    - {owner_pid: 1044, start_addr: 65536, end_addr: 69632, protection: "PAGE_EXECUTE_READWRITE", is_private: true}
+expect:
+  pids: [1044]

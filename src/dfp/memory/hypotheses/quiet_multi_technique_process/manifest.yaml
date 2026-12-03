@@ -1,0 +1,20 @@
+id: memory.quiet_multi_technique_process
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    A single process is flagged across at least three attack stages and also accumulates several independent weak clues. Neither fact alone is conclusive; together they separate it from a normal program.
+  status: experimental
+  rationale: >
+    Attackers split an operation into small steps so that no single detector fires. Counting independent stages and independent weak evidence groups on one process surfaces the combined picture.
+  references:
+    - "MITRE ATT&CK tactics (https://attack.mitre.org/tactics/enterprise/)"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - {technique: T1055, attack_version: "20.0"}
+  - {technique: T1574, attack_version: "20.0"}
+  - {technique: T1071, attack_version: "20.0"}
+tests:
+  positive: [cases/positive.yaml]
+  negative: [cases/negative.yaml]

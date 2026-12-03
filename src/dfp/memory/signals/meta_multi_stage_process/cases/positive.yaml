@@ -1,0 +1,12 @@
+description: four weak signals from three stages on one process
+artifacts:
+  process:
+    - {pid: 4, ppid: 0, name: "System", image_path: "C:\\Windows\\system32\\System", create_time: "2026-01-01T12:00:00Z", eprocess_addr: 16384}
+    - {pid: 900, ppid: 4, name: "updater.exe", image_path: "C:\\Windows\\system32\\updater.exe", create_time: "2026-01-01T12:00:00Z", eprocess_addr: 3686400}
+hits:
+  - {signal_id: memory.x_exec, pid: 900, weight: 1.0, group: g1, tactics: [execution]}
+  - {signal_id: memory.x_evade, pid: 900, weight: 1.0, group: g2, tactics: [defense-evasion]}
+  - {signal_id: memory.x_c2, pid: 900, weight: 0.8, group: g3, tactics: [command-and-control]}
+  - {signal_id: memory.x_cred, pid: 900, weight: 0.8, group: g4, tactics: [credential-access]}
+expect:
+  pids: [900]

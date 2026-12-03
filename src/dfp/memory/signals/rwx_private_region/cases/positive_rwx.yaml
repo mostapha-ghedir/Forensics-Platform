@@ -1,0 +1,8 @@
+description: a process with a private RWX region
+artifacts:
+  process:
+    - {pid: 800, ppid: 4, name: notepad.exe, create_time: "2026-01-01T00:00:00Z", eprocess_addr: 4096}
+  memory_region:
+    - {owner_pid: 800, start_addr: 65536, end_addr: 69632, protection: PAGE_EXECUTE_READWRITE, is_private: true}
+expect:
+  pids: [800]

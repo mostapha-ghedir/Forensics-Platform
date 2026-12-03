@@ -1,0 +1,6 @@
+description: clean YARA match
+artifacts:
+  scan_hit:
+    - {entity_id: 'scan:000000000000000000000002', owner_entity_id: 'proc:000000000000000000000001', owner_pid: 4100, rule: 'clean_signature', offset: 8192}
+expect:
+  any_hits: false

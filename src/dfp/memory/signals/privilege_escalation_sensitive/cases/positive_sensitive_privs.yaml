@@ -1,0 +1,8 @@
+description: user-mode process holds SeDebugPrivilege (elevation)
+artifacts:
+  process:
+    - {pid: 1234, ppid: 1, name: evil.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 9000}
+  process_privileges:
+    - {owner_pid: 1234, privilege_name: "SeDebugPrivilege", attributes: 3, is_enabled: true}
+expect:
+  pids: [1234]

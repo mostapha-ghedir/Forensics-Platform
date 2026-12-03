@@ -1,0 +1,28 @@
+id: memory.handle_cross_process
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [handle]
+signal:
+  weight: 2.6
+  group: handle_artifacts
+  baseline_artifact: handle
+  confidence: 0.82
+  description: >
+    Detection of cross-process handle access (T1055): a process holds handles
+    (PROCESS_ALL_ACCESS, VM_READ, VM_WRITE, VM_OPERATION) to another process,
+    indicating potential injection or memory manipulation.
+  status: experimental
+  rationale: >
+    Cross-process handles with broad access rights are a strong indicator of
+    process injection, credential access, or memory manipulation.
+  references:
+    - "MITRE ATT&CK T1055 (Process Injection) https://attack.mitre.org/techniques/T1055/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1055
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_cross_process_handle.yaml]
+  negative: [cases/negative_legitimate_handle.yaml]

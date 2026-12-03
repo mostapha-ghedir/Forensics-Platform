@@ -1,0 +1,6 @@
+description: svch0st
+artifacts:
+  process:
+    - {pid: 3100, ppid: 484, name: "svch0st.exe", image_path: "C:\\Users\\u\\AppData\\svch0st.exe", create_time: "2026-01-01T12:00:00Z", eprocess_addr: 4096}
+expect:
+  findings: [memory.typosquatted_system_process]

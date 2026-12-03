@@ -1,0 +1,23 @@
+title: Credential dumping to lateral movement chain
+description: >
+  Adversary dumps credentials, discovers accounts, and uses remote services to move laterally.
+prior: -2.5
+synergy: 2.5
+roles:
+  credential_dumping:
+    signal: memory.credential_dumping
+    required: true
+  account_discovery:
+    signal: memory.account_discovery
+    required: false
+  remote_services:
+    signal: memory.remote_services
+    required: false
+relations:
+  - {kind: same_entity, roles: [credential_dumping, account_discovery]}
+  - {kind: same_entity, roles: [credential_dumping, remote_services]}
+  - {kind: same_entity, roles: [account_discovery, remote_services]}
+benign_explanations: []
+verify:
+  - {artifact: process, params: {}}
+  - {artifact: connection, params: {}}

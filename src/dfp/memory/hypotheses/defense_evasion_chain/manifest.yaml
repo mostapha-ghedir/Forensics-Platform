@@ -1,0 +1,14 @@
+id: memory.defense_evasion_chain
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Process combines PPID spoofing with PATH/COMSPEC hijacking: a strong indicator of a
+    staged attack that hides its true parent and redirects execution to a malicious binary.
+  status: draft
+attack:
+  - {technique: T1134.004, attack_version: "20.0"}
+  - {technique: T1574.007, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_chain.yaml]
+  negative: [cases/negative_single_signal.yaml]

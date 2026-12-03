@@ -1,0 +1,10 @@
+id: memory.yara_extractor
+kind: extractor
+version: 0.1.0
+entrypoint: dfp.memory.extractors.yara_extractor:YaraExtractor
+tier: deep
+applies_to: [memory]
+provides:
+  artifacts: [scan_hit]
+requires:
+  artifacts: [process, memory_region]

@@ -1,0 +1,11 @@
+description: legitimate debugger inspecting explorer.exe
+artifacts:
+  process:
+    - {pid: 2000, ppid: 4, name: windbg.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 20000}
+    - {pid: 3000, ppid: 4, name: explorer.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 30000}
+  handle:
+    - {owner_pid: 2000, target_pid: 3000, target_name: "explorer.exe", handle_type: "Process", granted_access: 2097151}
+  memory_region:
+    - {owner_pid: 3000, start_addr: 140700000000000, end_addr: 140700001000000, protection: "RX", mapped_file: "C:\\Windows\\System32\\user32.dll", is_private: false}
+expect:
+  pids: []

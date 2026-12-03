@@ -1,0 +1,8 @@
+id: memory.synthetic_triage
+kind: extractor
+version: 0.1.0
+entrypoint: tests.fixtures.plugins.synthetic:SyntheticTriage
+tier: triage
+applies_to: [synthetic]
+provides:
+  artifacts: [process, connection, handle, memory_region]

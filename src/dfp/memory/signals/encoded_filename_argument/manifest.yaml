@@ -1,0 +1,30 @@
+id: memory.encoded_filename_argument
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process]
+signal:
+  weight: 1.2
+  group: obfuscation_artifacts
+  baseline_artifact: process
+  confidence: 0.6
+  status: experimental
+  description: >
+    A process command line names a file whose base name is valid Base64 that decodes to a short
+    readable word (e.g. SW1wb3J0YW50.rar decodes to "Important"). Hiding a file's meaning in its
+    name is cheap obfuscation; on its own it is weak and is only reported together with
+    corroboration (see memory.disguised_file_staging).
+  rationale: >
+    Obfuscated Files or Information (T1027). Random or hexadecimal names almost never decode to a
+    readable word, so the decode-to-word test keeps the false-positive rate low.
+  references:
+    - "MITRE ATT&CK T1027 (Obfuscated Files or Information) https://attack.mitre.org/techniques/T1027/"
+    - "Measured on MemLabs Lab 5: WinRAR.exe (pid 2924) opened SW1wb3J0YW50.rar"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1027
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_base64_rar.yaml]
+  negative: [cases/negative_plain_names.yaml]

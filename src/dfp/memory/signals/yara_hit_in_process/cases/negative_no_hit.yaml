@@ -1,0 +1,6 @@
+description: no scan hits
+artifacts:
+  process:
+    - {pid: 800, ppid: 4, name: app.exe, create_time: "2026-01-01T00:00:00Z", eprocess_addr: 4096}
+expect:
+  pids: []

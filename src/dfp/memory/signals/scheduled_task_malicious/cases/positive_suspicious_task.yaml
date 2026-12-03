@@ -1,0 +1,6 @@
+description: scheduled task running from Temp
+artifacts:
+  scheduled_task:
+    - {owner_pid: 25000, task_name: "Windows Update", task_path: "\\Temp\\", command: "C:\\Users\\admin\\Temp\\malware.exe", author: "Administrator", enabled: true}
+expect:
+  any_hits: true

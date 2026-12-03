@@ -1,0 +1,27 @@
+id: memory.discovery_lateral_chain
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    System/software/account discovery followed by remote services: an adversary profiles
+    the host, discovers accounts, then attempts remote access. This chain indicates
+    reconnaissance leading to lateral movement.
+  status: draft
+  rationale: >
+    Combining system info discovery (T1082), software discovery (T1518), account discovery
+    (T1087), and remote services (T1021) indicates a structured intrusion campaign.
+  references:
+    - "MITRE ATT&CK T1082 https://attack.mitre.org/techniques/T1082/"
+    - "MITRE ATT&CK T1518 https://attack.mitre.org/techniques/T1518/"
+    - "MITRE ATT&CK T1087 https://attack.mitre.org/techniques/T1087/"
+    - "MITRE ATT&CK T1021 https://attack.mitre.org/techniques/T1021/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - {technique: T1082, attack_version: "20.0"}
+  - {technique: T1518, attack_version: "20.0"}
+  - {technique: T1087, attack_version: "20.0"}
+  - {technique: T1021, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_chain.yaml]
+  negative: [cases/negative_discovery_only.yaml]

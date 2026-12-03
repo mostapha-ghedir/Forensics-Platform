@@ -1,0 +1,6 @@
+description: single
+artifacts:
+  process:
+    - {pid: 492, ppid: 428, name: "lsass.exe", create_time: "2026-01-01T12:00:00Z", eprocess_addr: 4096}
+expect:
+  findings: []

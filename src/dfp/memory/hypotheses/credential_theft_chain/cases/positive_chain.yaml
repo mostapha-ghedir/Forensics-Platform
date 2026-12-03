@@ -1,0 +1,6 @@
+description: credential theft chain on same entity
+artifacts:
+  process:
+    - {pid: 48000, ppid: 1234, name: cmd.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 480000, cmdline: "copy Login Data && net use pass=123 && findstr /s password *.txt", image_path: "C:\\Windows\\System32\\cmd.exe"}
+expect:
+  findings: [memory.credential_theft_chain]

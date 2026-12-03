@@ -1,0 +1,6 @@
+description: svchost.exe from temp
+artifacts:
+  process:
+    - {pid: 49000, ppid: 1234, name: 'svchost.exe', create_time: '2026-01-01T12:00:00Z', eprocess_addr: 490000, cmdline: 'svchost.exe -k netsvcs', image_path: 'C:\\Temp\\svchost.exe'}
+expect:
+  any_hits: true

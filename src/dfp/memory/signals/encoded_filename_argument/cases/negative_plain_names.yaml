@@ -1,0 +1,7 @@
+description: ordinary file names, a hex hash name and a GUID-like name do not decode to words
+artifacts:
+  process:
+    - {pid: 1, ppid: 4, name: WinRAR.exe, cmdline: "WinRAR.exe C:\\Users\\u\\Documents\\quarterlyreport.rar", create_time: "2026-01-01T12:00:00Z", eprocess_addr: 4096}
+    - {pid: 2, ppid: 4, name: tool.exe, cmdline: "tool.exe C:\\data\\9f86d081884c7d659a2feaa0c55ad015.zip", create_time: "2026-01-01T12:00:01Z", eprocess_addr: 8192}
+expect:
+  pids: []

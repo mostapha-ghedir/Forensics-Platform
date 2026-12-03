@@ -1,0 +1,31 @@
+id: memory.suspicious_envars
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, envars]
+signal:
+  weight: 1.1
+  group: defense_evasion_artifacts
+  baseline_artifact: envars
+  confidence: 0.65
+  description: >
+    A process has a PATH, COMSPEC, or PATHEXT environment variable pointing to a writable
+    user-controlled location (Temp, AppData, Public, ProgramData root). Attackers hijack
+    these to redirect execution to a malicious binary before the legitimate one is found
+    (T1574.007 Path Interception by PATH Environment Variable). Normal system processes
+    inherit these from the session and point only to System32/Windows paths.
+  status: experimental
+  rationale: >
+    PATH/COMSPEC hijacking is a documented DLL/binary search-order attack. A value containing
+    Temp or AppData in a PATH-class variable is anomalous for any non-installer process.
+    Verified column names from Vol3 envars extractor source (var_name, var_value).
+  references:
+    - "MITRE ATT&CK T1574.007 Path Interception by PATH Environment Variable https://attack.mitre.org/techniques/T1574/007/"
+    - "https://learn.microsoft.com/en-us/windows/win32/procthread/environment-variables"
+  weight_basis: expert_guess
+attack:
+  - technique: T1574.007
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_path_hijack.yaml]
+  negative: [cases/negative_normal_path.yaml]

@@ -1,0 +1,31 @@
+title: Full Intrusion Chain
+description: >
+  Complete adversary operation: system discovery → credential dumping → lateral
+  movement → data archiving → exfiltration.
+prior: -3.0
+synergy: 3.0
+roles:
+  system_discovery:
+    signal: memory.system_info_discovery
+    required: false
+  credential_dumping:
+    signal: memory.credential_dumping
+    required: true
+  remote_services:
+    signal: memory.remote_services
+    required: false
+  data_archived:
+    signal: memory.data_archived
+    required: false
+  exfiltration:
+    signal: memory.automated_exfiltration
+    required: false
+relations:
+  - {kind: same_entity, roles: [system_discovery, credential_dumping]}
+  - {kind: same_entity, roles: [credential_dumping, remote_services]}
+  - {kind: same_entity, roles: [remote_services, data_archived]}
+  - {kind: same_entity, roles: [data_archived, exfiltration]}
+benign_explanations: []
+verify:
+  - {artifact: process, params: {}}
+  - {artifact: connection, params: {}}

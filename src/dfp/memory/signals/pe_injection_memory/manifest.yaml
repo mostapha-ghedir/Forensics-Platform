@@ -1,0 +1,25 @@
+id: memory.pe_injection_memory
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: ['malfind_hit']
+signal:
+  weight: 2.7
+  group: injection_artifacts
+  baseline_artifact: malfind_hit
+  confidence: 0.8
+  description: >
+    Detection of PE injection in memory (T1093.001): malfind hits with PE tags.
+  status: experimental
+  rationale: >
+    PE injection loads a portable executable into another process memory space.
+  references:
+    - "MITRE ATT&CK T1093.001 https://attack.mitre.org/techniques/T1093.001/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1093.001
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_pe_injection.yaml]
+  negative: [cases/negative_clean_malfind.yaml]

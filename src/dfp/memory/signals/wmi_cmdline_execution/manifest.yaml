@@ -1,0 +1,30 @@
+id: memory.wmi_cmdline_execution
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process]
+signal:
+  weight: 1.4
+  group: execution_artifacts
+  baseline_artifact: process
+  confidence: 0.68
+  description: >
+    wmic.exe or powershell Invoke-WmiMethod/Get-WmiObject running with arguments that
+    indicate remote execution or process creation (process call create, /node:, shadowcopy).
+    Distinct from wmi_child_process which looks at the spawned child; this signal looks
+    at the wmic/WMI caller's own command line. T1047 Windows Management Instrumentation.
+  status: experimental
+  rationale: >
+    wmic.exe process call create is the canonical WMI remote execution command. /node:
+    indicates a remote target. Both are well-documented in ATT&CK T1047 and incident reports.
+  references:
+    - "MITRE ATT&CK T1047 https://attack.mitre.org/techniques/T1047/"
+    - "https://thedfirreport.com/2020/10/08/ryuks-return/"
+    - "https://redcanary.com/threat-detection-report/techniques/windows-management-instrumentation/"
+  weight_basis: expert_guess
+attack:
+  - technique: T1047
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_wmic_create.yaml]
+  negative: [cases/negative_wmic_query.yaml]

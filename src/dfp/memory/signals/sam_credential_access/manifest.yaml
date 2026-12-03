@@ -1,0 +1,31 @@
+id: memory.sam_credential_access
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, handle]
+signal:
+  weight: 2.4
+  group: credential_access
+  baseline_artifact: handle
+  confidence: 0.82
+  description: >
+    A non-system process holds a handle to the SAM registry hive or the SAM database file.
+    The SAM (Security Account Manager) stores local account password hashes. Accessing it
+    directly (outside of lsass.exe) is a strong credential dumping indicator.
+    T1003.002 OS Credential Dumping: Security Account Manager.
+  status: experimental
+  rationale: >
+    SAM access outside lsass is documented in credential dumping tools (Mimikatz, CrackMapExec,
+    Impacket secretsdump). The SAM hive handle is a reliable indicator. Verified against
+    ATT&CK T1003.002 and Windows security documentation.
+  references:
+    - "MITRE ATT&CK T1003.002 https://attack.mitre.org/techniques/T1003/002/"
+    - "https://www.ultimatewindowssecurity.com/securitylog/encyclopedia/event.aspx?eventid=4656"
+    - "https://github.com/gentilkiwi/mimikatz"
+  weight_basis: expert_guess
+attack:
+  - technique: T1003.002
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_sam_handle.yaml]
+  negative: [cases/negative_lsass_sam.yaml]

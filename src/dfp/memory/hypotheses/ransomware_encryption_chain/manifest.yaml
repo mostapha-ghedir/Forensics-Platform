@@ -1,0 +1,26 @@
+id: memory.ransomware_encryption_chain
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Ransomware encryption chain: data encrypted for impact combined with inhibit
+    recovery and exfiltration. This indicates a complete ransomware operation.
+  status: draft
+  rationale: >
+    Combining data encryption (T1486), inhibit system recovery (T1490), and
+    exfiltration (T1020/T1567) indicates ransomware attack.
+  references:
+    - "MITRE ATT&CK T1486 https://attack.mitre.org/techniques/T1486/"
+    - "MITRE ATT&CK T1490 https://attack.mitre.org/techniques/T1490/"
+    - "MITRE ATT&CK T1020 https://attack.mitre.org/techniques/T1020/"
+    - "MITRE ATT&CK T1567 https://attack.mitre.org/techniques/T1567/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - {technique: T1486, attack_version: "20.0"}
+  - {technique: T1490, attack_version: "20.0"}
+  - {technique: T1020, attack_version: "20.0"}
+  - {technique: T1567, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_chain.yaml]
+  negative: [cases/negative_single.yaml]

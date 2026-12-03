@@ -1,0 +1,25 @@
+id: memory.service_dll_outside_system32
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, service]
+signal:
+  weight: 2.6
+  group: service_artifacts_dll
+  baseline_artifact: null
+  confidence: 0.7
+  status: experimental
+  description: >
+    A service hosted by svchost whose ServiceDll is outside the Windows system folders.
+  rationale: >
+    svchost loads each hosted service's DLL. Genuine ones live in System32, SysWOW64 or WinSxS. A ServiceDll elsewhere is how an attacker gets code running inside a trusted SYSTEM process that survives reboot, and it hides behind the svchost name.
+  references:
+    - "MITRE ATT&CK T1543.003, T1574.001 DLL Search Order Hijacking"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - {technique: T1543.003, attack_version: "20.0"}
+  - {technique: T1574.001, attack_version: "20.0"}
+tests:
+  positive: [cases/positive.yaml]
+  negative: [cases/negative.yaml]

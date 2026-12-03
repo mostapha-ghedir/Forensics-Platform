@@ -1,0 +1,30 @@
+id: memory.registry_run_key
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, registry_key]
+signal:
+  weight: 1.8
+  group: persistence_artifacts
+  baseline_artifact: registry_key
+  confidence: 0.75
+  description: >
+    Registry Run/RunOnce/Winlogon keys modified to execute code at logon/boot. Classic persistence
+    mechanism (T1547.001). Legitimate software also uses these keys; baseline rules cover known
+    benign entries (e.g., OneDrive, Teams, AV). Weight moderate; confidence reflects false positives
+    from legitimate autostart entries.
+  status: experimental
+  rationale: >
+    Registry Run keys are a well-documented persistence mechanism. Volatility's printkey plugin
+    can extract these. Legitimate software creates many entries; baseline rules needed.
+  references:
+    - "MITRE ATT&CK T1547.001 (Registry Run Keys / Startup Folder)"
+    - "https://github.com/volatilityfoundation/volatility3/blob/master/volatility3/framework/plugins/windows/registry/printkey.py"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1547.001
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_suspicious_run.yaml]
+  negative: [cases/negative_legitimate_run.yaml]

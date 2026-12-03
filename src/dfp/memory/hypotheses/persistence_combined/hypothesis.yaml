@@ -1,0 +1,19 @@
+title: Multiple persistence mechanisms detected
+description: >
+  Two or more independent persistence mechanisms detected (registry run keys, scheduled tasks, suspicious
+  services). This correlation dramatically increases confidence that the system has been compromised for
+  persistence.
+prior: -1.0
+synergy: 2.0
+roles:
+  run_key: {signal: memory.registry_run_key, required: true}
+  scheduled_task: {signal: memory.scheduled_task_persistence, required: false}
+  suspicious_service: {signal: memory.suspicious_service, required: false}
+relations:
+  - {kind: same_entity, roles: [run_key, scheduled_task]}
+  - {kind: same_entity, roles: [run_key, suspicious_service]}
+  - {kind: same_entity, roles: [scheduled_task, suspicious_service]}
+verify:
+  - {artifact: registry_key, params: {}}
+  - {artifact: scheduled_task, params: {}}
+  - {artifact: handle, params: {types: ["Service"]}}

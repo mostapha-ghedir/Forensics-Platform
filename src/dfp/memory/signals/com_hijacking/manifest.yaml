@@ -1,0 +1,31 @@
+id: memory.com_hijacking
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, registry_key]
+signal:
+  weight: 1.6
+  group: persistence_artifacts
+  baseline_artifact: registry_key
+  confidence: 0.68
+  description: >
+    A registry key under HKCU\Software\Classes\CLSID overrides a system COM object
+    (HKLM\Software\Classes\CLSID). Per-user COM registration takes precedence over
+    system-wide registration, allowing an attacker to redirect COM object instantiation
+    to a malicious DLL without admin rights. T1546.015 Event Triggered Execution: COM Hijacking.
+  status: experimental
+  rationale: >
+    COM hijacking via HKCU is a documented persistence and privilege escalation technique.
+    A CLSID under HKCU\Software\Classes pointing to a user-writable path is the indicator.
+    Verified against ATT&CK T1546.015.
+  references:
+    - "MITRE ATT&CK T1546.015 https://attack.mitre.org/techniques/T1546/015/"
+    - "https://www.elastic.co/blog/how-hunt-detecting-persistence-evasion-com-hijacking"
+    - "https://bohops.com/2018/08/18/abusing-the-com-registry-structure-part-2-loading-techniques-for-evasion-and-persistence/"
+  weight_basis: expert_guess
+attack:
+  - technique: T1546.015
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_hkcu_clsid.yaml]
+  negative: [cases/negative_hklm_clsid.yaml]

@@ -1,0 +1,21 @@
+title: Possible masquerade - system binary name running from a user folder
+description: >
+  The same image name runs both from C:\\Windows and from a user-writable path in this image.
+  Private RWX memory in the same process, path-less re-launches of the same program under the same
+  parent, and repeated crash reports for that program each add evidence.
+prior: -1.5
+synergy: 1.0
+roles:
+  collision: {signal: memory.system_name_user_path}
+  injected: {signal: memory.rwx_private_region, required: false}
+  clones: {signal: memory.masquerade_clone_instances, required: false}
+  crash: {signal: memory.repeated_process_crash, required: false}
+relations:
+  - {kind: same_entity, roles: [collision, injected]}
+  - {kind: edge, roles: [collision, clones], edge_kind: parent_of, max_hops: 2}
+  - {kind: same_entity, roles: [collision, crash]}
+benign_explanations:
+  - Administrators sometimes run portable copies of system tools from their profile.
+verify:
+  - {artifact: malfind_hit, params: {}}
+  - {artifact: handle, params: {}}

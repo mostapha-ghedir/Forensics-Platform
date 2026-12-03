@@ -1,0 +1,12 @@
+title: One process quietly touching several attack stages
+description: >
+  A single process is flagged across at least three attack stages and also accumulates several independent weak clues. Neither fact alone is conclusive; together they separate it from a normal program.
+prior: -1.5
+synergy: 1.0
+roles:
+  breadth: {signal: memory.meta_multi_stage_process}
+  accumulation: {signal: memory.meta_quiet_accumulation, required: false}
+relations:
+  - {kind: same_entity, roles: [breadth, accumulation]}
+benign_explanations:
+  - Large installers and developer tools can legitimately write executable memory, load sideloaded libraries and transfer data.

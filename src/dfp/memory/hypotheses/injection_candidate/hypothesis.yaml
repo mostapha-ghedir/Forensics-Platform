@@ -1,0 +1,18 @@
+title: Possible process injection (malfind indicator)
+description: >
+  Volatility malfind flagged a process memory region as injected/suspicious. Conservative: malfind
+  can produce false positives (packed/JIT); corroborate with network, lineage, or content signals.
+prior: -0.5
+synergy: 1.0
+roles:
+  malfind: {signal: memory.malfind_injection}
+  network: {signal: memory.outbound_connection, required: false}
+  lineage: {signal: memory.svchost_unexpected_parent, required: false}
+relations:
+  - {kind: same_entity, roles: [malfind, network]}
+  - {kind: same_entity, roles: [malfind, lineage]}
+benign_explanations:
+  - Packed software or JIT engines can trigger malfind-style indicators.
+  - Some security products inject into processes.
+verify:
+  - {artifact: malfind_hit, params: {}}

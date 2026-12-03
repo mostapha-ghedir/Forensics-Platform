@@ -1,0 +1,25 @@
+id: memory.system_owner_discovery
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: ['process']
+signal:
+  weight: 0.9
+  group: discovery_artifacts
+  baseline_artifact: process
+  confidence: 0.55
+  description: >
+    Detection of system owner/user discovery (T1033): whoami, quser, qwinsta.
+  status: experimental
+  rationale: >
+    Owner/user discovery helps adversaries identify who is logged on and high-value accounts.
+  references:
+    - "MITRE ATT&CK T1033 https://attack.mitre.org/techniques/T1033/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1033
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_whoami.yaml]
+  negative: [cases/negative_legit_whoami.yaml]

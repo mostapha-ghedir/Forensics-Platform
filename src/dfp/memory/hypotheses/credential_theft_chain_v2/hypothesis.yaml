@@ -1,0 +1,21 @@
+title: Credential Theft Chain v2
+description: >
+  Credential theft chain: pass-the-hash → pass-the-ticket → web session cookie theft.
+prior: -3.5
+synergy: 3.0
+roles:
+  pth:
+    signal: memory.pass_the_hash
+    required: true
+  ptt:
+    signal: memory.pass_the_ticket
+    required: false
+  cookie:
+    signal: memory.web_session_cookie_theft
+    required: false
+relations:
+  - {kind: same_entity, roles: [pth, ptt]}
+  - {kind: same_entity, roles: [pth, cookie]}
+benign_explanations: []
+verify:
+  - {artifact: process, params: {}}

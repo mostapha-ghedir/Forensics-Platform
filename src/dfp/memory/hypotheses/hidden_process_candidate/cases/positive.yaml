@@ -1,0 +1,10 @@
+description: hidden process indicator
+artifacts:
+  process:
+    - {pid: 4444, ppid: 1, name: hidden.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 5000}
+  process_visibility:
+    - {owner_pid: 4444, process_name: hidden.exe, pslist: false, psscan: true, csrss: true, thrdscan: true}
+  connection:
+    - {owner_pid: 4444, local_addr: "192.168.1.100", local_port: 5555, remote_addr: "8.8.8.8", remote_port: 80, proto: "TCP", state: "ESTABLISHED"}
+expect:
+  findings: [memory.hidden_process_candidate]

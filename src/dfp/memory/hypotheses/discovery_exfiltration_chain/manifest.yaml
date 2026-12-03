@@ -1,0 +1,29 @@
+id: memory.discovery_exfiltration_chain
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Discovery followed by exfiltration: an adversary enumerates processes, files, or
+    remote systems, then transfers data out. This chain indicates a deliberate data
+    theft operation.
+  status: draft
+  rationale: >
+    Combining discovery signals (T1057, T1083, T1018) with exfiltration signals
+    (T1020, T1567) on related entities raises confidence in active data theft.
+  references:
+    - "MITRE ATT&CK T1057 https://attack.mitre.org/techniques/T1057/"
+    - "MITRE ATT&CK T1083 https://attack.mitre.org/techniques/T1083/"
+    - "MITRE ATT&CK T1018 https://attack.mitre.org/techniques/T1018/"
+    - "MITRE ATT&CK T1020 https://attack.mitre.org/techniques/T1020/"
+    - "MITRE ATT&CK T1567 https://attack.mitre.org/techniques/T1567/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - {technique: T1057, attack_version: "20.0"}
+  - {technique: T1083, attack_version: "20.0"}
+  - {technique: T1018, attack_version: "20.0"}
+  - {technique: T1020, attack_version: "20.0"}
+  - {technique: T1567, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_chain.yaml]
+  negative: [cases/negative_discovery_only.yaml]

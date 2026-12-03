@@ -1,0 +1,6 @@
+description: discovery only, no exfiltration - should not report chain
+artifacts:
+  process:
+    - {pid: 9002, ppid: 1234, name: cmd.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 90002, cmdline: "tasklist /v", image_path: "C:\\Windows\\System32\\cmd.exe"}
+expect:
+  findings: []

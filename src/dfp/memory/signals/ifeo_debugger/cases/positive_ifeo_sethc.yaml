@@ -1,0 +1,8 @@
+description: IFEO Debugger on sethc.exe (sticky keys) pointing to Temp folder
+artifacts:
+  process:
+    - {pid: 1000, ppid: 4, name: explorer.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 10000}
+  registry_key:
+    - {owner_pid: 1000, key_path: "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\sethc.exe", value_name: "Debugger", value_data: "C:\\Users\\user\\AppData\\Local\\Temp\\malware.exe", key_type: "IFEO"}
+expect:
+  pids: [1000]

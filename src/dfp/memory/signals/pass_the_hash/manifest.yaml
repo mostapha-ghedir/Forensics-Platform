@@ -1,0 +1,25 @@
+id: memory.pass_the_hash
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: ['process']
+signal:
+  weight: 2.9
+  group: credential_access_artifacts
+  baseline_artifact: process
+  confidence: 0.85
+  description: >
+    Detection of Pass-the-Hash (T1550.002): /hash: or NTLM hash in cmdline.
+  status: experimental
+  rationale: >
+    Pass-the-Hash allows lateral movement using captured NTLM hashes without plaintext passwords.
+  references:
+    - "MITRE ATT&CK T1550.002 https://attack.mitre.org/techniques/T1550.002/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1550.002
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_pth.yaml]
+  negative: [cases/negative_clean.yaml]

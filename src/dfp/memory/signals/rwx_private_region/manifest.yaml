@@ -1,0 +1,19 @@
+id: memory.rwx_private_region
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, memory_region]
+signal:
+  weight: 1.5
+  group: injection_artifacts
+  baseline_artifact: memory_region
+  confidence: 0.6
+  description: >
+    Private memory that is readable, writable and executable is typical of injected code,
+    but also of JIT engines (browsers, .NET), so on its own it is weak.
+attack:
+  - technique: T1055
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_rwx.yaml]
+  negative: [cases/negative_file_backed.yaml]

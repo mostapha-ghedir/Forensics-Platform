@@ -1,0 +1,13 @@
+title: Persistence via suspicious Windows service
+description: >
+  A Windows service with binary path in suspicious location (Temp, AppData, Users\Public, ProgramData)
+  or outside standard system locations (System32, SysWOW64, Program Files, Windows Defender).
+  The signal excludes known legitimate services. This hypothesis elevates the signal to a finding
+  when the suspicious service is confirmed.
+prior: -0.5
+synergy: 0.0
+roles:
+  suspicious_service: {signal: memory.suspicious_service, required: true}
+relations: []
+verify:
+  - {artifact: handle, params: {types: ["Service"]}}

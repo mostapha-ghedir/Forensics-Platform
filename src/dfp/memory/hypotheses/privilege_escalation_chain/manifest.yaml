@@ -1,0 +1,16 @@
+id: memory.privilege_escalation_chain
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Token impersonation privilege (SeImpersonatePrivilege) combined with a process handle
+    to lsass.exe from a user-writable path on the same process. This combination indicates
+    a process that has both the capability to impersonate tokens (T1134.001) and is actively
+    targeting LSASS for credential access (T1003.001) — a classic post-exploitation chain.
+  status: draft
+attack:
+  - {technique: T1134.001, attack_version: "20.0"}
+  - {technique: T1003.001, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_chain.yaml]
+  negative: [cases/negative_unrelated.yaml]

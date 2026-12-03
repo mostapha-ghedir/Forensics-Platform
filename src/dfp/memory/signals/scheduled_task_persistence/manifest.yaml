@@ -1,0 +1,30 @@
+id: memory.scheduled_task_persistence
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, scheduled_task]
+signal:
+  weight: 1.6
+  group: persistence_artifacts
+  baseline_artifact: scheduled_task
+  confidence: 0.7
+  description: >
+    Scheduled task created for persistence (T1053.005). Tasks running as SYSTEM or with suspicious
+    commands (PowerShell, cmd.exe from Temp, etc.) are high risk. Legitimate tasks exist for
+    updates, maintenance; baseline rules cover known benign tasks (e.g., Chrome updater, AV scans).
+  status: experimental
+  rationale: >
+    Scheduled tasks are a common persistence mechanism. Volatility's scheduled_tasks plugin
+    (and registry/scheduled_tasks) can extract these. Many legitimate tasks exist; baseline
+    rules needed.
+  references:
+    - "MITRE ATT&CK T1053.005 (Scheduled Task)"
+    - "https://github.com/volatilityfoundation/volatility3/blob/master/volatility3/framework/plugins/windows/registry/scheduled_tasks.py"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1053.005
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_suspicious_task.yaml]
+  negative: [cases/negative_legitimate_task.yaml]

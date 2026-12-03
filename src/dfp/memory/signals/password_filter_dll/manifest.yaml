@@ -1,0 +1,36 @@
+id: memory.password_filter_dll
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, registry_key, kernel_driver]
+signal:
+  weight: 3.0
+  group: credential_access_artifacts
+  baseline_artifact: registry_key
+  confidence: 0.95
+  description: >
+    Password Filter DLL registered via HKLM\SYSTEM\CurrentControlSet\Control\Lsa\Notification Packages.
+    When a custom DLL is added to Notification Packages, it receives every password change and can
+    capture credentials (T1556.002). This is a highly privileged persistence and credential access
+    technique — the DLL runs in LSASS context. Legitimate use is extremely rare (some enterprise
+    password policy enforcers). The signal also checks for the DLL being loaded as a kernel driver
+    for additional confirmation.
+  status: experimental
+  rationale: >
+    T1556.002 (Password Filter) is a powerful technique for credential harvesting and persistence.
+    The DLL must be registered in Notification Packages and loaded by LSASS. Correlation with
+    kernel_driver artifact confirms the DLL is actually loaded. Very high fidelity — almost no
+    legitimate software uses this. Verified against Windows LSA architecture and ATT&CK.
+  references:
+    - "MITRE ATT&CK T1556.002 (Password Filter) https://attack.mitre.org/techniques/T1556/002/"
+    - "https://learn.microsoft.com/en-us/windows/win32/secmgmt/password-filters"
+    - "Russinovich, Solomon, Ionescu - Windows Internals Part 1, 7th Ed., Ch. 6 (LSA)"
+    - "https://github.com/volatilityfoundation/volatility3/blob/master/volatility3/framework/plugins/windows/registry/printkey.py"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1556.002
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_password_filter.yaml]
+  negative: [cases/negative_legitimate_lsa.yaml]

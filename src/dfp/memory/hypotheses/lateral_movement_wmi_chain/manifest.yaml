@@ -1,0 +1,16 @@
+id: memory.lateral_movement_wmi_chain
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Full WMI lateral movement chain: wmic.exe with remote execution arguments
+    (process call create / /node:) combined with a WMI-spawned suspicious child process
+    and a lateral movement network connection (SMB/RDP/WinRM). All three on the same
+    or related entities indicate an attacker using WMI for remote code execution.
+  status: draft
+attack:
+  - {technique: T1047, attack_version: "20.0"}
+  - {technique: T1021, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_full_chain.yaml]
+  negative: [cases/negative_wmi_no_lateral.yaml]

@@ -1,0 +1,23 @@
+title: Credential Theft Chain
+description: >
+  Adversary accesses password stores, finds unsecured credentials, and searches
+  credential files on the same entity.
+prior: -3.0
+synergy: 2.5
+roles:
+  password_stores:
+    signal: memory.credential_password_stores
+    required: true
+  unsecured_creds:
+    signal: memory.unsecured_credentials
+    required: false
+  credential_files:
+    signal: memory.credential_files
+    required: false
+relations:
+  - {kind: same_entity, roles: [password_stores, unsecured_creds]}
+  - {kind: same_entity, roles: [password_stores, credential_files]}
+  - {kind: same_entity, roles: [unsecured_creds, credential_files]}
+benign_explanations: []
+verify:
+  - {artifact: process, params: {}}

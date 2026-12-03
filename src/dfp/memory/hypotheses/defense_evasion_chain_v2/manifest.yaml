@@ -1,0 +1,22 @@
+id: memory.defense_evasion_chain_v2
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Defense evasion chain: disable security tools → timestomp → inhibit system recovery.
+  status: draft
+  rationale: >
+    Multiple ATT&CK techniques chained together indicate a coordinated adversary operation.
+  references:
+    - "MITRE ATT&CK T1562.001 https://attack.mitre.org/techniques/T1562.001/"
+    - "MITRE ATT&CK T1070.006 https://attack.mitre.org/techniques/T1070.006/"
+    - "MITRE ATT&CK T1490 https://attack.mitre.org/techniques/T1490/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - {technique: T1562.001, attack_version: "20.0"}
+  - {technique: T1070.006, attack_version: "20.0"}
+  - {technique: T1490, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_chain.yaml]
+  negative: [cases/negative_single.yaml]

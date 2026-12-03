@@ -1,0 +1,11 @@
+description: a normal program with one RWX region and one connection
+artifacts:
+  process:
+    - {pid: 4, ppid: 0, name: "System", image_path: "C:\\Windows\\system32\\System", create_time: "2026-01-01T00:00:00Z", eprocess_addr: 16384}
+    - {pid: 920, ppid: 4, name: "chrome.exe", image_path: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", create_time: "2026-01-01T12:01:00Z", eprocess_addr: 3768320}
+  memory_region:
+    - {owner_pid: 920, start_addr: 65536, end_addr: 69632, protection: PAGE_EXECUTE_READWRITE, is_private: true}
+  connection:
+    - {owner_pid: 920, protocol: TCPv4, remote_addr: 142.250.74.46, remote_port: 443, state: ESTABLISHED}
+expect:
+  findings: []

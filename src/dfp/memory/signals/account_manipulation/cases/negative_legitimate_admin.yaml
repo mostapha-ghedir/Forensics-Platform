@@ -1,0 +1,6 @@
+description: legitimate admin without account manipulation
+artifacts:
+  process:
+    - {pid: 34001, ppid: 4, name: control.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 340001, cmdline: "control.exe", image_path: "C:\\Windows\\System32\\control.exe"}
+expect:
+  pids: []

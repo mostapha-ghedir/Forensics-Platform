@@ -1,0 +1,6 @@
+description: legitimate admin without account discovery
+artifacts:
+  process:
+    - {pid: 12001, ppid: 4, name: mmc.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 120001, cmdline: "mmc.exe", image_path: "C:\\Windows\\System32\\mmc.exe"}
+expect:
+  pids: []

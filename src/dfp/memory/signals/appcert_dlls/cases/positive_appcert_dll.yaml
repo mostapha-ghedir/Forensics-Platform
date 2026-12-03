@@ -1,0 +1,10 @@
+description: malicious AppCert DLL
+artifacts:
+  process:
+    - {pid: 1000, ppid: 4, name: svchost.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 10000}
+  registry_key:
+    - {owner_pid: 1000, key_path: "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\AppCertDLLs", value_name: "evil", value_data: "C:\\Windows\\System32\\malicious.dll", key_type: "AppCert"}
+  kernel_driver:
+    - {owner_pid: 1000, driver_name: "malicious.dll", driver_path: "C:\\Windows\\System32\\malicious.dll", service_name: "malicious"}
+expect:
+  pids: [1000]

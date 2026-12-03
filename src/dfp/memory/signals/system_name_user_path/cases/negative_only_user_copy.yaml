@@ -1,0 +1,7 @@
+description: a user-installed app with no Windows twin, and a normal system copy
+artifacts:
+  process:
+    - {pid: 100, ppid: 4, name: notepad.exe, image_path: "C:\\Windows\\system32\\notepad.exe", create_time: "2026-01-01T12:00:00Z", eprocess_addr: 4096}
+    - {pid: 200, ppid: 4, name: chrome.exe, image_path: "C:\\Users\\u\\AppData\\Local\\Google\\Chrome\\Application\\chrome.exe", create_time: "2026-01-01T12:00:10Z", eprocess_addr: 8192}
+expect:
+  pids: []

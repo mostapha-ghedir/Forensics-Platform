@@ -1,0 +1,25 @@
+id: memory.winrm_remote_services
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: ['connection']
+signal:
+  weight: 1.8
+  group: lateral_movement_artifacts
+  baseline_artifact: connection
+  confidence: 0.7
+  description: >
+    Detection of WinRM connections (T1021.006): port 5985/5986.
+  status: experimental
+  rationale: >
+    WinRM is used for remote management and lateral movement.
+  references:
+    - "MITRE ATT&CK T1021.006 https://attack.mitre.org/techniques/T1021.006/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1021.006
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_winrm.yaml]
+  negative: [cases/negative_https.yaml]

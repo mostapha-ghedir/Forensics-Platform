@@ -1,0 +1,6 @@
+description: archive only, no exfiltration - should not report chain
+artifacts:
+  process:
+    - {pid: 21001, ppid: 1234, name: winrar.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 210001, cmdline: "winrar.exe a C:\\Temp\\data.rar C:\\Users\\admin\\Documents\\*", image_path: "C:\\Temp\\winrar.exe"}
+expect:
+  findings: []

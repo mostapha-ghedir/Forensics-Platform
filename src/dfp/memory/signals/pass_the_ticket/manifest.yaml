@@ -1,0 +1,25 @@
+id: memory.pass_the_ticket
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: ['process']
+signal:
+  weight: 2.9
+  group: credential_access_artifacts
+  baseline_artifact: process
+  confidence: 0.85
+  description: >
+    Detection of Pass-the-Ticket (T1550.003): Kerberos ticket usage, kirby, Rubeus.
+  status: experimental
+  rationale: >
+    Pass-the-Ticket allows lateral movement using captured Kerberos tickets.
+  references:
+    - "MITRE ATT&CK T1550.003 https://attack.mitre.org/techniques/T1550.003/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1550.003
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_rubeus_ptt.yaml]
+  negative: [cases/negative_clean.yaml]

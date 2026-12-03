@@ -1,0 +1,8 @@
+description: scheduled task named "Windows Update" but runs from Temp
+artifacts:
+  process:
+    - {pid: 1000, ppid: 4, name: svchost.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 10000}
+  scheduled_task:
+    - {owner_pid: 1000, task_name: "Windows Update", task_path: "\\Microsoft\\Windows\\WindowsUpdate", command: "C:\\Users\\user\\AppData\\Local\\Temp\\malware.exe", author: "SYSTEM", enabled: true}
+expect:
+  pids: [1000]

@@ -1,0 +1,6 @@
+description: legitimate admin without archiving
+artifacts:
+  process:
+    - {pid: 15001, ppid: 4, name: notepad.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 150001, cmdline: "notepad.exe", image_path: "C:\\Windows\\System32\\notepad.exe"}
+expect:
+  pids: []

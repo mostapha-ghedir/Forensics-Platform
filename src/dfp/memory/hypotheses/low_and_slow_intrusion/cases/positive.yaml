@@ -1,0 +1,17 @@
+description: a document spawns a shell that drops two tools; both flagged, started within minutes, both call one outside address
+artifacts:
+  process:
+    - {pid: 4, ppid: 0, name: "System", image_path: "C:\\Windows\\system32\\System", create_time: "2026-01-01T00:00:00Z", eprocess_addr: 16384}
+    - {pid: 800, ppid: 4, name: "explorer.exe", image_path: "C:\\Windows\\explorer.exe", create_time: "2026-01-01T12:00:00Z", eprocess_addr: 3276800}
+    - {pid: 900, ppid: 800, name: "WINWORD.EXE", image_path: "C:\\Program Files\\Microsoft Office\\WINWORD.EXE", create_time: "2026-01-01T12:00:05Z", eprocess_addr: 3686400}
+    - {pid: 910, ppid: 900, name: "powershell.exe", image_path: "C:\\Windows\\system32\\powershell.exe", cmdline: "powershell.exe -nop -w hidden -enc SQBFAFgA", create_time: "2026-01-01T12:00:20Z", eprocess_addr: 3727360}
+    - {pid: 920, ppid: 910, name: "update.exe", image_path: "C:\\Users\\Public\\update.exe", create_time: "2026-01-01T12:01:00Z", eprocess_addr: 3768320}
+    - {pid: 930, ppid: 910, name: "helper.exe", image_path: "C:\\Users\\Public\\helper.exe", create_time: "2026-01-01T12:02:00Z", eprocess_addr: 3809280}
+  memory_region:
+    - {owner_pid: 920, start_addr: 65536, end_addr: 69632, protection: PAGE_EXECUTE_READWRITE, is_private: true}
+    - {owner_pid: 930, start_addr: 65536, end_addr: 69632, protection: PAGE_EXECUTE_READWRITE, is_private: true}
+  connection:
+    - {owner_pid: 920, protocol: TCPv4, remote_addr: 203.0.113.9, remote_port: 443, state: ESTABLISHED}
+    - {owner_pid: 930, protocol: TCPv4, remote_addr: 203.0.113.9, remote_port: 8080, state: ESTABLISHED}
+expect:
+  findings: [memory.low_and_slow_intrusion]

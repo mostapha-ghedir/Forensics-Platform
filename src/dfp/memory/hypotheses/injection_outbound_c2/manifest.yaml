@@ -1,0 +1,14 @@
+id: memory.injection_outbound_c2
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Possible code injection with outbound network activity (C2). Combines injection signal with
+    network connection. Requires content match (YARA) for verification.
+  status: draft
+attack:
+  - {technique: T1055, attack_version: "20.0"}
+  - {technique: T1071, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_confirmed.yaml]
+  negative: [cases/negative_jit_browser.yaml]

@@ -1,0 +1,8 @@
+description: legitimate admin without C2 exfiltration
+artifacts:
+  process:
+    - {pid: 41001, ppid: 4, name: chrome.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 410001, cmdline: "chrome.exe", image_path: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"}
+  connection:
+    - {owner_pid: 41001, protocol: "TCPv4", local_addr: "10.0.0.5", local_port: 49225, remote_addr: "142.250.1.100", remote_port: 443, state: "ESTABLISHED"}
+expect:
+  pids: []

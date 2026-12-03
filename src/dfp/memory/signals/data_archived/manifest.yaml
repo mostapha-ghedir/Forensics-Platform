@@ -1,0 +1,27 @@
+id: memory.data_archived
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process]
+signal:
+  weight: 2.0
+  group: collection_artifacts
+  baseline_artifact: process
+  confidence: 0.75
+  description: >
+    Detection of archive collected data (T1560): adversaries compress collected
+    data into archives (rar, zip, 7z, tar) before exfiltration.
+  status: experimental
+  rationale: >
+    Data archiving is a collection stage that prepares stolen data for exfiltration;
+    unusual archive creation by non-archiving tools is suspicious.
+  references:
+    - "MITRE ATT&CK T1560 (Archive Collected Data) https://attack.mitre.org/techniques/T1560/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1560
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_winrar.yaml]
+  negative: [cases/negative_legitimate_admin.yaml]

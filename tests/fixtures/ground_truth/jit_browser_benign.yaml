@@ -1,0 +1,8 @@
+expect_findings: []
+expect_signals:
+  - memory.outbound_connection
+  - memory.rwx_private_region
+  - memory.memory_region_rwx
+  - memory.automated_exfiltration
+  - memory.masquerade_task_service
+  - memory.meta_process_burst

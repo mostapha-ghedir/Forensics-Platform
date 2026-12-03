@@ -1,0 +1,10 @@
+description: IIS worker process w3wp.exe with SeImpersonatePrivilege — legitimate (must not fire)
+artifacts:
+  process:
+    - {pid: 4, ppid: 0, name: System, create_time: "2026-01-01T00:00:00Z", eprocess_addr: 4096}
+    - {pid: 900, ppid: 4, name: w3wp.exe, create_time: "2026-01-01T00:01:00Z", eprocess_addr: 8192,
+       image_path: "C:\\Windows\\System32\\inetsrv\\w3wp.exe"}
+  process_privileges:
+    - {owner_pid: 900, privilege_name: SeImpersonatePrivilege, attributes: 3, is_enabled: true}
+expect:
+  pids: []

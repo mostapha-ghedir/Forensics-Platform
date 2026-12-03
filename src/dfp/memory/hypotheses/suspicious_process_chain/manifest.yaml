@@ -1,0 +1,22 @@
+id: memory.suspicious_process_chain
+kind: hypothesis
+version: 0.1.0
+attack:
+  - {technique: T1036.005, attack_version: "20.0"}
+  - {technique: T1134.004, attack_version: "20.0"}
+  - {technique: T1071, attack_version: "20.0"}
+  - {technique: T1055, attack_version: "20.0"}
+tests:
+  positive: [cases/positive.yaml]
+  negative: [cases/negative.yaml]
+hypothesis:
+  description: >
+    A process exhibits multiple suspicious behaviors: masquerading as legitimate binary (T1036.005),
+    spoofed parent PID (T1134.004), outbound C2 connection (T1071), cross-process handle abuse
+    (T1055), and/or private RWX memory (T1055). This combination warrants deep inspection
+    (malfind, hollowprocesses, cmdscan, shimcache) even if no single indicator is conclusive.
+  status: draft
+  rationale: >
+    Combining multiple weak indicators (masquerade, spoofed parent, C2, handle abuse, RWX)
+    reduces false positives compared to any single signal. Deep extractors (malfind, hollowprocesses,
+    cmdscan, shimcache, userassist) can confirm or refute the hypothesis.

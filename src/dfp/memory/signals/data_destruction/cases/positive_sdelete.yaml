@@ -1,0 +1,6 @@
+description: sdelete secure deletion
+artifacts:
+  process:
+    - {pid: 56000, ppid: 1234, name: 'sdelete.exe', create_time: '2026-01-01T12:00:00Z', eprocess_addr: 560000, cmdline: 'sdelete -s -q C:\\Users', image_path: 'C:\\Temp\\sdelete.exe'}
+expect:
+  any_hits: true

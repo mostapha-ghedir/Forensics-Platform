@@ -1,0 +1,30 @@
+id: memory.wmi_child_process
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process]
+signal:
+  weight: 1.3
+  group: execution_artifacts
+  baseline_artifact: process
+  confidence: 0.7
+  description: >
+    A suspicious process (cmd.exe, powershell.exe, cscript.exe, wscript.exe, mshta.exe,
+    certutil.exe, regsvr32.exe, rundll32.exe) is spawned directly by WMI provider host
+    (WmiPrvSE.exe) or by WMIC. WMI is a common living-off-the-land execution technique
+    (T1047). Legitimate WMI children are rare and typically limited to management tools.
+  status: experimental
+  rationale: >
+    WmiPrvSE.exe spawning cmd/powershell is a well-documented lateral movement and execution
+    indicator. Verified against ATT&CK T1047 and multiple public incident reports.
+  references:
+    - "MITRE ATT&CK T1047 Windows Management Instrumentation https://attack.mitre.org/techniques/T1047/"
+    - "https://www.elastic.co/blog/hunting-for-persistence-using-elastic-security-part-1"
+    - "https://thedfirreport.com/2021/03/29/sodinokibi-aka-revil-ransomware/"
+  weight_basis: expert_guess
+attack:
+  - technique: T1047
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_wmi_cmd.yaml]
+  negative: [cases/negative_wmi_legit.yaml]

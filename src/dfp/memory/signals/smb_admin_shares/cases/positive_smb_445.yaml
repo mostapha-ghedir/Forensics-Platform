@@ -1,0 +1,6 @@
+description: SMB to remote host
+artifacts:
+  connection:
+    - {owner_entity_id: 'proc:000000000000000000000001', owner_pid: 4100, protocol: 'TCPv4', local_addr: '10.0.0.5', local_port: 49235, remote_addr: '10.0.0.100', remote_port: 445, state: 'ESTABLISHED'}
+expect:
+  any_hits: true

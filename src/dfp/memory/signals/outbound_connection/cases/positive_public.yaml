@@ -1,0 +1,8 @@
+description: established connection to a public address
+artifacts:
+  process:
+    - {pid: 800, ppid: 4, name: app.exe, create_time: "2026-01-01T00:00:00Z", eprocess_addr: 4096}
+  connection:
+    - {owner_pid: 800, protocol: TCPv4, local_addr: 10.0.0.5, local_port: 50000, remote_addr: 93.184.216.34, remote_port: 443, state: ESTABLISHED}
+expect:
+  pids: [800]

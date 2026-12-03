@@ -1,0 +1,6 @@
+description: large outbound transfer to external IP
+artifacts:
+  connection:
+    - {owner_pid: 7000, protocol: "TCPv4", local_addr: "10.0.0.5", local_port: 49204, remote_addr: "198.51.100.20", remote_port: 443, state: "ESTABLISHED"}
+expect:
+  any_hits: true

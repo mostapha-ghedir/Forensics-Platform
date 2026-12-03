@@ -1,0 +1,24 @@
+description: Process hollowing - unbacked executable memory with malfind hit
+artifacts:
+  process:
+    - pid: 7800
+      ppid: 1234
+      name: "svchost.exe"
+      image_path: "C:\\Windows\\System32\\svchost.exe"
+      create_time: "2026-01-01T12:00:00Z"
+  memory_region:
+    - owner_pid: 7800
+      start_addr: 4294967296
+      end_addr: 4295067296
+      protection: "PAGE_EXECUTE_READWRITE"
+      is_private: true
+      mapped_file: ""
+  malfind_hit:
+    - owner_pid: 7800
+      start_vpn: 4294967296
+      end_vpn: 4295067296
+      protection: "PAGE_EXECUTE_READWRITE"
+      note: "MZ header at offset 0, different from original image"
+  loaded_module: []
+expect:
+  pids: [7800]

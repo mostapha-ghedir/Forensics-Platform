@@ -1,0 +1,31 @@
+id: memory.process_doppelganging
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, hollow_process]
+signal:
+  weight: 2.8
+  group: injection_artifacts
+  baseline_artifact: hollow_process
+  confidence: 0.82
+  description: >
+    Process doppelgänging combines TxF (Transactional NTFS) with process hollowing:
+    a malicious image is written to a transacted file handle (never committed to disk),
+    mapped into a new process, then the transaction is rolled back. Vol3 hollowprocesses
+    detects the resulting memory/disk image mismatch. Combined with a ghost_process or
+    hollow_process indicator this is a high-confidence doppelgänging signal. T1055.013.
+  status: experimental
+  rationale: >
+    Process doppelgänging was introduced at Black Hat 2017. It produces a hollow_process
+    artifact because the in-memory image differs from what is on disk. Verified against
+    ATT&CK T1055.013 and Volatility hollowprocesses documentation.
+  references:
+    - "MITRE ATT&CK T1055.013 Process Doppelgänging https://attack.mitre.org/techniques/T1055/013/"
+    - "https://www.blackhat.com/docs/eu-17/materials/eu-17-Liberman-Lost-In-Transaction-Process-Doppelganging.pdf"
+  weight_basis: expert_guess
+attack:
+  - technique: T1055.013
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_hollow_doppel.yaml]
+  negative: [cases/negative_clean_process.yaml]

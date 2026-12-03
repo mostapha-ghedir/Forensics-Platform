@@ -1,0 +1,6 @@
+description: no indicator removal
+artifacts:
+  process:
+    - {pid: 54001, ppid: 1234, name: 'explorer.exe', create_time: '2026-01-01T12:00:00Z', eprocess_addr: 540001, cmdline: 'explorer.exe', image_path: 'C:\\Windows\\explorer.exe'}
+expect:
+  any_hits: false

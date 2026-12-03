@@ -1,0 +1,8 @@
+description: suspicious service running from Temp folder
+artifacts:
+  process:
+    - {pid: 5000, ppid: 4, name: services.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 50000}
+  handle:
+    - {owner_pid: 5000, handle_type: "Service", target_name: "C:\\Users\\user\\AppData\\Local\\Temp\\malicious_service.exe", target_pid: 5000, granted_access: 983551}
+expect:
+  pids: [5000]

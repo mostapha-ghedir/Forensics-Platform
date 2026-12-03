@@ -1,0 +1,13 @@
+id: memory.credential_dumping_candidate
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Confirmed credential dumping via LSASS memory access. Requires lsass handle from user path
+    signal. Conservative weight; verify with malfind/hollow_process if available.
+  status: draft
+attack:
+  - {technique: T1003.001, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_confirmed.yaml]
+  negative: [cases/negative_system_process.yaml]

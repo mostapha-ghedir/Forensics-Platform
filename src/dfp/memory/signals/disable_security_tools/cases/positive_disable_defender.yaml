@@ -1,0 +1,8 @@
+description: Windows Defender real-time protection disabled via registry
+artifacts:
+  process:
+    - {pid: 1000, ppid: 4, name: services.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 10000}
+  registry_key:
+    - {owner_pid: 1000, key_path: "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\\Real-Time Protection", value_name: "DisableRealtimeMonitoring", value_data: "1", key_type: "Policy"}
+expect:
+  pids: [1000]

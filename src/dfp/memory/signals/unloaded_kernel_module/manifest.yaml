@@ -1,0 +1,32 @@
+id: memory.unloaded_kernel_module
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [kernel_module]
+signal:
+  weight: 1.5
+  group: rootkit_kernel_threats
+  baseline_artifact: kernel_module
+  confidence: 0.7
+  description: >
+    Previously loaded kernel module that has been unloaded. Rootkits and anti-forensics tools often
+    load a driver, perform their malicious actions (e.g., hook SSDT, patch kernel), then unload
+    the driver to hide evidence. The unloadedmodules plugin can detect these.
+  status: experimental
+  rationale: >
+    Legitimate drivers rarely unload on Windows (they typically stay loaded until reboot).
+    An unloaded kernel module, especially one that was not from Microsoft, warrants investigation.
+  references:
+    - "Russinovich, Solomon, Ionescu - Windows Internals Part 1, 7th Ed., Ch. 9 (Driver Loading/Unloading)"
+    - "MITRE ATT&CK T1014 (Rootkit), T1070.006 (Indicator Removal: Timestamp)"
+    - "https://github.com/volatilityfoundation/volatility3/blob/master/volatility3/framework/plugins/windows/unloadedmodules.py"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1014
+    attack_version: "20.0"
+  - technique: T1070.006
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_unloaded_module.yaml]
+  negative: [cases/negative_no_unloaded.yaml]

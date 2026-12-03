@@ -1,0 +1,21 @@
+id: memory.low_and_slow_intrusion
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Several processes under one parent are each only mildly suspicious, but together they cover many attack stages, were started close in time, and report to the same outside address. Built only from meta-signals so evidence is not counted twice.
+  status: experimental
+  rationale: >
+    Real intrusions are rarely one loud event. They are a chain of ordinary-looking steps spread over a process tree. Rewarding breadth of stages, closeness in time and shared infrastructure finds them without needing each step to be suspicious alone.
+  references:
+    - "MITRE ATT&CK tactics (https://attack.mitre.org/tactics/enterprise/)"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - {technique: T1059, attack_version: "20.0"}
+  - {technique: T1055, attack_version: "20.0"}
+  - {technique: T1071, attack_version: "20.0"}
+  - {technique: T1204.002, attack_version: "20.0"}
+tests:
+  positive: [cases/positive.yaml]
+  negative: [cases/negative.yaml]

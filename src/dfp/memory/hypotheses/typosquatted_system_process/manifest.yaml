@@ -1,0 +1,12 @@
+id: memory.typosquatted_system_process
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    A process is named one character away from a core Windows process, optionally with an outbound connection from the same process.
+  status: draft
+attack:
+  - {technique: T1036.005, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_case.yaml]
+  negative: [cases/negative_case.yaml]

@@ -1,0 +1,12 @@
+description: hollowing indicator
+artifacts:
+  process:
+    - {pid: 3333, ppid: 1, name: svchost.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 9000}
+  hollow_process:
+    - {owner_pid: 3333, process_name: svchost.exe, note: "hollow"}
+  connection:
+    - {owner_pid: 3333, local_addr: "192.168.1.100", local_port: 5555, remote_addr: "8.8.8.8", remote_port: 80, proto: "TCP", state: "ESTABLISHED"}
+  suspicious_thread:
+    - {owner_pid: 3333, thread_id: 4000, start_addr: 1000, note: "suspicious"}
+expect:
+  findings: [memory.process_hollowing_candidate]

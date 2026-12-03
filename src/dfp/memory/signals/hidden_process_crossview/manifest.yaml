@@ -1,0 +1,20 @@
+id: memory.hidden_process_crossview
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, process_visibility]
+signal:
+  weight: 1.0
+  group: stealth_artifacts
+  baseline_artifact: process_visibility
+  confidence: 0.7
+  description: >
+    Process found by psscan and thrdscan but absent from pslist (unlinked from the active process
+    list). Uncalibrated. An earlier version flagged any row with a missing view and fired on every
+    process of a real image (psxview returns two complementary rows per process): see LEARNINGS.
+attack:
+  - technique: T1014
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive.yaml]
+  negative: [cases/negative.yaml, cases/negative_real_shape_merged.yaml, cases/negative_terminated.yaml]

@@ -1,0 +1,34 @@
+id: memory.extra_window_memory_injection
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, handle, memory_region]
+signal:
+  weight: 2.5
+  group: injection_artifacts
+  baseline_artifact: handle
+  confidence: 0.82
+  description: >
+    Extra Window Memory Injection (T1055.011) — a process injects code into the extra window memory
+    (EWM) of a window class belonging to another process. This requires a handle to the target
+    process with PROCESS_VM_WRITE/OPERATION and the target process must have a window class with
+    extra window memory. The signal detects handles with VM_WRITE/VM_OPERATION to processes that
+    have GUI threads (user32.dll loaded), and correlates with memory_region showing RWX regions
+    in the target process. Used by malware to execute code in the context of a GUI process.
+  status: experimental
+  rationale: >
+    T1055.011 is a less common but stealthy injection technique targeting window class extra memory.
+    It requires VM_WRITE/OPERATION to a GUI process. Correlation with RWX memory regions in the
+    target increases fidelity. Verified against Windows window class architecture and ATT&CK.
+  references:
+    - "MITRE ATT&CK T1055.011 (Extra Window Memory Injection) https://attack.mitre.org/techniques/T1055/011/"
+    - "https://learn.microsoft.com/en-us/windows/win32/winmsg/window-classes"
+    - "https://github.com/volatilityfoundation/volatility3/blob/master/volatility3/framework/plugins/windows/vadinfo.py"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1055.011
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_ewm_injection.yaml]
+  negative: [cases/negative_legitimate_gui.yaml]

@@ -1,0 +1,12 @@
+title: Persistence via suspicious scheduled task
+description: >
+  A scheduled task with suspicious command (PowerShell, cmd.exe, wscript, cscript) or path (Temp, AppData).
+  The signal excludes known legitimate tasks (Chrome updater, AV scans, Windows maintenance). This hypothesis
+  elevates the signal to a finding when the suspicious task is confirmed.
+prior: -0.5
+synergy: 0.0
+roles:
+  scheduled_task: {signal: memory.scheduled_task_persistence, required: true}
+relations: []
+verify:
+  - {artifact: scheduled_task, params: {}}

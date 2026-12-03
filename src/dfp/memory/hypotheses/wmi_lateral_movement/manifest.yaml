@@ -1,0 +1,15 @@
+id: memory.wmi_lateral_movement
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    WMI spawns a suspicious child process AND that child (or its WMI parent) has an
+    outbound network connection — a classic lateral movement pattern where an attacker
+    uses WMI to execute commands on a remote host or beacon out after execution.
+  status: draft
+attack:
+  - {technique: T1047, attack_version: "20.0"}
+  - {technique: T1021, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_wmi_net.yaml]
+  negative: [cases/negative_wmi_no_net.yaml]

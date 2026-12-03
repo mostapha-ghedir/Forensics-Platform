@@ -1,0 +1,9 @@
+description: legitimate system process with SeDebugPrivilege (lsass)
+artifacts:
+  process:
+    - {pid: 700, ppid: 4, name: lsass.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 8000}
+  process_privileges:
+    - {owner_pid: 700, privilege_name: "SeDebugPrivilege", attributes: 3, is_enabled: true}
+    - {owner_pid: 700, privilege_name: "SeTcbPrivilege", attributes: 3, is_enabled: true}
+expect:
+  pids: []

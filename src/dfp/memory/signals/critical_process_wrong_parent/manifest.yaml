@@ -1,0 +1,26 @@
+id: memory.critical_process_wrong_parent
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process]
+signal:
+  weight: 2.6
+  group: process_lineage
+  baseline_artifact: process
+  confidence: 0.8
+  status: experimental
+  description: >
+    lsass.exe, services.exe or lsm.exe whose parent process is found and is not wininit.exe (Windows Vista and later).
+  rationale: >
+    These processes are started by wininit.exe at boot; any other parent suggests a fake process or a spoofed parent (T1036/T1134.004). A parent that is not found is NOT flagged (it may simply be outside the dump).
+  references:
+    - "SANS DFIR 'Hunt Evil' poster: expected parent/child relationships and singleton Windows processes"
+    - "MITRE ATT&CK T1134.004 (Parent PID Spoofing)"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1036.005
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_lsass_under_explorer.yaml]
+  negative: [cases/negative_normal_lineage.yaml]

@@ -1,0 +1,32 @@
+id: memory.dll_sideloading
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process]
+signal:
+  weight: 1.8
+  group: defense_evasion_artifacts
+  baseline_artifact: process
+  confidence: 0.72
+  description: >
+    A signed legitimate binary (Teams, OneDrive, Zoom, AnyDesk, etc.) running from a
+    user-writable directory (Temp, AppData, Downloads, Desktop). DLL sideloading abuses
+    the Windows DLL search order: a malicious DLL placed next to a signed binary is loaded
+    instead of the legitimate one. The binary itself is clean; its location is the anomaly.
+    T1574.002 DLL Side-Loading.
+  status: experimental
+  rationale: >
+    DLL sideloading is a well-documented APT technique. Signed binaries in user-writable
+    locations are anomalous; they should reside in Program Files or System32.
+    Verified against ATT&CK T1574.002 and multiple APT reports.
+  references:
+    - "MITRE ATT&CK T1574.002 DLL Side-Loading https://attack.mitre.org/techniques/T1574/002/"
+    - "https://www.mandiant.com/resources/blog/dll-side-loading-a-thorn-in-the-side-of-the-av-industry"
+    - "https://attack.mitre.org/groups/G0096/"
+  weight_basis: expert_guess
+attack:
+  - technique: T1574.002
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_signed_in_temp.yaml]
+  negative: [cases/negative_signed_in_programfiles.yaml]

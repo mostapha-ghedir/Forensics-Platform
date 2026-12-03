@@ -1,0 +1,6 @@
+description: command line with password in cleartext
+artifacts:
+  process:
+    - {pid: 39000, ppid: 1234, name: cmd.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 390000, cmdline: "net use \\\\server\\share password123 /user:admin", image_path: "C:\\Windows\\System32\\cmd.exe"}
+expect:
+  pids: [39000]

@@ -1,0 +1,11 @@
+description: legitimate debugger using APC for thread inspection
+artifacts:
+  process:
+    - {pid: 2000, ppid: 4, name: windbg.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 20000}
+    - {pid: 3000, ppid: 4, name: target.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 30000}
+  handle:
+    - {owner_pid: 2000, target_pid: 4000, target_name: "target.exe", handle_type: "Thread", granted_access: 2097151}
+  suspicious_thread:
+    - {owner_pid: 3000, tid: 4000, start_address: 140700000000000, start_path: "C:\\Windows\\System32\\kernel32.dll", protection: "RX", note: "normal thread"}
+expect:
+  pids: []

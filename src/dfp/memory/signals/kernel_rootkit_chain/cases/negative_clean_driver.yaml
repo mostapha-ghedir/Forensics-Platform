@@ -1,0 +1,13 @@
+description: clean system with legitimate drivers only
+artifacts:
+  process:
+    - {pid: 2000, ppid: 4, name: System, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 20000}
+  kernel_driver:
+    - {owner_pid: 2000, driver_name: "ntfs.sys", driver_path: "C:\\Windows\\System32\\drivers\\ntfs.sys", service_name: "ntfs", service_type: "KERNEL_DRIVER", start_type: "BOOT"}
+    - {owner_pid: 2000, driver_name: "tcpip.sys", driver_path: "C:\\Windows\\System32\\drivers\\tcpip.sys", service_name: "tcpip", service_type: "KERNEL_DRIVER", start_type: "SYSTEM"}
+  ssdt_hook:
+    - {owner_pid: 2000, hook_index: 5, function_name: "NtCreateProcess", hook_addr: 140700000000000, module_name: "ntoskrnl.exe", is_hooked: false}
+  system_callback:
+    - {owner_pid: 2000, callback_type: "PsSetCreateProcessNotifyRoutine", callback_addr: 140700000000100, module_name: "ntoskrnl.exe", callback_func: "LegitCallback"}
+expect:
+  pids: []

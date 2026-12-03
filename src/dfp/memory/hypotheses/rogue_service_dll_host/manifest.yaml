@@ -1,0 +1,22 @@
+id: memory.rogue_service_dll_host
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    A service host process runs a service whose DLL sits outside the Windows system folders, and/or has
+    loaded a DLL from a user-writable folder, a standard persistence-in-a-trusted-process technique.
+  status: experimental
+  rationale: >
+    Hosting attacker code inside svchost gives SYSTEM privileges, survives reboot through the service
+    registration, and hides behind a trusted process name. The service-registration clue and the
+    loaded-library clue come from different artifacts, so agreeing on one process is strong.
+  references:
+    - "MITRE ATT&CK T1543.003, T1574.001"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - {technique: T1543.003, attack_version: "20.0"}
+  - {technique: T1574.001, attack_version: "20.0"}
+tests:
+  positive: [cases/positive.yaml]
+  negative: [cases/negative.yaml]

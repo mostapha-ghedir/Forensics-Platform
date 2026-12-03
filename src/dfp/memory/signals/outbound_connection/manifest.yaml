@@ -1,0 +1,26 @@
+id: memory.outbound_connection
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, connection]
+signal:
+  weight: 0.3
+  group: network
+  baseline_artifact: connection
+  confidence: 0.4
+  description: >
+    An established connection to a public address. Extremely common, so the weight is tiny;
+    it only matters in combination with other evidence on the same process.
+  status: experimental
+  rationale: >
+    Outbound connections to public IPs are ubiquitous but when combined with injection signals
+    or suspicious processes can indicate C2. T1071 Application Layer Protocol.
+  references:
+    - "MITRE ATT&CK T1071 https://attack.mitre.org/techniques/T1071/"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1071
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_public.yaml]
+  negative: [cases/negative_private.yaml]

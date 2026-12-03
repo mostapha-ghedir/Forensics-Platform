@@ -1,0 +1,6 @@
+description: DNS exfiltration to external server
+artifacts:
+  connection:
+    - {owner_pid: 42000, owner_entity_id: proc:000000000000000000000042, protocol: "DNS", local_addr: "10.0.0.5", local_port: 49226, remote_addr: "203.0.113.60", remote_port: 53, state: "ESTABLISHED"}
+expect:
+  any_hits: true

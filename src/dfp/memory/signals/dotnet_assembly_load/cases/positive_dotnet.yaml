@@ -1,0 +1,22 @@
+description: .NET assembly loaded from memory - Cobalt Strike execute-assembly
+artifacts:
+  process:
+    - pid: 5600
+      ppid: 1234
+      name: "powershell.exe"
+      image_path: "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+      create_time: "2026-01-01T12:00:00Z"
+  memory_region:
+    - owner_pid: 5600
+      start_addr: 3221225472
+      end_addr: 3221325472
+      protection: "PAGE_EXECUTE_READ"
+      is_private: true
+      mapped_file: ""
+  scan_hit:
+    - owner_pid: 5600
+      rule: "dotnet_assembly_memory_load"
+      offset: 4096
+  loaded_module: []
+expect:
+  pids: [5600]

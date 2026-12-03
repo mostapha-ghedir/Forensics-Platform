@@ -1,0 +1,8 @@
+description: phishing chain on same entity
+artifacts:
+  process:
+    - {pid: 51000, ppid: 1234, name: outlook.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 510000, cmdline: "outlook.exe /attach invoice.exe && w3wp.exe -c shell.aspx && procdump.exe -ma lsass.exe", image_path: "C:\\Program Files\\Microsoft Office\\root\\Office16\\OUTLOOK.EXE"}
+  connection:
+    - {owner_pid: 51000, protocol: "TCPv4", local_addr: "10.0.0.5", local_port: 49233, remote_addr: "203.0.113.90", remote_port: 80, state: "ESTABLISHED"}
+expect:
+  findings: [memory.phishing_chain]

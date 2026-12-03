@@ -1,0 +1,25 @@
+id: memory.virtualization_sandbox_evasion
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: ['process']
+signal:
+  weight: 2.0
+  group: evasion_artifacts
+  baseline_artifact: process
+  confidence: 0.7
+  description: >
+    Detection of virtualization/sandbox evasion strings (T1497): VBox, VMware, QEMU references.
+  status: experimental
+  rationale: >
+    Malware checks for virtualization artifacts to avoid analysis sandboxes.
+  references:
+    - "MITRE ATT&CK T1497 https://attack.mitre.org/techniques/T1497/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1497
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_vbox.yaml]
+  negative: [cases/negative_clean.yaml]

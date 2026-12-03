@@ -1,0 +1,19 @@
+title: Credential access via code injection in sensitive process
+description: >
+  Malfind hit in a sensitive system process (lsass.exe, winlogon.exe, services.exe, csrss.exe, smss.exe,
+  System, explorer.exe, svchost.exe, wininit.exe) combined with a user-mode handle to lsass.exe
+  and/or classic PE injection indicators (malfind + hollowing correlation). High confidence attack chain
+  targeting credential access (T1003.001) via process injection (T1055.001).
+prior: -1.5
+synergy: 2.5
+roles:
+  injection: {signal: memory.malfind_sensitive_process, required: true}
+  lsass_handle: {signal: memory.lsass_handle_user_path, required: false}
+  pe_injection: {signal: memory.pe_injection_classic, required: false}
+relations:
+  - {kind: same_entity, roles: [injection, lsass_handle]}
+  - {kind: same_entity, roles: [injection, pe_injection]}
+verify:
+  - {artifact: malfind_hit, params: {}}
+  - {artifact: handle, params: {target_name_contains: "lsass"}}
+  - {artifact: hollow_process, params: {}}

@@ -1,0 +1,6 @@
+description: VBox string in cmdline
+artifacts:
+  process:
+    - {pid: 44000, ppid: 1234, name: 'svchost.exe', create_time: '2026-01-01T12:00:00Z', eprocess_addr: 440000, cmdline: 'check vboxdrv.sys', image_path: 'C:\\Temp\\svchost.exe'}
+expect:
+  any_hits: true

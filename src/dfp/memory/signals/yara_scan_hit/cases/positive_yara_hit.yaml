@@ -1,0 +1,6 @@
+description: YARA rule matched malicious pattern
+artifacts:
+  scan_hit:
+    - {owner_pid: 24000, rule: "Trojan.Generic.KD", offset: 0x50000}
+expect:
+  any_hits: true

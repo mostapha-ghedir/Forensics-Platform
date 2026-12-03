@@ -1,0 +1,6 @@
+description: PE tag malfind
+artifacts:
+  malfind_hit:
+    - {entity_id: 'mem:000000000000000000000001', owner_entity_id: 'proc:000000000000000000000001', owner_pid: 4100, start_vpn: 4096, end_vpn: 8192, protection: 'PAGE_EXECUTE_READWRITE', tag: 'PE_INJECTED', commit_charge: 100, private_memory: true, note: 'pe injection'}
+expect:
+  any_hits: true

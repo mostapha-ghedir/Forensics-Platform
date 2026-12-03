@@ -1,0 +1,8 @@
+description: system + software + account discovery + remote services on same entity
+artifacts:
+  process:
+    - {pid: 20000, ppid: 1234, name: cmd.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 200000, cmdline: "systeminfo /fo csv && wmic product get name && net user /domain && mstsc.exe /v:10.0.0.100", image_path: "C:\\Windows\\System32\\cmd.exe"}
+  connection:
+    - {owner_pid: 20000, protocol: "TCPv4", local_addr: "10.0.0.5", local_port: 49217, remote_addr: "10.0.0.100", remote_port: 3389, state: "ESTABLISHED"}
+expect:
+  findings: [memory.discovery_lateral_chain]

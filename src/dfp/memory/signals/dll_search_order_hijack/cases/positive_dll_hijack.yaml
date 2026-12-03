@@ -1,0 +1,8 @@
+description: notepad.exe loads version.dll from Temp (DLL hijack)
+artifacts:
+  process:
+    - {pid: 1000, ppid: 4, name: notepad.exe, image_path: "C:\\Windows\\System32\\notepad.exe", create_time: "2026-01-01T12:00:00Z", eprocess_addr: 10000}
+  memory_region:
+    - {owner_pid: 1000, start_addr: 140700000000000, end_addr: 140700001000000, protection: "RX", mapped_file: "C:\\Users\\user\\AppData\\Local\\Temp\\version.dll", is_private: true}
+expect:
+  pids: [1000]

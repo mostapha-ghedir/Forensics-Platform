@@ -1,0 +1,25 @@
+id: memory.network_share_connection
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: ['process']
+signal:
+  weight: 1.3
+  group: lateral_movement_artifacts
+  baseline_artifact: process
+  confidence: 0.65
+  description: >
+    Detection of network share connection (T1135): net use, \\server\share.
+  status: experimental
+  rationale: >
+    Network share connections indicate lateral movement and data staging on remote shares.
+  references:
+    - "MITRE ATT&CK T1135 https://attack.mitre.org/techniques/T1135/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1135
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_net_use.yaml]
+  negative: [cases/negative_clean.yaml]

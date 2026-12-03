@@ -1,0 +1,25 @@
+id: memory.software_packing
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: ['process']
+signal:
+  weight: 1.8
+  group: evasion_artifacts
+  baseline_artifact: process
+  confidence: 0.7
+  description: >
+    Detection of packed/suspicious executables (T1027.002): UPX, packed PE indicators.
+  status: experimental
+  rationale: >
+    Packed executables are commonly used by malware to evade signature detection.
+  references:
+    - "MITRE ATT&CK T1027.002 https://attack.mitre.org/techniques/T1027.002/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1027.002
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_upx.yaml]
+  negative: [cases/negative_clean.yaml]

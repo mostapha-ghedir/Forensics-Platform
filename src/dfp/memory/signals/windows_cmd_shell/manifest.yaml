@@ -1,0 +1,27 @@
+id: memory.windows_cmd_shell
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process]
+signal:
+  weight: 1.3
+  group: execution_artifacts
+  baseline_artifact: process
+  confidence: 0.6
+  description: >
+    Detection of Windows Command Shell (T1059.003): adversaries use cmd.exe for
+    command execution.
+  status: experimental
+  rationale: >
+    Command shell is a common execution technique used by adversaries for running
+    commands and scripts.
+  references:
+    - "MITRE ATT&CK T1059.003 (Windows Command Shell) https://attack.mitre.org/techniques/T1059/003/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1059.003
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_cmd_shell.yaml]
+  negative: [cases/negative_legitimate_admin.yaml]

@@ -1,0 +1,8 @@
+description: unlinked from pslist but alive (found by psscan and thrdscan)
+artifacts:
+  process:
+    - {pid: 4444, ppid: 1, name: hidden.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 5000}
+  process_visibility:
+    - {owner_pid: 4444, process_name: hidden.exe, pslist: false, psscan: true, csrss: true, thrdscan: true}
+expect:
+  pids: [4444]

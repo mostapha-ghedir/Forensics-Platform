@@ -1,0 +1,8 @@
+description: legitimate firewall disable via Group Policy
+artifacts:
+  process:
+    - {pid: 2000, ppid: 4, name: svchost.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 20000}
+  registry_key:
+    - {owner_pid: 2000, key_path: "HKLM\\SOFTWARE\\Policies\\Microsoft\\WindowsFirewall\\DomainProfile", value_name: "EnableFirewall", value_data: "0", key_type: "Policy"}
+expect:
+  pids: []

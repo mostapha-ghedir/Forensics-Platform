@@ -1,0 +1,6 @@
+description: winrar archiving documents to temp
+artifacts:
+  process:
+    - {pid: 15000, ppid: 1234, name: winrar.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 150000, cmdline: "winrar.exe a -r C:\\Temp\\data.rar C:\\Users\\admin\\Documents\\*", image_path: "C:\\Temp\\winrar.exe"}
+expect:
+  pids: [15000]

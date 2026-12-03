@@ -1,0 +1,25 @@
+id: memory.masquerade_clone_instances
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process]
+signal:
+  weight: 1.3
+  group: masquerade_clone
+  baseline_artifact: process
+  confidence: 0.6
+  status: experimental
+  description: >
+    A process with no image path and the same name and parent as a process that runs a Windows-named binary from a user folder.
+  rationale: >
+    Re-launches of a masquerading program (for example after crashes) appear as extra instances. Their own path is unknown, so they are tied to the identified instance by name and parent.
+  references:
+    - "Measured on MemLabs Lab 5: NOTEPAD.EXE pids 1388 and 2056 (no path) under the same explorer.exe as NOTEPAD.EXE pid 2724 (Videos)"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1036.005
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_clone_of_videos_notepad.yaml]
+  negative: [cases/negative_no_masquerade.yaml]

@@ -1,0 +1,6 @@
+description: wevtutil cl security
+artifacts:
+  process:
+    - {pid: 54000, ppid: 1234, name: 'cmd.exe', create_time: '2026-01-01T12:00:00Z', eprocess_addr: 540000, cmdline: 'wevtutil cl security', image_path: 'C:\\Windows\\System32\\cmd.exe'}
+expect:
+  any_hits: true

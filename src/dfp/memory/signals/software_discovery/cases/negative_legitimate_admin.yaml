@@ -1,0 +1,6 @@
+description: legitimate admin without software discovery
+artifacts:
+  process:
+    - {pid: 18001, ppid: 4, name: services.msc, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 180001, cmdline: "services.msc", image_path: "C:\\Windows\\System32\\services.msc"}
+expect:
+  pids: []

@@ -1,0 +1,8 @@
+id: baseline.windows
+kind: baseline
+version: 0.1.0
+baseline:
+  description: "Windows baseline rules for common benign behaviors"
+  rules_file: "rules.yaml"
+provides:
+  baselines: ["windows"]

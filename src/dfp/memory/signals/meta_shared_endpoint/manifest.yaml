@@ -1,0 +1,23 @@
+id: memory.meta_shared_endpoint
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process]
+signal:
+  level: 2
+  weight: 2.0
+  group: meta_shared_infrastructure
+  baseline_artifact: null
+  confidence: 0.65
+  status: experimental
+  description: >
+    At least two different flagged processes talk to the same public remote address.
+  rationale: >
+    Separate malicious components often report to one command-and-control server. Two unrelated processes that are each suspicious and both contact the same outside address are far more telling than either alone. Private ranges are ignored because shared internal servers (domain controllers, proxies) are normal.
+  references:
+    - "MITRE ATT&CK T1071 Application Layer Protocol"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+tests:
+  positive: [cases/positive.yaml]
+  negative: [cases/negative.yaml]

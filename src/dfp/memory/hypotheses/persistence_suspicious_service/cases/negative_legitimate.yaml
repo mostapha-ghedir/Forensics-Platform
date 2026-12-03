@@ -1,0 +1,8 @@
+description: legitimate Windows Defender service (should be filtered by signal baseline)
+artifacts:
+  process:
+    - {pid: 6000, ppid: 4, name: services.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 60000}
+  handle:
+    - {owner_pid: 6000, handle_type: "Service", target_name: "C:\\Program Files\\Windows Defender\\MsMpEng.exe", target_pid: 6000, granted_access: 983551}
+expect:
+  findings: []

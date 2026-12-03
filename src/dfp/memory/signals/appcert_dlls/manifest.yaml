@@ -1,0 +1,33 @@
+id: memory.appcert_dlls
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, registry_key, kernel_driver]
+signal:
+  weight: 2.4
+  group: persistence_artifacts
+  baseline_artifact: registry_key
+  confidence: 0.85
+  description: >
+    AppCert DLLs (T1574.009) — DLLs registered under HKLM\System\CurrentControlSet\Control\Session Manager\AppCertDLLs
+    are loaded into every process that calls CreateProcess, CreateProcessAsUser, CreateProcessWithLogonW,
+    CreateProcessWithTokenW, or WinExec. This provides broad persistence and code execution across processes.
+    Legitimate use is extremely rare. The signal detects non-standard DLLs in AppCertDLLs, correlated
+    with kernel_driver to confirm the DLL is loaded as a driver.
+  status: experimental
+  rationale: >
+    T1574.009 (AppCert DLLs) is a powerful persistence technique. AppCert DLLs load into every
+    process creation call, giving wide code execution. Verified against Windows AppCertDLLs
+    mechanism and ATT&CK.
+  references:
+    - "MITRE ATT&CK T1574.009 (AppCert DLLs) https://attack.mitre.org/techniques/T1574/009/"
+    - "https://learn.microsoft.com/en-us/windows/win32/devnotes/debugging-using-image-file-execution-options"
+    - "https://github.com/volatilityfoundation/volatility3/blob/master/volatility3/framework/plugins/windows/registry/printkey.py"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1574.009
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_appcert_dll.yaml]
+  negative: [cases/negative_empty_appcert.yaml]

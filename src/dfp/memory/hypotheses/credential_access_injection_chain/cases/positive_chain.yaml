@@ -1,0 +1,14 @@
+description: malfind in lsass.exe + lsass handle from user path + pe injection correlation
+artifacts:
+  process:
+    - {pid: 710, ppid: 600, name: lsass.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 20000}
+    - {pid: 9999, ppid: 400, name: malware.exe, create_time: "2026-01-01T12:05:00Z", eprocess_addr: 30000}
+  malfind_hit:
+    - {owner_pid: 710, start_vpn: 50000, end_vpn: 60000, protection: PAGE_EXECUTE_READWRITE, note: "injected thread"}
+    - {owner_pid: 710, start_vpn: 70000, end_vpn: 80000, protection: PAGE_EXECUTE_READ, note: "pe header"}
+  handle:
+    - {owner_pid: 9999, handle_type: Process, target_name: "lsass.exe", target_pid: 710, granted_access: 4194303}
+  hollow_process:
+    - {owner_pid: 710, process_name: lsass.exe, note: "hollow"}
+expect:
+  findings: [memory.credential_access_injection_chain]

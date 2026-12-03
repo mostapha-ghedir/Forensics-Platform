@@ -1,0 +1,6 @@
+description: Rubeus ptt ticket
+artifacts:
+  process:
+    - {pid: 52000, ppid: 1234, name: 'Rubeus.exe', create_time: '2026-01-01T12:00:00Z', eprocess_addr: 520000, cmdline: 'Rubeus.exe ptt /ticket:service.kirbi', image_path: 'C:\\Temp\\Rubeus.exe'}
+expect:
+  any_hits: true

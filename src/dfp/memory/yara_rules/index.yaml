@@ -1,0 +1,42 @@
+# YARA Rule Pack Index
+# Each rule file can be enabled/disabled individually
+# version: rule pack version (increment when rules change)
+# rules: list of rule files with metadata
+
+version: "1.0.0"
+description: "Default YARA rule pack for dfp memory analysis"
+rules:
+  - file: malware.yar
+    enabled: true
+    tags: ["malware", "generic"]
+    description: "Generic malware patterns (shellcode, packers, known families)"
+    source: "community"
+    license: "MIT"
+
+  - file: apt.yar
+    enabled: true
+    tags: ["apt", "targeted"]
+    description: "APT group indicators (APT28, APT29, Lazarus, etc.)"
+    source: "community"
+    license: "MIT"
+
+  - file: suspicious.yar
+    enabled: true
+    tags: ["suspicious", "behavioral"]
+    description: "Suspicious behavioral patterns (reflective loader, process injection, etc.)"
+    source: "dfp"
+    license: "MIT"
+
+  - file: webshell.yar
+    enabled: true
+    tags: ["webshell", "persistence"]
+    description: "Web shell patterns (PHP, ASP, JSP, CGI)"
+    source: "community"
+    license: "MIT"
+
+  - file: ransomware.yar
+    enabled: true
+    tags: ["ransomware", "impact"]
+    description: "Ransomware encryption/behavior patterns"
+    source: "community"
+    license: "MIT"

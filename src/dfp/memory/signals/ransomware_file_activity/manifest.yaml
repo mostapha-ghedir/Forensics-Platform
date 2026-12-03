@@ -1,0 +1,34 @@
+id: memory.ransomware_file_activity
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, handle, connection]
+signal:
+  weight: 2.8
+  group: ransomware
+  baseline_artifact: handle
+  confidence: 0.85
+  description: >
+    A process masquerading as a legitimate system binary (e.g., notepad.exe from non-system path)
+    with an active outbound connection and handles to user documents/pictures/videos.
+    Strong indicator of ransomware encrypting user files while beaconing to C2.
+  status: experimental
+  rationale: >
+    Ransomware often masquerades as legitimate tools (notepad, svchost) from suspicious paths,
+    encrypts user files (handles to Documents/Pictures/Videos), and communicates with C2.
+    This signal correlates masquerade + user file access + network beaconing.
+  references:
+    - "https://attack.mitre.org/techniques/T1486/"
+    - "https://attack.mitre.org/techniques/T1036/005/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1486
+    attack_version: "20.0"
+  - technique: T1036.005
+    attack_version: "20.0"
+  - technique: T1071
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive.yaml]
+  negative: [cases/negative.yaml]

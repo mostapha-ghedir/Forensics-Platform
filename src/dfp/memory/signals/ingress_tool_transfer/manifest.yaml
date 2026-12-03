@@ -1,0 +1,28 @@
+id: memory.ingress_tool_transfer
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, connection]
+signal:
+  weight: 2.0
+  group: collection_artifacts
+  baseline_artifact: process
+  confidence: 0.75
+  description: >
+    Detection of ingress tool transfer (T1105): adversaries download tools or payloads
+    from external sources using curl, wget, bitsadmin, certutil, powershell IWR/Invoke-WebRequest.
+  status: experimental
+  rationale: >
+    Ingress tool transfer is a common adversary technique to stage additional tooling
+    on a compromised host. Download tools spawning network connections to external IPs
+    are strong indicators.
+  references:
+    - "MITRE ATT&CK T1105 (Ingress Tool Transfer) https://attack.mitre.org/techniques/T1105/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1105
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_curl_download.yaml]
+  negative: [cases/negative_legitimate_update.yaml]

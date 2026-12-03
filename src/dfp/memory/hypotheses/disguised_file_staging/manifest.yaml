@@ -1,0 +1,14 @@
+id: memory.disguised_file_staging
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    A file with an obfuscated (Base64) name is opened while a system-named binary runs from a user
+    folder in the same session (T1027 + T1036.005). Reported only when both are present.
+  status: draft
+attack:
+  - {technique: T1027, attack_version: "20.0"}
+  - {technique: T1036.005, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_staging.yaml]
+  negative: [cases/negative_encoded_only.yaml]

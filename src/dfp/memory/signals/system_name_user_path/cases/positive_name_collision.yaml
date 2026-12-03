@@ -1,0 +1,7 @@
+description: NOTEPAD.EXE from a user folder while the real notepad.exe runs from Windows
+artifacts:
+  process:
+    - {pid: 2744, ppid: 1580, name: notepad.exe, image_path: "C:\\Windows\\system32\\notepad.exe", create_time: "2026-01-01T12:00:00Z", eprocess_addr: 8192}
+    - {pid: 2724, ppid: 1580, name: NOTEPAD.EXE, image_path: "C:\\Users\\SmartNet\\Videos\\NOTEPAD.EXE", create_time: "2026-01-01T12:00:30Z", eprocess_addr: 12288}
+expect:
+  pids: [2724]

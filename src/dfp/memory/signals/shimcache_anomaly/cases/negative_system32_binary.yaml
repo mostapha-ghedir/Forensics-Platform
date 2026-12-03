@@ -1,0 +1,11 @@
+description: process running from System32 with shimcache entry — legitimate (must not fire)
+artifacts:
+  process:
+    - {pid: 500, ppid: 4, name: svchost.exe, create_time: "2026-01-01T00:01:00Z",
+       eprocess_addr: 4096,
+       image_path: "C:\\Windows\\System32\\svchost.exe"}
+  shimcache:
+    - {path: "C:\\Windows\\System32\\svchost.exe",
+       last_modified: "2025-06-01T00:00:00Z", executed: true}
+expect:
+  pids: []

@@ -1,0 +1,25 @@
+id: memory.system_dll_name_wrong_place
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, loaded_module]
+signal:
+  weight: 3.0
+  group: dll_masquerade
+  baseline_artifact: null
+  confidence: 0.7
+  status: experimental
+  description: >
+    A DLL named like a core Windows library (ntdll, kernel32, user32, ...) loaded from outside the system folders.
+  rationale: >
+    Core Windows library names exist exactly once, in System32 / SysWOW64 / WinSxS. The same name loaded from anywhere else is a planted copy used for DLL search-order hijacking or side-loading, or a masquerade to look legitimate in a module list.
+  references:
+    - "MITRE ATT&CK T1574.001, T1036.005 Match Legitimate Name or Location"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - {technique: T1574.001, attack_version: "20.0"}
+  - {technique: T1036.005, attack_version: "20.0"}
+tests:
+  positive: [cases/positive.yaml]
+  negative: [cases/negative.yaml]

@@ -1,0 +1,13 @@
+id: memory.masquerade_name_collision
+kind: hypothesis
+version: 0.2.0
+hypothesis:
+  description: >
+    A binary named like one that runs from C:\Windows is running from a user-writable folder
+    (T1036.005), optionally with private RWX memory in the same process.
+  status: draft
+attack:
+  - {technique: T1036.005, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_collision.yaml, cases/positive_clones_and_crashes.yaml]
+  negative: [cases/negative_no_collision.yaml]

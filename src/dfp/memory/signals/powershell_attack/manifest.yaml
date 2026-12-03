@@ -1,0 +1,31 @@
+id: memory.powershell_attack
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process]
+signal:
+  weight: 1.8
+  group: execution_artifacts
+  baseline_artifact: process
+  confidence: 0.65
+  description: >
+    PowerShell process (powershell.exe / pwsh.exe) with suspicious command-line
+    indicators: -EncodedCommand, -ExecutionPolicy Bypass, -WindowStyle Hidden,
+    IEX/Invoke-Expression, DownloadString, or New-Object Net.WebClient. Common in
+    fileless attacks and living-off-the-land binaries (ATT&CK T1059.001).
+  status: experimental
+  rationale: >
+    PowerShell is frequently abused for fileless execution. Vol3 cmdline extracts the
+    full command line. Pattern matching on known malicious indicators is a starting
+    heuristic pending weight calibration.
+  references:
+    - "MITRE ATT&CK T1059.001 (PowerShell)"
+    - "https://github.com/volatilityfoundation/volatility3/blob/master/volatility3/framework/plugins/windows/cmdline.py"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1059.001
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_encoded_command.yaml]
+  negative: [cases/negative_legit_powershell.yaml]

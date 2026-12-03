@@ -1,0 +1,27 @@
+id: memory.data_encrypted_impact
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process]
+signal:
+  weight: 2.8
+  group: impact_artifacts
+  baseline_artifact: process
+  confidence: 0.85
+  description: >
+    Detection of data encrypted for impact (T1486): adversaries encrypt files
+    using ransomware tools like cipher, vssadmin, or crypto libraries.
+  status: experimental
+  rationale: >
+    Data encryption for impact is the final stage of ransomware attacks, making
+    files inaccessible to the victim.
+  references:
+    - "MITRE ATT&CK T1486 (Data Encrypted for Impact) https://attack.mitre.org/techniques/T1486/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1486
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_cipher_encrypt.yaml]
+  negative: [cases/negative_legitimate_admin.yaml]

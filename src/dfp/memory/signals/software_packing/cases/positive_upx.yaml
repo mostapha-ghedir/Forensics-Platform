@@ -1,0 +1,6 @@
+description: UPX packed binary in temp
+artifacts:
+  process:
+    - {pid: 48000, ppid: 1234, name: 'loader.exe', create_time: '2026-01-01T12:00:00Z', eprocess_addr: 480000, cmdline: 'upx -d loader.exe', image_path: 'C:\\Temp\\loader_upx.exe'}
+expect:
+  any_hits: true

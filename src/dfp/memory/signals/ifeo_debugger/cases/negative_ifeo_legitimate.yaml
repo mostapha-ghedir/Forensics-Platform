@@ -1,0 +1,8 @@
+description: legitimate IFEO Debugger for Visual Studio debugging
+artifacts:
+  process:
+    - {pid: 2000, ppid: 4, name: devenv.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 20000}
+  registry_key:
+    - {owner_pid: 2000, key_path: "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\myapp.exe", value_name: "Debugger", value_data: "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\Common7\\IDE\\vsdebugeng.dll", key_type: "IFEO"}
+expect:
+  pids: []

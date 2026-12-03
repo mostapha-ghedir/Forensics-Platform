@@ -1,0 +1,12 @@
+title: Possible svchost.exe masquerading
+prior: -1.5
+synergy: 1.0
+roles:
+  lineage: {signal: memory.svchost_unexpected_parent}
+  network: {signal: memory.outbound_connection, required: false}
+  injected: {signal: memory.rwx_private_region, required: false}
+relations:
+  - {kind: same_entity, roles: [lineage, network]}
+  - {kind: same_entity, roles: [lineage, injected]}
+benign_explanations:
+  - Debugging or test harnesses can start svchost.exe manually.

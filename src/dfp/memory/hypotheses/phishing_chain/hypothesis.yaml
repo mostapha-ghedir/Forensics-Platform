@@ -1,0 +1,23 @@
+title: Phishing Chain
+description: >
+  Adversary delivers phishing, exploits public app, and dumps credentials.
+prior: -3.0
+synergy: 2.5
+roles:
+  phishing:
+    signal: memory.phishing
+    required: true
+  exploit_public:
+    signal: memory.exploit_public_app
+    required: false
+  credential_dumping:
+    signal: memory.credential_dumping
+    required: false
+relations:
+  - {kind: same_entity, roles: [phishing, exploit_public]}
+  - {kind: same_entity, roles: [phishing, credential_dumping]}
+  - {kind: same_entity, roles: [exploit_public, credential_dumping]}
+benign_explanations: []
+verify:
+  - {artifact: process, params: {}}
+  - {artifact: connection, params: {}}

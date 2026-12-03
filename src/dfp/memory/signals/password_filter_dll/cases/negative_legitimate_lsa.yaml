@@ -1,0 +1,9 @@
+description: legitimate Notification Packages (scecli, passfilt)
+artifacts:
+  process:
+    - {pid: 2000, ppid: 4, name: lsass.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 20000}
+  registry_key:
+    - {owner_pid: 2000, key_path: "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa", value_name: "Notification Packages", value_data: "scecli.dll", key_type: "Lsa"}
+    - {owner_pid: 2000, key_path: "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa", value_name: "Notification Packages", value_data: "passfilt.dll", key_type: "Lsa"}
+expect:
+  pids: []

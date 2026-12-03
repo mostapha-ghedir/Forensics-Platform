@@ -1,0 +1,40 @@
+id: memory.disable_eventlog_firewall
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, registry_key]
+signal:
+  weight: 2.5
+  group: defense_evasion_artifacts
+  baseline_artifact: registry_key
+  confidence: 0.9
+  description: >
+    Registry modifications to disable Windows Event Logging (T1562.002) or Windows Firewall (T1562.004).
+    - Event Log: HKLM\SYSTEM\CurrentControlSet\Services\EventLog\<log>\Start = 4 (disabled), or
+      HKLM\Software\Policies\Microsoft\Windows\EventLog\<log>\Retention = 0
+    - Firewall: HKLM\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\<profile>\EnableFirewall = 0,
+      or HKLM\Software\Policies\Microsoft\WindowsFirewall\<profile>\EnableFirewall = 0
+    These are high-impact defense evasion techniques — disabling logging hides attacker activity,
+    disabling firewall allows unrestricted C2/lateral movement. Legitimate admin changes are rare
+    and usually via Group Policy (which we can distinguish by key path).
+  status: experimental
+  rationale: >
+    T1562.002 (Disable Windows Event Logging) and T1562.004 (Disable Firewall) are core defense
+    evasion techniques. Malware and ransomware routinely disable both to operate undetected.
+    Verified against Windows registry structure and ATT&CK.
+  references:
+    - "MITRE ATT&CK T1562.002 (Disable Windows Event Logging) https://attack.mitre.org/techniques/T1562/002/"
+    - "MITRE ATT&CK T1562.004 (Disable or Modify System Firewall) https://attack.mitre.org/techniques/T1562/004/"
+    - "https://learn.microsoft.com/en-us/windows/win32/eventlog/eventlog-key"
+    - "https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-firewall/windows-firewall-with-advanced-security"
+    - "https://github.com/volatilityfoundation/volatility3/blob/master/volatility3/framework/plugins/windows/registry/printkey.py"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1562.002
+    attack_version: "20.0"
+  - technique: T1562.004
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_disable_eventlog.yaml]
+  negative: [cases/negative_gpo_firewall.yaml]

@@ -1,0 +1,25 @@
+id: memory.repeated_process_crash
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process]
+signal:
+  weight: 1.0
+  group: crash_artifacts
+  baseline_artifact: process
+  confidence: 0.6
+  status: experimental
+  description: >
+    Two or more processes with the same image name were reported to Windows Error Reporting (WerFault.exe -p <pid>). The crashed processes are flagged.
+  rationale: >
+    A program that keeps crashing is a side effect of injected, corrupted or unstable code; it also ties error-reporting processes to the program that caused them. Weak alone: ordinary software crashes too.
+  references:
+    - "Measured on MemLabs Lab 5: WerFault.exe -u -p 2724 and -p 1388 for two NOTEPAD.EXE processes"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1055
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_two_crashes_same_program.yaml]
+  negative: [cases/negative_single_crash.yaml]

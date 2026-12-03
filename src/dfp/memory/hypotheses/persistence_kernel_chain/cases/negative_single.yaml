@@ -1,0 +1,8 @@
+description: single persistence signal only - should not report chain
+artifacts:
+  process:
+    - {pid: 31001, ppid: 1234, name: svchost.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 310001, cmdline: "svchost.exe", image_path: "C:\\Windows\\System32\\svchost.exe"}
+  registry_key:
+    - {owner_pid: 31001, key_path: "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run", value_name: "sysupdate", value_data: "C:\\Temp\\sysupdate.exe", key_type: "Run"}
+expect:
+  findings: []

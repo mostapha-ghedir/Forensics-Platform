@@ -1,0 +1,25 @@
+id: memory.network_service_discovery
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: ['process']
+signal:
+  weight: 1.0
+  group: discovery_artifacts
+  baseline_artifact: process
+  confidence: 0.6
+  description: >
+    Detection of network service discovery (T1046): netstat, net view, portqry usage.
+  status: experimental
+  rationale: >
+    Network service discovery helps adversaries identify running services and open ports.
+  references:
+    - "MITRE ATT&CK T1046 https://attack.mitre.org/techniques/T1046/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1046
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_netstat.yaml]
+  negative: [cases/negative_legit_netstat.yaml]

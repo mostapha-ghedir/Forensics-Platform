@@ -1,0 +1,24 @@
+id: memory.phishing_chain
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Phishing chain: phishing delivery combined with public app exploitation and
+    credential dumping. This indicates initial access leading to credential theft.
+  status: draft
+  rationale: >
+    Combining phishing (T1566), public app exploitation (T1190), and credential
+    dumping (T1003) indicates a multi-stage intrusion.
+  references:
+    - "MITRE ATT&CK T1566 https://attack.mitre.org/techniques/T1566/"
+    - "MITRE ATT&CK T1190 https://attack.mitre.org/techniques/T1190/"
+    - "MITRE ATT&CK T1003 https://attack.mitre.org/techniques/T1003/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - {technique: T1566, attack_version: "20.0"}
+  - {technique: T1190, attack_version: "20.0"}
+  - {technique: T1003, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_chain.yaml]
+  negative: [cases/negative_single.yaml]

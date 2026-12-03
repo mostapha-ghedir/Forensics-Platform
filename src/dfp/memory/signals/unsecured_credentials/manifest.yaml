@@ -1,0 +1,27 @@
+id: memory.unsecured_credentials
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process]
+signal:
+  weight: 2.2
+  group: credential_access_artifacts
+  baseline_artifact: process
+  confidence: 0.75
+  description: >
+    Detection of unsecured credentials (T1552): adversaries find credentials in
+    config files, scripts, or memory dumps.
+  status: experimental
+  rationale: >
+    Unsecured credentials are often stored in plaintext in configuration files
+    or scripts, making them easy targets for adversaries.
+  references:
+    - "MITRE ATT&CK T1552 (Unsecured Credentials) https://attack.mitre.org/techniques/T1552/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1552
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_config_cred.yaml]
+  negative: [cases/negative_legitimate_admin.yaml]

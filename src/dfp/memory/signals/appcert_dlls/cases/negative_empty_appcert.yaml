@@ -1,0 +1,8 @@
+description: empty AppCertDLLs (normal)
+artifacts:
+  process:
+    - {pid: 2000, ppid: 4, name: svchost.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 20000}
+  registry_key:
+    - {owner_pid: 2000, key_path: "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\AppCertDLLs", value_name: "", value_data: "", key_type: "AppCert"}
+expect:
+  pids: []

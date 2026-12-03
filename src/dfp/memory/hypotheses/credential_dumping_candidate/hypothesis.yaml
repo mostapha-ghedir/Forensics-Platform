@@ -1,0 +1,12 @@
+title: Possible LSASS credential access
+prior: -2.0
+synergy: 1.0
+roles:
+  cred: {signal: memory.lsass_handle_user_path}
+  content: {signal: memory.yara_hit_in_process, required: false}
+relations:
+  - {kind: same_entity, roles: [cred, content]}
+benign_explanations:
+  - Some security products and admin tools open lsass.exe; check the signer and install path.
+verify:
+  - {artifact: scan_hit, params: {}}

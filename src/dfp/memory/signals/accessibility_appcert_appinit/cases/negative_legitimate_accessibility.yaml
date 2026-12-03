@@ -1,0 +1,8 @@
+description: legitimate accessibility configuration (Narrator)
+artifacts:
+  process:
+    - {pid: 2000, ppid: 4, name: narrator.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 20000}
+  registry_key:
+    - {owner_pid: 2000, key_path: "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Accessibility", value_name: "Configuration", value_data: "narrator", key_type: "Accessibility"}
+expect:
+  pids: []

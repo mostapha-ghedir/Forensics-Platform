@@ -1,0 +1,10 @@
+id: memory.vol3_timers
+kind: extractor
+version: 0.1.0
+entrypoint: dfp.memory.extractors.vol3:Vol3Timers
+tier: deep
+applies_to: [memory]
+provides:
+  artifacts: [kernel_timer]
+requires:
+  artifacts: [process]

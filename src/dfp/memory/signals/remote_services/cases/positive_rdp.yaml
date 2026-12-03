@@ -1,0 +1,8 @@
+description: RDP connection to remote host
+artifacts:
+  process:
+    - {pid: 13000, ppid: 1234, name: mstsc.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 130000, cmdline: "mstsc.exe /v:10.0.0.100", image_path: "C:\\Windows\\System32\\mstsc.exe"}
+  connection:
+    - {owner_pid: 13000, protocol: "TCPv4", local_addr: "10.0.0.5", local_port: 49212, remote_addr: "10.0.0.100", remote_port: 3389, state: "ESTABLISHED"}
+expect:
+  pids: [13000]

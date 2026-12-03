@@ -1,0 +1,15 @@
+description: Process with masquerade + spoofed parent + C2 + RWX = suspicious chain
+artifacts:
+  process:
+    - {pid: 4,    ppid: 0, name: System,       create_time: "2026-01-01T00:00:00Z", eprocess_addr: 4096}
+    - {pid: 484,  ppid: 4, name: services.exe, create_time: "2026-01-01T10:00:00Z", eprocess_addr: 8192}
+    - {pid: 1044, ppid: 9999, name: taskhost.exe, create_time: "2026-01-01T10:30:00Z", eprocess_addr: 12288,
+       cmdline: "taskhost.exe", image_path: "taskhost.exe"}
+  connection:
+    - {owner_pid: 1044, protocol: TCPv4, remote_addr: 203.0.113.42, remote_port: 443, state: ESTABLISHED}
+  memory_region:
+    - {owner_pid: 1044, start_addr: 65536, end_addr: 69632, protection: PAGE_EXECUTE_READWRITE, is_private: true}
+  handle:
+    - {owner_pid: 1044, handle_type: Process, target_name: "lsass.exe Pid 492", target_pid: 492, granted_access: 2097151}
+expect:
+  findings: [memory.suspicious_process_chain]

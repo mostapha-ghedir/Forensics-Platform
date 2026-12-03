@@ -1,0 +1,13 @@
+description: Masqueraded process (notepad.exe from user path) with user file handles + outbound C2
+artifacts:
+  process:
+    - {pid: 1234, ppid: 5678, name: "notepad.exe", image_path: "C:\\Users\\victim\\AppData\\Roaming\\notepad.exe", cmdline: "notepad.exe", create_time: "2024-01-15T10:30:00Z"}
+    - {pid: 5678, ppid: 4, name: "explorer.exe", image_path: "C:\\Windows\\explorer.exe", cmdline: "C:\\Windows\\explorer.exe", create_time: "2024-01-15T10:00:00Z"}
+  handle:
+    - {owner_pid: 1234, handle_type: "File", target_name: "C:\\Users\\victim\\Documents\\report.docx"}
+    - {owner_pid: 1234, handle_type: "File", target_name: "C:\\Users\\victim\\Pictures\\photo.jpg"}
+    - {owner_pid: 1234, handle_type: "File", target_name: "C:\\Users\\victim\\Desktop\\budget.xlsx"}
+  connection:
+    - {owner_pid: 1234, protocol: "TCPv4", remote_addr: "203.0.113.42", remote_port: 443, state: "ESTABLISHED"}
+expect:
+  pids: [1234]

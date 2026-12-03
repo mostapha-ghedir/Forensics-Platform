@@ -1,0 +1,34 @@
+id: memory.suspicious_system_callback
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [system_callback]
+signal:
+  weight: 2.0
+  group: rootkit_kernel_threats
+  baseline_artifact: system_callback
+  confidence: 0.75
+  description: >
+    Suspicious kernel callback registration. Rootkits often register callbacks for process creation
+    (PsSetCreateProcessNotifyRoutine), thread creation (PsSetCreateThreadNotifyRoutine), image load
+    (PsSetLoadImageNotifyRoutine), or registry operations (CmRegisterCallback) to monitor or manipulate
+    system behavior. Callbacks from non-Microsoft drivers or pointing to non-standard modules are suspicious.
+  status: experimental
+  rationale: >
+    Legitimate callbacks are typically from Microsoft-signed drivers (ntoskrnl.exe, wdf01000.sys, etc.).
+    Callbacks from unknown/unsigned drivers or pointing to user-space addresses are strong indicators of
+    rootkit activity.
+  references:
+    - "Russinovich, Solomon, Ionescu - Windows Internals Part 1, 7th Ed., Ch. 5 (Callback Routines)"
+    - "MITRE ATT&CK T1014 (Rootkit), T1543.003 (Windows Service)"
+    - "https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntddk/nf-ntddk-pssetcreateprocessnotifyroutine"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1014
+    attack_version: "20.0"
+  - technique: T1543.003
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_suspicious_callback.yaml]
+  negative: [cases/negative_legit_callback.yaml]

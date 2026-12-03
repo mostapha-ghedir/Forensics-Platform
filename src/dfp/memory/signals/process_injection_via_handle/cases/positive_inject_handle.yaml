@@ -1,0 +1,15 @@
+description: injector holds PROCESS_ALL_ACCESS to victim which has malfind hits
+artifacts:
+  process:
+    - {pid: 4,    ppid: 0, name: System,      create_time: "2026-01-01T00:00:00Z", eprocess_addr: 4096}
+    - {pid: 1234, ppid: 4, name: injector.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 8192}
+    - {pid: 5678, ppid: 4, name: victim.exe,   create_time: "2026-01-01T11:00:00Z", eprocess_addr: 12288}
+  handle:
+    - {owner_pid: 1234, handle_type: Process,
+       target_name: "\\Device\\HarddiskVolume2\\victim.exe Pid 5678",
+       granted_access: 2097151}
+  malfind_hit:
+    - {owner_pid: 5678, start_vpn: 65536, end_vpn: 69632,
+       protection: PAGE_EXECUTE_READWRITE, note: "MZ header"}
+expect:
+  pids: [1234]

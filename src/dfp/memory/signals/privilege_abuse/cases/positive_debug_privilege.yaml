@@ -1,0 +1,6 @@
+description: non-system process with SeDebugPrivilege
+artifacts:
+  process_privileges:
+    - {owner_pid: 27000, privilege_name: "SeDebugPrivilege", attributes: 2, is_enabled: true}
+expect:
+  any_hits: true

@@ -1,0 +1,24 @@
+id: memory.service_binary_user_writable
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, service]
+signal:
+  weight: 2.4
+  group: service_artifacts
+  baseline_artifact: null
+  confidence: 0.7
+  status: experimental
+  description: >
+    A Windows service whose executable lives in a user-writable folder (Users, ProgramData, Temp, PerfLogs).
+  rationale: >
+    Legitimate services are installed under Program Files or Windows, which ordinary users cannot write to. A service running from a folder any user can write is the classic way to persist as SYSTEM, and the folder is where dropped payloads live. Vendor folders under ProgramData\Microsoft and Package Cache are excluded.
+  references:
+    - "MITRE ATT&CK T1543.003 Create or Modify System Process: Windows Service"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - {technique: T1543.003, attack_version: "20.0"}
+tests:
+  positive: [cases/positive.yaml]
+  negative: [cases/negative.yaml]

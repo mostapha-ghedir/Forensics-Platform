@@ -1,0 +1,6 @@
+description: real svchost.exe from System32
+artifacts:
+  process:
+    - {pid: 2000, ppid: 4, name: svchost.exe, image_path: "C:\\Windows\\System32\\svchost.exe", create_time: "2026-01-01T12:00:00Z", eprocess_addr: 20000}
+expect:
+  pids: []

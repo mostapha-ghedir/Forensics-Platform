@@ -1,0 +1,6 @@
+description: cross-process handle with PROCESS_ALL_ACCESS
+artifacts:
+  handle:
+    - {owner_pid: 22000, target_pid: 22001, handle_type: "Process", granted_access: 0x001F0FFF, target_name: "lsass.exe"}
+expect:
+  any_hits: true

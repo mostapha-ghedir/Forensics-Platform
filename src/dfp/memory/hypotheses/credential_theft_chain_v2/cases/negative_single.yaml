@@ -1,0 +1,6 @@
+description: only pth - no full chain
+artifacts:
+  process:
+    - {pid: 63001, ppid: 1234, name: 'mimikatz.exe', create_time: '2026-01-01T12:00:00Z', eprocess_addr: 630001, cmdline: 'sekurlsa::pth /hash:abc', image_path: 'C:\\Temp\\mimikatz.exe'}
+expect:
+  findings: []

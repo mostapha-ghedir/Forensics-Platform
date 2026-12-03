@@ -1,0 +1,6 @@
+description: legitimate driver from System32
+artifacts:
+  kernel_driver:
+    - {owner_pid: 26001, driver_name: "acpi.sys", driver_path: "C:\\Windows\\System32\\drivers\\acpi.sys", start_addr: 0xFFFFF80002000000, service_name: "ACPI", start_type: "SERVICE_BOOT_START"}
+expect:
+  any_hits: false

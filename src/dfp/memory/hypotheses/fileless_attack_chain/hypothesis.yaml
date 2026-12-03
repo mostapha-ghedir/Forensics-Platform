@@ -1,0 +1,26 @@
+title: Fileless attack — PowerShell + RWX memory + C2 network
+description: >
+  A PowerShell process with suspicious command-line indicators also holds private RWX
+  memory (injected shellcode) and has an outbound connection to a public address.
+  The combination of all three on the same entity is a strong fileless attack indicator.
+  PowerShell alone or RWX alone is weak (browsers, JIT); the triad is not.
+prior: -3.0
+synergy: 2.0
+roles:
+  ps_exec:
+    signal: memory.powershell_attack
+    required: true
+  rwx_mem:
+    signal: memory.rwx_private_region
+    required: false
+  c2_net:
+    signal: memory.outbound_connection
+    required: false
+relations:
+  - {kind: same_entity, roles: [ps_exec, rwx_mem]}
+  - {kind: same_entity, roles: [ps_exec, c2_net]}
+benign_explanations:
+  - PowerShell with encoded commands is used by some legitimate management frameworks (e.g. DSC, SCCM).
+verify:
+  - {artifact: scan_hit, params: {}}
+  - {artifact: malfind_hit, params: {}}

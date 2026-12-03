@@ -1,0 +1,31 @@
+id: memory.system_name_user_path
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process]
+signal:
+  weight: 2.2
+  group: defense_evasion_artifacts
+  baseline_artifact: process
+  confidence: 0.75
+  status: experimental
+  description: >
+    A process whose image name is the same as a binary that ALSO runs from C:\Windows in the same
+    memory image, but whose own path is in a user-writable location (Users, Temp, ProgramData,
+    AppData). Unlike a fixed list of system names, it needs no list: the evidence is the name
+    collision inside this image (e.g. NOTEPAD.EXE in a user's Videos folder next to the real
+    notepad.exe in System32).
+  rationale: >
+    Match Legitimate Name or Location (T1036.005): malware copies or renames itself to a name users
+    and tools trust. Portable copies of system tools run by administrators are a benign cause.
+  references:
+    - "MITRE ATT&CK T1036.005 (Match Legitimate Name or Location) https://attack.mitre.org/techniques/T1036/005/"
+    - "Measured on MemLabs Lab 5: pid 2724 NOTEPAD.EXE from C:\\Users\\SmartNet\\Videos next to pid 2744 notepad.exe from System32"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1036.005
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_name_collision.yaml]
+  negative: [cases/negative_only_user_copy.yaml]

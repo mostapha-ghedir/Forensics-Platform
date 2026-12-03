@@ -1,0 +1,15 @@
+title: Rogue service DLL hosted inside a trusted process
+description: >
+  A service host runs a service DLL from outside the system folders and/or loaded a library from a
+  user-writable folder.
+prior: -1.5
+synergy: 1.0
+roles:
+  service_dll: {signal: memory.service_dll_outside_system32}
+  loaded_dll: {signal: memory.system_process_loads_user_dll, required: false}
+  service_binary: {signal: memory.service_binary_user_writable, required: false}
+relations:
+  - {kind: same_entity, roles: [service_dll, loaded_dll]}
+  - {kind: same_entity, roles: [service_dll, service_binary]}
+benign_explanations:
+  - Some third-party agents ship a service DLL in their own folder and register it with svchost.

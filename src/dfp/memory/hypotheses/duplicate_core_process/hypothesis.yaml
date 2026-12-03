@@ -1,0 +1,14 @@
+title: Duplicate once-per-boot Windows process
+description: >
+  A second lsass.exe, services.exe, wininit.exe or lsm.exe exists, optionally with private RWX memory in that process.
+prior: -1.5
+synergy: 1.0
+roles:
+  dup: {signal: memory.duplicate_critical_process}
+  injected: {signal: memory.rwx_private_region, required: false}
+relations:
+  - {kind: same_entity, roles: [dup, injected]}
+benign_explanations:
+  - After a crash-and-restart of a service host the old instance may remain in a memory image; compare create times.
+verify:
+  - {artifact: malfind_hit, params: {}}

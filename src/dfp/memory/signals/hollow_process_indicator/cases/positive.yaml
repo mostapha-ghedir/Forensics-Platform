@@ -1,0 +1,8 @@
+description: hollowing indicator present
+artifacts:
+  process:
+    - {pid: 3333, ppid: 1, name: svchost.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 9000}
+  hollow_process:
+    - {owner_pid: 3333, process_name: svchost.exe, note: "hollow"}
+expect:
+  pids: [3333]

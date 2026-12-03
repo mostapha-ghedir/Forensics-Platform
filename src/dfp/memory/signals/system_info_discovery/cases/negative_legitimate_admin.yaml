@@ -1,0 +1,6 @@
+description: legitimate admin without system discovery
+artifacts:
+  process:
+    - {pid: 17001, ppid: 4, name: calc.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 170001, cmdline: "calc.exe", image_path: "C:\\Windows\\System32\\calc.exe"}
+expect:
+  pids: []

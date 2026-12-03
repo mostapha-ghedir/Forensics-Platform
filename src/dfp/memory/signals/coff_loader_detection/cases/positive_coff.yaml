@@ -1,0 +1,24 @@
+description: COFF loader - Cobalt Strike execute-assembly style
+artifacts:
+  process:
+    - pid: 4200
+      ppid: 1234
+      name: "spoolsv.exe"
+      image_path: "C:\\Windows\\System32\\spoolsv.exe"
+      create_time: "2026-01-01T12:00:00Z"
+  memory_region:
+    - owner_pid: 4200
+      start_addr: 2147483648
+      end_addr: 2147583648
+      protection: "PAGE_EXECUTE_READWRITE"
+      is_private: true
+      mapped_file: ""
+  malfind_hit:
+    - owner_pid: 4200
+      start_vpn: 2147483648
+      end_vpn: 2147583648
+      protection: "PAGE_EXECUTE_READWRITE"
+      note: "MZ header found at offset 0, PE header at offset 0x80"
+  loaded_module: []
+expect:
+  pids: [4200]

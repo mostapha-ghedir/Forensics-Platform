@@ -1,0 +1,25 @@
+id: memory.inhibit_system_recovery
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: ['process']
+signal:
+  weight: 2.8
+  group: impact_artifacts
+  baseline_artifact: process
+  confidence: 0.85
+  description: >
+    Detection of system recovery inhibition (T1490): vssadmin delete shadows, bcdedit.
+  status: experimental
+  rationale: >
+    Inhibiting system recovery is typical of ransomware to prevent restoration from shadow copies.
+  references:
+    - "MITRE ATT&CK T1490 https://attack.mitre.org/techniques/T1490/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1490
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_vssadmin_delete.yaml]
+  negative: [cases/negative_clean.yaml]

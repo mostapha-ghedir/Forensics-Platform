@@ -1,0 +1,49 @@
+title: Suspicious process chain — masquerade + spoofed parent + C2 + handle abuse + RWX
+description: >
+  A process exhibits multiple suspicious behaviors: masquerading as legitimate binary (T1036.005),
+  spoofed parent PID (T1134.004), outbound C2 connection (T1071), cross-process handle abuse
+  (T1055), and/or private RWX memory (T1055). This combination warrants deep inspection
+  (malfind, hollowprocesses, shimcache) even if no single indicator is conclusive.
+prior: -2.0
+synergy: 2.0
+roles:
+  masquerade:
+    signal: memory.match_legitimate_name
+    required: true
+  spoofed_parent:
+    signal: memory.parent_pid_spoofing
+    required: false
+  c2:
+    signal: memory.outbound_connection
+    required: false
+  handle_abuse:
+    signal: memory.handle_manipulation
+    required: false
+  rwx:
+    signal: memory.rwx_private_region
+    required: false
+relations:
+  - {kind: same_entity, roles: [masquerade, spoofed_parent]}
+  - {kind: same_entity, roles: [masquerade, c2]}
+  - {kind: same_entity, roles: [masquerade, handle_abuse]}
+  - {kind: same_entity, roles: [masquerade, rwx]}
+  - {kind: same_entity, roles: [spoofed_parent, c2]}
+  - {kind: same_entity, roles: [spoofed_parent, handle_abuse]}
+  - {kind: same_entity, roles: [spoofed_parent, rwx]}
+  - {kind: same_entity, roles: [c2, handle_abuse]}
+  - {kind: same_entity, roles: [c2, rwx]}
+  - {kind: same_entity, roles: [handle_abuse, rwx]}
+benign_explanations:
+  - Legitimate processes may have missing parents if parent exited.
+  - Cross-process handles are common in Windows (lsass, svchost, etc.).
+  - JIT compilation creates RWX memory.
+  - Some system processes have minimal paths in memory.
+verify:
+  - {artifact: malfind_hit, params: {}}
+  - {artifact: hollow_process, params: {}}
+  - {artifact: suspicious_thread, params: {}}
+  - {artifact: scan_hit, params: {}}
+  - {artifact: process_visibility, params: {}}
+  - {artifact: ghost_process, params: {}}
+  - {artifact: shimcache, params: {}}
+  - {artifact: userassist, params: {}}

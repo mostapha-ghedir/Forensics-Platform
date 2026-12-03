@@ -1,0 +1,23 @@
+title: Ingress tool transfer to exfiltration chain
+description: >
+  Adversary downloads tools via ingress transfer, then exfiltrates data through
+  external connections or web services.
+prior: -2.5
+synergy: 2.5
+roles:
+  ingress_transfer:
+    signal: memory.ingress_tool_transfer
+    required: true
+  automated_exfil:
+    signal: memory.automated_exfiltration
+    required: false
+  web_service_exfil:
+    signal: memory.exfiltration_over_web_service
+    required: false
+relations:
+  - {kind: same_entity, roles: [ingress_transfer, automated_exfil]}
+  - {kind: same_entity, roles: [ingress_transfer, web_service_exfil]}
+benign_explanations: []
+verify:
+  - {artifact: connection, params: {}}
+  - {artifact: process, params: {}}

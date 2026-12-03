@@ -1,0 +1,25 @@
+title: Privilege Escalation Kernel Chain
+description: >
+  Adversary abuses sensitive privileges, loads a suspicious kernel driver, and
+  sets up a kernel timer for stealthy kernel execution.
+prior: -3.5
+synergy: 2.5
+roles:
+  privilege_abuse:
+    signal: memory.privilege_abuse
+    required: true
+  kernel_driver:
+    signal: memory.kernel_driver_anomaly
+    required: false
+  kernel_timer:
+    signal: memory.kernel_timer_anomaly
+    required: false
+relations:
+  - {kind: same_entity, roles: [privilege_abuse, kernel_driver]}
+  - {kind: same_entity, roles: [privilege_abuse, kernel_timer]}
+  - {kind: same_entity, roles: [kernel_driver, kernel_timer]}
+benign_explanations: []
+verify:
+  - {artifact: process_privileges, params: {}}
+  - {artifact: kernel_driver, params: {}}
+  - {artifact: kernel_timer, params: {}}

@@ -1,0 +1,23 @@
+id: memory.meta_process_burst
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process]
+signal:
+  level: 2
+  weight: 2.2
+  group: meta_temporal
+  baseline_artifact: null
+  confidence: 0.65
+  status: experimental
+  description: >
+    At least three flagged processes started within five minutes of each other.
+  rationale: >
+    Intrusion tooling is usually launched in a short burst (a loader, then helpers). Three processes that each look slightly odd and were created within minutes of one another are more likely one operation than coincidence. Time is read from the process start times in the image.
+  references:
+    - "MITRE ATT&CK: temporal clustering of execution events"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+tests:
+  positive: [cases/positive.yaml]
+  negative: [cases/negative.yaml]

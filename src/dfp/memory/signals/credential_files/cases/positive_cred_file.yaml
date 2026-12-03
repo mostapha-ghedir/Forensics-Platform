@@ -1,0 +1,6 @@
+description: findstr searching for password files
+artifacts:
+  process:
+    - {pid: 40000, ppid: 1234, name: cmd.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 400000, cmdline: "findstr /s password C:\\Users\\admin\\Documents\\*.txt", image_path: "C:\\Windows\\System32\\cmd.exe"}
+expect:
+  pids: [40000]

@@ -1,0 +1,11 @@
+description: process with both malfind hits and hollowing indicators (classic PE injection)
+artifacts:
+  process:
+    - {pid: 5555, ppid: 400, name: spoolsv.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 12000}
+  malfind_hit:
+    - {owner_pid: 5555, start_vpn: 10000, end_vpn: 20000, protection: PAGE_EXECUTE_READWRITE, note: "mz header"}
+    - {owner_pid: 5555, start_vpn: 30000, end_vpn: 40000, protection: PAGE_EXECUTE_READ, note: "pe header"}
+  hollow_process:
+    - {owner_pid: 5555, process_name: spoolsv.exe, note: "hollow"}
+expect:
+  pids: [5555]

@@ -1,0 +1,30 @@
+id: memory.ransomware_inhibit_recovery
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process]
+signal:
+  weight: 2.0
+  group: ransomware_artifacts
+  baseline_artifact: process
+  confidence: 0.75
+  description: >
+    Process executes commands that inhibit system recovery: vssadmin delete shadows,
+    wmic shadowcopy delete, bcdedit /set recoveryenabled No, or catalog deletion.
+    Ransomware commonly deletes shadow copies before encrypting files (ATT&CK T1490).
+  status: experimental
+  rationale: >
+    Shadow copy deletion is a well-documented ransomware tactic. Vol3 cmdline extracts
+    the full command line. Pattern matching on recovery-inhibition commands is a strong
+    indicator with low false positive rate on clean systems.
+  references:
+    - "MITRE ATT&CK T1490 (Inhibit System Recovery)"
+    - "https://github.com/volatilityfoundation/volatility3/blob/master/volatility3/framework/plugins/windows/cmdline.py"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1490
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_vssadmin_delete.yaml]
+  negative: [cases/negative_legit_admin.yaml]

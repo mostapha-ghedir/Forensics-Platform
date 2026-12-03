@@ -1,0 +1,24 @@
+id: memory.network_discovery_chain
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Network discovery chain: service discovery → network config → owner/user discovery → network share connection.
+  status: draft
+  rationale: >
+    Multiple ATT&CK techniques chained together indicate a coordinated adversary operation.
+  references:
+    - "MITRE ATT&CK T1046 https://attack.mitre.org/techniques/T1046/"
+    - "MITRE ATT&CK T1016 https://attack.mitre.org/techniques/T1016/"
+    - "MITRE ATT&CK T1033 https://attack.mitre.org/techniques/T1033/"
+    - "MITRE ATT&CK T1135 https://attack.mitre.org/techniques/T1135/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - {technique: T1046, attack_version: "20.0"}
+  - {technique: T1016, attack_version: "20.0"}
+  - {technique: T1033, attack_version: "20.0"}
+  - {technique: T1135, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_chain.yaml]
+  negative: [cases/negative_single.yaml]

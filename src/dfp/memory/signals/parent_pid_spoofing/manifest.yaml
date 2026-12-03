@@ -1,0 +1,32 @@
+id: memory.parent_pid_spoofing
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process]
+signal:
+  weight: 1.5
+  group: defense_evasion_artifacts
+  baseline_artifact: process
+  confidence: 0.75
+  description: >
+    A process claims a parent (PPID) that does not exist in the process list, or whose
+    create_time is AFTER the child's create_time — a sign of PPID spoofing via
+    CreateProcess with PROC_THREAD_ATTRIBUTE_PARENT_PROCESS. Attackers use this to make
+    malware appear to be spawned by a trusted process (e.g. explorer.exe or svchost.exe).
+    T1134.004 Access Token Manipulation: Parent PID Spoofing.
+  status: experimental
+  rationale: >
+    A legitimate parent must exist and must have been created before its child. A missing
+    or temporally impossible parent is a reliable indicator of PPID spoofing. Verified
+    against Windows Internals 7th ed. (process creation timestamps) and ATT&CK T1134.004.
+  references:
+    - "MITRE ATT&CK T1134.004 Parent PID Spoofing https://attack.mitre.org/techniques/T1134/004/"
+    - "Windows Internals 7th ed. Part 1, Chapter 3 (Process creation)"
+    - "https://www.ired.team/offensive-security/defense-evasion/parent-process-id-ppid-spoofing"
+  weight_basis: expert_guess
+attack:
+  - technique: T1134.004
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_missing_parent.yaml]
+  negative: [cases/negative_normal_parent.yaml]

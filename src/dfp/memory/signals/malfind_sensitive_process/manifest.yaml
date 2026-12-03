@@ -1,0 +1,35 @@
+id: memory.malfind_sensitive_process
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, malfind_hit]
+signal:
+  weight: 2.5
+  group: injection_artifacts
+  baseline_artifact: malfind_hit
+  confidence: 0.85
+  description: >
+    Volatility malfind flagged a VAD in a sensitive Windows system process (lsass.exe, winlogon.exe,
+    services.exe, csrss.exe, smss.exe, System). These processes are high-value targets for credential
+    access and persistence; malfind hits here are highly suspicious and rarely benign.
+    The SQL list is exactly the list above. explorer.exe, svchost.exe and wininit.exe were removed
+    (2026-11): they are shell/host processes, not credential stores, and malfind hits in them are
+    routine on clean images (measured: Lab 5 has hits in explorer.exe and 4 svchost.exe).
+  status: experimental
+  rationale: >
+    Sensitive system processes (lsass.exe, winlogon.exe, etc.) are high-value targets for injection.
+    Malfind hits in these processes are rarely benign (unlike browser JIT).
+  references:
+    - "Russinovich, Solomon, Ionescu - Windows Internals Part 1, 7th Ed., Ch. 6 (LSASS, Winlogon)"
+    - "https://github.com/volatilityfoundation/volatility3/blob/master/volatility3/framework/plugins/windows/malfind.py"
+    - "Measured on Challenge.raw: vol3 -f Challenge.raw windows.malfind.Malfind"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1055.001
+    attack_version: "20.0"
+  - technique: T1003.001
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_lsass.yaml]
+  negative: [cases/negative_chrome.yaml]

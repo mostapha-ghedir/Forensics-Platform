@@ -1,0 +1,8 @@
+description: legitimate admin without valid accounts abuse
+artifacts:
+  process:
+    - {pid: 35001, ppid: 4, name: mmc.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 350001, cmdline: "mmc.exe", image_path: "C:\\Windows\\System32\\mmc.exe"}
+  connection:
+    - {owner_pid: 35001, protocol: "TCPv4", local_addr: "10.0.0.5", local_port: 49221, remote_addr: "127.0.0.1", remote_port: 8080, state: "ESTABLISHED"}
+expect:
+  pids: []

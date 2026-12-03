@@ -1,0 +1,6 @@
+description: only one discovery signal - no chain
+artifacts:
+  process:
+    - {pid: 61001, ppid: 1234, name: 'cmd.exe', create_time: '2026-01-01T12:00:00Z', eprocess_addr: 610001, cmdline: 'netstat -ano', image_path: 'C:\\Windows\\System32\\cmd.exe'}
+expect:
+  findings: []

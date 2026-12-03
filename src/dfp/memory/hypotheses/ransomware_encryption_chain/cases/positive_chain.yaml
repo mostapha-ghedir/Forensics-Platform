@@ -1,0 +1,8 @@
+description: ransomware encryption chain on same entity
+artifacts:
+  process:
+    - {pid: 49000, ppid: 1234, name: cipher.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 490000, cmdline: "cipher /e C:\\Users\\admin\\Documents\\* && vssadmin delete shadows /all /quiet", image_path: "C:\\Windows\\System32\\cipher.exe"}
+  connection:
+    - {owner_pid: 49000, protocol: "TCPv4", local_addr: "10.0.0.5", local_port: 49230, remote_addr: "203.0.113.80", remote_port: 443, state: "ESTABLISHED"}
+expect:
+  findings: [memory.ransomware_encryption_chain]

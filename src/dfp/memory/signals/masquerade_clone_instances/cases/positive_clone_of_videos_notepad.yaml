@@ -1,0 +1,9 @@
+description: clone without path next to the masquerading NOTEPAD
+artifacts:
+  process:
+    - {pid: 1580, ppid: 2256, name: "explorer.exe", create_time: "2026-01-01T12:00:00Z", eprocess_addr: 4096}
+    - {pid: 2744, ppid: 1580, name: "notepad.exe", image_path: "C:\\Windows\\system32\\notepad.exe", create_time: "2026-01-01T12:00:00Z", eprocess_addr: 8192}
+    - {pid: 2724, ppid: 1580, name: "NOTEPAD.EXE", image_path: "C:\\Users\\SmartNet\\Videos\\NOTEPAD.EXE", create_time: "2026-01-01T12:00:10Z", eprocess_addr: 12288}
+    - {pid: 1388, ppid: 1580, name: "NOTEPAD.EXE", create_time: "2026-01-01T12:00:20Z", eprocess_addr: 16384}
+expect:
+  pids: [1388]

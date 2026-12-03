@@ -1,0 +1,8 @@
+description: suspicious thread present
+artifacts:
+  process:
+    - {pid: 2222, ppid: 1, name: app.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 7000}
+  suspicious_thread:
+    - {owner_pid: 2222, tid: 55, start_address: 4096, note: "unbacked"}
+expect:
+  pids: [2222]

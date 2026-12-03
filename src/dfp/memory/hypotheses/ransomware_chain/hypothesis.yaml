@@ -1,0 +1,44 @@
+title: Ransomware chain — file encryption + masquerade + C2 + recovery inhibition
+description: >
+  A process exhibits ransomware behavior: masquerading as legitimate binary (T1036.005)
+  with outbound C2 connection (T1071), accessing user files (T1486), and optionally
+  inhibiting recovery (T1490) or having injected code (RWX memory).
+  File encryption activity is the primary indicator; recovery inhibition strengthens
+  but is not required since vssadmin may have already exited.
+prior: -2.5
+synergy: 2.5
+roles:
+  file_encryption:
+    signal: memory.ransomware_file_activity
+    required: true
+  behavior:
+    signal: memory.ransomware_behavior
+    required: false
+  inhibit:
+    signal: memory.ransomware_inhibit_recovery
+    required: false
+  rwx:
+    signal: memory.rwx_private_region
+    required: false
+  c2:
+    signal: memory.outbound_connection
+    required: false
+  exfil:
+    signal: memory.data_exfiltration_large_transfer
+    required: false
+relations:
+  - {kind: same_entity, roles: [file_encryption, inhibit]}
+  - {kind: same_entity, roles: [file_encryption, rwx]}
+  - {kind: same_entity, roles: [file_encryption, c2]}
+  - {kind: same_entity, roles: [file_encryption, exfil]}
+  - {kind: same_entity, roles: [behavior, inhibit]}
+  - {kind: same_entity, roles: [behavior, rwx]}
+  - {kind: same_entity, roles: [behavior, c2]}
+  - {kind: same_entity, roles: [behavior, exfil]}
+benign_explanations:
+  - Legitimate backup software may delete old shadow copies during maintenance.
+  - Some legitimate apps may access user files and make network connections.
+  - JIT compilation in browsers can create RWX memory regions.
+verify:
+  - {artifact: scan_hit,    params: {}}
+  - {artifact: malfind_hit, params: {}}

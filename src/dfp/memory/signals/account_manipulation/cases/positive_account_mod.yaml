@@ -1,0 +1,6 @@
+description: net user deleting account
+artifacts:
+  process:
+    - {pid: 34000, ppid: 1234, name: cmd.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 340000, cmdline: "net user backdoor /del", image_path: "C:\\Windows\\System32\\cmd.exe"}
+expect:
+  pids: [34000]

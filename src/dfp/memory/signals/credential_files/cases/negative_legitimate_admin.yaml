@@ -1,0 +1,6 @@
+description: legitimate admin without credential file search
+artifacts:
+  process:
+    - {pid: 40001, ppid: 4, name: notepad.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 400001, cmdline: "notepad.exe", image_path: "C:\\Windows\\System32\\notepad.exe"}
+expect:
+  pids: []

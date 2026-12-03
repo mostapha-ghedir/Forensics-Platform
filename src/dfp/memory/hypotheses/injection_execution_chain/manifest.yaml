@@ -1,0 +1,23 @@
+id: memory.injection_execution_chain
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Cross-process handle + RWX memory + YARA hit: an adversary opens a target
+    process, allocates RWX memory, and injects malicious code detected by YARA.
+    This is a complete process injection chain.
+  status: draft
+  rationale: >
+    Combining handle access (T1055), RWX memory allocation, and YARA signature
+    matches provides high-confidence evidence of active process injection.
+  references:
+    - "MITRE ATT&CK T1055 https://attack.mitre.org/techniques/T1055/"
+    - "MITRE ATT&CK T1027 https://attack.mitre.org/techniques/T1027/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - {technique: T1055, attack_version: "20.0"}
+  - {technique: T1027, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_chain.yaml]
+  negative: [cases/negative_single.yaml]

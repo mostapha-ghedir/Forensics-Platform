@@ -1,0 +1,23 @@
+id: memory.meta_multi_stage_process
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process]
+signal:
+  level: 2
+  weight: 2.2
+  group: meta_breadth
+  baseline_artifact: null
+  confidence: 0.65
+  status: experimental
+  description: >
+    One process is flagged by several signals that belong to at least three different attack stages (tactics).
+  rationale: >
+    Each signal alone is explainable, but ordinary software seldom touches three stages of an intrusion (for example execution, defense evasion and command and control) at once. This is the 'many small things' pattern: breadth is the evidence, not any single hit.
+  references:
+    - "MITRE ATT&CK tactics (https://attack.mitre.org/tactics/enterprise/)"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+tests:
+  positive: [cases/positive.yaml]
+  negative: [cases/negative.yaml, cases/negative_baseline_explained.yaml]

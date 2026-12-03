@@ -1,0 +1,8 @@
+* text=auto
+# bash breaks on CRLF (classic Windows checkout problem): force LF for scripts and data we parse
+*.sh text eol=lf
+*.py text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.sql text eol=lf
+*.toml text eol=lf

@@ -1,0 +1,8 @@
+description: AppInit_DLLs loading malicious DLL from Temp
+artifacts:
+  process:
+    - {pid: 1000, ppid: 4, name: explorer.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 10000}
+  registry_key:
+    - {owner_pid: 1000, key_path: "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Windows", value_name: "AppInit_DLLs", value_data: "C:\\Users\\user\\AppData\\Local\\Temp\\evil.dll", key_type: "AppInit"}
+expect:
+  pids: [1000]

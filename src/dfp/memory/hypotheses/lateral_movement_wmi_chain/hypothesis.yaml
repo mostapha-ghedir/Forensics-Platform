@@ -1,0 +1,25 @@
+title: WMI lateral movement chain — cmdline + child + lateral connection
+description: >
+  wmic.exe uses remote execution arguments (process call create / /node:) AND a
+  WMI-spawned suspicious child process exists AND there is a lateral movement
+  connection (SMB port 445 / RDP 3389 / WinRM 5985). The combination of all three
+  is a high-confidence WMI-based lateral movement indicator.
+prior: -3.0
+synergy: 2.0
+roles:
+  wmi_cmd:
+    signal: memory.wmi_cmdline_execution
+    required: true
+  wmi_child:
+    signal: memory.wmi_child_process
+    required: false
+  lateral:
+    signal: memory.lateral_movement_connection
+    required: false
+relations:
+  - {kind: same_entity, roles: [wmi_cmd, wmi_child]}
+  - {kind: same_entity, roles: [wmi_cmd, lateral]}
+benign_explanations:
+  - WMI is used by some management and monitoring tools for legitimate remote queries.
+verify:
+  - {artifact: scan_hit, params: {}}

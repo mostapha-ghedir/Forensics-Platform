@@ -1,0 +1,27 @@
+id: memory.valid_accounts
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, connection]
+signal:
+  weight: 2.0
+  group: credential_access_artifacts
+  baseline_artifact: process
+  confidence: 0.72
+  description: >
+    Detection of valid accounts (T1078): adversaries use stolen or valid credentials
+    to authenticate to remote services or systems.
+  status: experimental
+  rationale: >
+    Valid account usage is difficult to distinguish from legitimate admin activity,
+    but unusual logon times or remote authentication patterns are suspicious.
+  references:
+    - "MITRE ATT&CK T1078 (Valid Accounts) https://attack.mitre.org/techniques/T1078/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1078
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_remote_auth.yaml]
+  negative: [cases/negative_legitimate_admin.yaml]

@@ -1,0 +1,23 @@
+id: memory.meta_suspicious_subtree
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process]
+signal:
+  level: 2
+  weight: 2.6
+  group: meta_lineage
+  baseline_artifact: null
+  confidence: 0.65
+  status: experimental
+  description: >
+    Several processes under the same parent are flagged, together covering at least four attack stages. The parent that roots the whole pattern is reported.
+  rationale: >
+    Attacks spread across a process tree: a document spawns a shell, the shell spawns a tool, the tool injects into another process. Each process is only mildly odd, but the SUBTREE covers many stages. The lowest process that still contains the whole pattern is flagged, not every ancestor above it.
+  references:
+    - "MITRE ATT&CK: process lineage as detection context (T1059, T1055, T1071)"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+tests:
+  positive: [cases/positive.yaml, cases/positive_chain.yaml]
+  negative: [cases/negative.yaml]

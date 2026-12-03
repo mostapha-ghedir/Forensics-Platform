@@ -1,0 +1,27 @@
+id: memory.kernel_driver_anomaly
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [kernel_driver]
+signal:
+  weight: 2.7
+  group: kernel_artifacts
+  baseline_artifact: kernel_driver
+  confidence: 0.85
+  description: >
+    Detection of suspicious kernel drivers (T1068): drivers loaded from
+    non-standard paths, unsigned drivers, or drivers with suspicious names.
+  status: experimental
+  rationale: >
+    Malicious kernel drivers provide stealth, persistence, and privilege
+    escalation; loading from non-standard paths is highly suspicious.
+  references:
+    - "MITRE ATT&CK T1068 (Exploitation for Privilege Escalation) https://attack.mitre.org/techniques/T1068/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1068
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_suspicious_driver.yaml]
+  negative: [cases/negative_legitimate_driver.yaml]

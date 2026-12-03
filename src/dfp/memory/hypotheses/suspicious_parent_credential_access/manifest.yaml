@@ -1,0 +1,14 @@
+id: memory.suspicious_parent_credential_access
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Credential access by a descendant of a masqueraded svchost.exe. Two weak facts on different
+    processes become strong when the process tree links them.
+  status: draft
+attack:
+  - {technique: T1003.001, attack_version: "20.0"}
+  - {technique: T1036.005, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_chain.yaml]
+  negative: [cases/negative_unrelated.yaml]

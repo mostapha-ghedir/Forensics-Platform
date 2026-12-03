@@ -1,0 +1,7 @@
+description: normal names
+artifacts:
+  process:
+    - {pid: 2001, ppid: 1500, name: "setup.exe", image_path: "C:\\Users\\u\\Downloads\\setup.exe", create_time: "2026-01-01T12:00:00Z", eprocess_addr: 4096}
+    - {pid: 2002, ppid: 1500, name: "chrome.exe", image_path: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", create_time: "2026-01-01T12:00:00Z", eprocess_addr: 8192}
+expect:
+  pids: []

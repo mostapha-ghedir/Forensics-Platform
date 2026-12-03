@@ -1,0 +1,27 @@
+id: memory.memory_region_rwx
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [memory_region]
+signal:
+  weight: 2.2
+  group: memory_artifacts
+  baseline_artifact: memory_region
+  confidence: 0.78
+  description: >
+    Detection of RWX memory regions (T1055): memory with PAGE_EXECUTE_READWRITE
+    protection is uncommon in legitimate software and is a classic injection indicator.
+  status: experimental
+  rationale: >
+    RWX memory regions allow execution of injected shellcode and are strongly
+    associated with process injection and reflective DLL loading.
+  references:
+    - "MITRE ATT&CK T1055 (Process Injection) https://attack.mitre.org/techniques/T1055/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1055
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_rwx_region.yaml]
+  negative: [cases/negative_normal_region.yaml]

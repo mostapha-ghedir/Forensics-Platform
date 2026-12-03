@@ -1,0 +1,7 @@
+description: winword starts powershell
+artifacts:
+  process:
+    - {pid: 1500, ppid: 1000, name: "WINWORD.EXE", image_path: "C:\\Program Files\\Microsoft Office\\WINWORD.EXE", create_time: "2026-01-01T12:00:00Z", eprocess_addr: 4096}
+    - {pid: 1600, ppid: 1500, name: "powershell.exe", image_path: "C:\\Windows\\system32\\powershell.exe", cmdline: "powershell.exe -nop -w hidden", create_time: "2026-01-01T12:00:10Z", eprocess_addr: 8192}
+expect:
+  pids: [1600]

@@ -1,0 +1,25 @@
+id: memory.ingress_exfiltration_chain
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Ingress tool transfer followed by automated exfiltration: an adversary downloads
+    additional tooling, then exfiltrates data out. This indicates a staged intrusion
+    with data theft objective.
+  status: draft
+  rationale: >
+    Downloading tools (T1105) followed by automated exfiltration (T1020) or web service
+    exfiltration (T1567) indicates a multi-stage intrusion with data theft intent.
+  references:
+    - "MITRE ATT&CK T1105 https://attack.mitre.org/techniques/T1105/"
+    - "MITRE ATT&CK T1020 https://attack.mitre.org/techniques/T1020/"
+    - "MITRE ATT&CK T1567 https://attack.mitre.org/techniques/T1567/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - {technique: T1105, attack_version: "20.0"}
+  - {technique: T1020, attack_version: "20.0"}
+  - {technique: T1567, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_chain.yaml]
+  negative: [cases/negative_ingress_only.yaml]

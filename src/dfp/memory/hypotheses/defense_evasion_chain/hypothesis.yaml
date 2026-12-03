@@ -1,0 +1,19 @@
+title: Defense evasion — PPID spoofing with PATH hijacking
+description: >
+  A process spoofs its parent PID (to appear trusted) AND has a hijacked PATH/COMSPEC
+  variable pointing to a user-writable location. Together these indicate a deliberate
+  attempt to hide origin and redirect execution. Either signal alone is weaker.
+prior: -2.0
+synergy: 1.5
+roles:
+  ppid_spoof:
+    signal: memory.parent_pid_spoofing
+    required: true
+  env_hijack:
+    signal: memory.suspicious_envars
+    required: false
+relations:
+  - {kind: same_entity, roles: [ppid_spoof, env_hijack]}
+benign_explanations: []
+verify:
+  - {artifact: scan_hit, params: {}}

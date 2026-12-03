@@ -1,0 +1,36 @@
+id: memory.thread_hijack_handle
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, handle, suspicious_thread]
+signal:
+  weight: 2.6
+  group: injection_artifacts
+  baseline_artifact: handle
+  confidence: 0.85
+  description: >
+    A process holds a handle to a thread in another process with THREAD_SET_CONTEXT,
+    THREAD_SUSPEND_RESUME, THREAD_GET_CONTEXT, or THREAD_ALL_ACCESS — the access rights
+    required for Thread Execution Hijacking (T1055.003). This technique hijacks an existing
+    thread (via SetThreadContext / QueueUserAPC / NtQueueApcThread) to execute shellcode
+    instead of creating a new thread. Correlates with `suspicious_thread` artifact
+    (threads with unusual start addresses) for higher fidelity.
+    Legitimate use: debuggers, profilers, some EDRs. Rare on clean systems.
+  status: experimental
+  rationale: >
+    T1055.003 (Thread Execution Hijacking) is a stealthy injection technique that avoids
+    CreateRemoteThread. It requires handles with SET_CONTEXT/SUSPEND_RESUME/GET_CONTEXT
+    to target threads. Combined with suspicious_thread (unusual start address), this is
+    a strong indicator. Verified against Windows thread access rights and ATT&CK.
+  references:
+    - "MITRE ATT&CK T1055.003 (Thread Execution Hijacking) https://attack.mitre.org/techniques/T1055/003/"
+    - "https://learn.microsoft.com/en-us/windows/win32/procthread/thread-security-and-access-rights"
+    - "https://github.com/volatilityfoundation/volatility3/blob/master/volatility3/framework/plugins/windows/suspicious_threads.py"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1055.003
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_thread_hijack.yaml]
+  negative: [cases/negative_legitimate_profiler.yaml]

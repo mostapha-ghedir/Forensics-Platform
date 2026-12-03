@@ -1,0 +1,25 @@
+id: memory.persistence_kernel_chain
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Registry persistence + scheduled task + kernel driver: an adversary establishes
+    persistence through multiple mechanisms including a kernel driver for stealth.
+    This indicates a sophisticated, multi-layered persistence campaign.
+  status: draft
+  rationale: >
+    Multiple persistence mechanisms (T1547, T1053.005, T1068) on the same entity
+    indicate a determined adversary seeking long-term access.
+  references:
+    - "MITRE ATT&CK T1547 https://attack.mitre.org/techniques/T1547/"
+    - "MITRE ATT&CK T1053.005 https://attack.mitre.org/techniques/T1053/005/"
+    - "MITRE ATT&CK T1068 https://attack.mitre.org/techniques/T1068/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - {technique: T1547, attack_version: "20.0"}
+  - {technique: T1053.005, attack_version: "20.0"}
+  - {technique: T1068, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_chain.yaml]
+  negative: [cases/negative_single.yaml]

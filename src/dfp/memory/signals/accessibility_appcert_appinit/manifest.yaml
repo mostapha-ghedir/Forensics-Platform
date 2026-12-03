@@ -1,0 +1,43 @@
+id: memory.accessibility_appcert_appinit
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, registry_key]
+signal:
+  weight: 2.2
+  group: persistence_artifacts
+  baseline_artifact: registry_key
+  confidence: 0.88
+  description: >
+    Registry modifications for Accessibility Features (T1546.008), AppCert DLLs (T1546.009),
+    or AppInit DLLs (T1546.010). These are classic persistence and privilege escalation mechanisms:
+    - Accessibility: Debugger/Application key under HKLM\...\Accessibility\<exe> or sethc.exe/utilman.exe replacement
+    - AppCert: DLLs loaded via HKLM\System\CurrentControlSet\Control\Session Manager\AppCertDLLs
+    - AppInit: DLLs loaded via HKLM\Software\Microsoft\Windows NT\CurrentVersion\Windows\AppInit_DLLs
+    Legitimate use is extremely rare (some EDRs, accessibility tools). High weight/confidence due to
+    strong association with malware (e.g., sticky keys, AppInit_DLLs rootkits).
+  status: experimental
+  rationale: >
+    Three related ATT&CK techniques (T1546.008/009/010) all modify registry to load arbitrary DLLs
+    or executables into process address space. Verified against Windows Internals and ATT&CK.
+    AppInit_DLLs requires Secure Boot disabled; AppCertDLLs loads into every process calling
+    CreateProcess; Accessibility features abused for sticky keys / utilman replacement.
+  references:
+    - "MITRE ATT&CK T1546.008 (Accessibility Features) https://attack.mitre.org/techniques/T1546/008/"
+    - "MITRE ATT&CK T1546.009 (AppCert DLLs) https://attack.mitre.org/techniques/T1546/009/"
+    - "MITRE ATT&CK T1546.010 (AppInit DLLs) https://attack.mitre.org/techniques/T1546/010/"
+    - "https://learn.microsoft.com/en-us/windows/win32/devnotes/debugging-using-image-file-execution-options"
+    - "Russinovich, Solomon, Ionescu - Windows Internals Part 1, 7th Ed., Ch. 3"
+    - "https://github.com/volatilityfoundation/volatility3/blob/master/volatility3/framework/plugins/windows/registry/printkey.py"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1546.008
+    attack_version: "20.0"
+  - technique: T1546.009
+    attack_version: "20.0"
+  - technique: T1546.010
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_appinit_dll.yaml]
+  negative: [cases/negative_legitimate_accessibility.yaml]

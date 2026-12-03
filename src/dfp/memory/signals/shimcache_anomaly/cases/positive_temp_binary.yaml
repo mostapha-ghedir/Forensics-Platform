@@ -1,0 +1,11 @@
+description: process running from AppData with matching shimcache entry
+artifacts:
+  process:
+    - {pid: 1234, ppid: 4, name: payload.exe, create_time: "2026-01-01T12:00:00Z",
+       eprocess_addr: 8192,
+       image_path: "C:\\Users\\user\\AppData\\Local\\Temp\\payload.exe"}
+  shimcache:
+    - {path: "C:\\Users\\user\\AppData\\Local\\Temp\\payload.exe",
+       last_modified: "2026-01-01T11:00:00Z", executed: true}
+expect:
+  pids: [1234]

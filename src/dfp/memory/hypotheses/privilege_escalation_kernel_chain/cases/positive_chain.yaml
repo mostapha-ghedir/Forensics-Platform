@@ -1,0 +1,12 @@
+description: privilege escalation chain - privileges + driver + timer on same entity
+artifacts:
+  process:
+    - {pid: 32000, ppid: 1234, name: exploit.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 320000, cmdline: "exploit.exe", image_path: "C:\\Temp\\exploit.exe"}
+  process_privileges:
+    - {owner_pid: 32000, privilege_name: "SeDebugPrivilege", attributes: 2, is_enabled: true}
+  kernel_driver:
+    - {owner_pid: 32000, driver_name: "rootkit.sys", driver_path: "C:\\Temp\\rootkit.sys", start_addr: 0xFFFFF80005000000, service_name: "rootkit", start_type: "SERVICE_KERNEL_DRIVER"}
+  kernel_timer:
+    - {owner_pid: 32000, timer_type: "periodic", due_time: 10000000, period: 1000, dpc_routine: 0xFFFFF80005001000, module_name: "rootkit.sys"}
+expect:
+  findings: [memory.privilege_escalation_kernel_chain]

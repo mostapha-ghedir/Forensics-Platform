@@ -1,0 +1,30 @@
+id: memory.lateral_movement_connection
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, connection]
+signal:
+  weight: 1.9
+  group: network_artifacts
+  baseline_artifact: connection
+  confidence: 0.65
+  description: >
+    Outbound connection from a non-browser, non-system process to a remote port commonly
+    used for lateral movement (SMB 445, RDP 3389, WinRM 5985/5986, SSH 22, WMI 135).
+    Indicates potential remote service abuse (ATT&CK T1021).
+  status: experimental
+  rationale: >
+    NetScan/conn data shows active TCP connections. Lateral movement often uses standard
+    Windows admin ports. Browser traffic to well-known ports is excluded by baseline.
+  references:
+    - "MITRE ATT&CK T1021 (Remote Services)"
+    - "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/default-ports"
+    - "https://github.com/volatilityfoundation/volatility3/blob/master/volatility3/framework/plugins/windows/netscan.py"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1021
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_smb_connection.yaml]
+  negative: [cases/negative_https_connection.yaml]

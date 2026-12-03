@@ -1,0 +1,25 @@
+id: memory.system_network_config_discovery
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: ['process']
+signal:
+  weight: 1.0
+  group: discovery_artifacts
+  baseline_artifact: process
+  confidence: 0.6
+  description: >
+    Detection of system network configuration discovery (T1016): ipconfig, netsh, nslookup.
+  status: experimental
+  rationale: >
+    Network configuration discovery helps adversaries understand the network environment.
+  references:
+    - "MITRE ATT&CK T1016 https://attack.mitre.org/techniques/T1016/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1016
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_ipconfig.yaml]
+  negative: [cases/negative_legit_ipconfig.yaml]

@@ -1,0 +1,98 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+*.egg
+dist/
+build/
+develop-eggs/
+eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.whl
+*.tar.gz
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+.env/
+
+# Testing / linting caches
+.pytest_cache/
+.ruff_cache/
+.import_linter_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Evidence and case folders — NEVER commit real evidence or derived case data
+/cases/
+*.raw
+*.mem
+*.dmp
+*.vmem
+*.vhd
+*.vhdx
+*.E01
+*.E02
+*.E03
+*.aff4
+*.duckdb
+*.parquet
+
+# Generated outputs (never commit)
+/calibrate.json
+/eval_out.json
+eval/results.json
+eval/results/
+phase0_report.json
+release-report.md
+/exports/
+dfp-export-*.zip
+
+# Local / machine-specific files
+CLAUDE.local.md
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Agent / contributor brain — kept LOCAL, not uploaded.
+# Only README.md is published as the project documentation.
+/AGENTS.md
+/CLAUDE.md
+/docs/
+/.kilo/
+/.claude/
+/.cursor/
+/.agents/
+
+# IDE / editor
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-workspace
+*.sublime-project
+
+# Git
+*.orig
+*.rej
+*.bak
+
+# OS
+$RECYCLE.BIN/
+System Volume Information/

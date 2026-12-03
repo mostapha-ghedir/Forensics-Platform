@@ -1,0 +1,10 @@
+id: memory.vol3_loaded_modules
+kind: extractor
+version: 0.1.0
+entrypoint: dfp.memory.extractors.vol3:Vol3LoadedModules
+tier: deep
+applies_to: [memory]
+provides:
+  artifacts: [loaded_module]
+requires:
+  artifacts: [process]

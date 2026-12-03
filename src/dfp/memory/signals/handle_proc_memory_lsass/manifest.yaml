@@ -1,0 +1,38 @@
+id: memory.handle_proc_memory_lsass
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, handle]
+signal:
+  weight: 2.8
+  group: credential_access_artifacts
+  baseline_artifact: handle
+  confidence: 0.92
+  description: >
+    A non-system process holds a handle to LSASS (lsass.exe) or other sensitive system process
+    with PROCESS_VM_READ, PROCESS_VM_WRITE, PROCESS_VM_OPERATION, or PROCESS_ALL_ACCESS.
+    This is the core mechanism for credential dumping (T1003.001) and process injection (T1055.009).
+    Legitimate holders of such handles are extremely rare: debuggers (WinDbg, VS), EDR agents,
+    and some backup/antivirus software. This signal complements `lsass_handle_user_path` by
+    detecting the *dangerous access rights* rather than just the caller path.
+  status: experimental
+  rationale: >
+    T1055.009 (Proc Memory) and T1003.001 (LSASS Memory) both require handles with VM_READ/WRITE/OPERATION
+    to sensitive processes. The combination of target process (lsass.exe, winlogon.exe, csrss.exe, etc.)
+    and dangerous access rights is a high-fidelity indicator. Verified against Windows access mask
+    constants and ATT&CK.
+  references:
+    - "MITRE ATT&CK T1055.009 (Process Injection: Proc Memory) https://attack.mitre.org/techniques/T1055/009/"
+    - "MITRE ATT&CK T1003.001 (OS Credential Dumping: LSASS Memory) https://attack.mitre.org/techniques/T1003/001/"
+    - "https://learn.microsoft.com/en-us/windows/win32/procthread/process-security-and-access-rights"
+    - "https://github.com/volatilityfoundation/volatility3/blob/master/volatility3/framework/plugins/windows/handles.py"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1055.009
+    attack_version: "20.0"
+  - technique: T1003.001
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_lsass_vm_read.yaml]
+  negative: [cases/negative_legitimate_debugger.yaml]

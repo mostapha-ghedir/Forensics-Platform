@@ -1,0 +1,9 @@
+description: UserAssist records execution of binary from AppData (malware delivery)
+artifacts:
+  process: []
+  userassist:
+    - {app_name: "C:\\Users\\user\\AppData\\Local\\Temp\\dropper.exe",
+       run_count: 3, focus_count: 0, focus_time_ms: 0,
+       last_run_time: "2026-01-01T12:00:00Z", sid: "S-1-5-21-1234"}
+expect:
+  any_hits: true

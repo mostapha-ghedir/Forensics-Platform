@@ -1,0 +1,10 @@
+id: memory.vol3_suspicious_threads
+kind: extractor
+version: 0.1.0
+entrypoint: dfp.memory.extractors.vol3:Vol3SuspiciousThreads
+tier: deep
+applies_to: [memory]
+requires:
+  artifacts: [process]
+provides:
+  artifacts: [suspicious_thread]

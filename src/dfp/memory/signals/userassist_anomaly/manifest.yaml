@@ -1,0 +1,33 @@
+id: memory.userassist_anomaly
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [userassist]
+signal:
+  weight: 1.2
+  group: execution_artifacts
+  baseline_artifact: userassist
+  confidence: 0.6
+  description: >
+    UserAssist registry records an execution of a binary from a user-writable location
+    (Temp, AppData, Public, ProgramData). UserAssist tracks GUI program executions per
+    user SID. A binary executed from a staging directory is a strong indicator of
+    user-initiated malware execution (T1204.002 Malicious File). Weight conservative:
+    corroboration from other signals strengthens the finding.
+  status: experimental
+  rationale: >
+    UserAssist (HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist) records
+    every GUI binary executed by the user. Entries in Temp/AppData are anomalous for
+    persistent software. Verified against Windows registry documentation and Vol3
+    registry/userassist plugin.
+  references:
+    - "MITRE ATT&CK T1204.002 Malicious File https://attack.mitre.org/techniques/T1204/002/"
+    - "https://learn.microsoft.com/en-us/windows/win32/shell/user-assist"
+    - "https://github.com/volatilityfoundation/volatility3/blob/master/volatility3/framework/plugins/windows/registry/userassist.py"
+  weight_basis: expert_guess
+attack:
+  - technique: T1204.002
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_temp_execution.yaml]
+  negative: [cases/negative_system_app.yaml]

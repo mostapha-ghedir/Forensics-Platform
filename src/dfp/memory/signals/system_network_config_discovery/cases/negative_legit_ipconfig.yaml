@@ -1,0 +1,6 @@
+description: legitimate ipconfig from system32
+artifacts:
+  process:
+    - {pid: 42001, ppid: 1234, name: 'ipconfig.exe', create_time: '2026-01-01T12:00:00Z', eprocess_addr: 420001, cmdline: 'ipconfig', image_path: 'C:\\Windows\\System32\\ipconfig.exe'}
+expect:
+  any_hits: false

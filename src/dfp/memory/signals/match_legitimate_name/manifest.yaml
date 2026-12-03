@@ -1,0 +1,33 @@
+id: memory.match_legitimate_name
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, registry_key]
+signal:
+  weight: 2.2
+  group: defense_evasion_artifacts
+  baseline_artifact: process
+  confidence: 0.78
+  description: >
+    Masquerading by matching legitimate name or location (T1036.005) — a process executable
+    name matches a known system binary (svchost.exe, lsass.exe, csrss.exe, winlogon.exe, services.exe,
+    smss.exe, taskhostw.exe, dllhost.exe, rundll32.exe, wmiprvse.exe, spoolsv.exe) but the
+    image_path is not in System32/SysWOW64/WinSxS. Or a service/registry key references a binary
+    with a system-like name from a suspicious location.
+  status: experimental
+  rationale: >
+    T1036.005 is a common masquerading technique. Malware names itself after system binaries
+    but runs from Temp, AppData, ProgramData, or user directories. Legitimate system binaries
+    only run from Windows directories. Verified against Windows binary locations and ATT&CK.
+  references:
+    - "MITRE ATT&CK T1036.005 (Match Legitimate Name or Location) https://attack.mitre.org/techniques/T1036/005/"
+    - "Russinovich, Solomon, Ionescu - Windows Internals Part 1, 7th Ed., Ch. 3"
+    - "https://github.com/volatilityfoundation/volatility3/blob/master/volatility3/framework/plugins/windows/pslist.py"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1036.005
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_fake_svchost.yaml]
+  negative: [cases/negative_real_svchost.yaml]

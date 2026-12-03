@@ -1,0 +1,10 @@
+id: memory.vol3_privileges
+kind: extractor
+version: 0.1.0
+entrypoint: dfp.memory.extractors.vol3:Vol3Privileges
+tier: triage
+applies_to: [memory]
+provides:
+  artifacts: [process_privileges]
+requires:
+  artifacts: [process]

@@ -1,0 +1,32 @@
+id: memory.process_injection_via_handle
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, handle, malfind_hit]
+signal:
+  weight: 2.2
+  group: injection_artifacts
+  baseline_artifact: malfind_hit
+  confidence: 0.78
+  description: >
+    A process holds a cross-process handle (PROCESS_ALL_ACCESS or PROCESS_VM_WRITE) to
+    another process that also has malfind hits. This combination — write access to a
+    victim process AND injected memory in that victim — is a strong indicator of classic
+    process injection (WriteProcessMemory + CreateRemoteThread). T1055.001.
+  status: experimental
+  rationale: >
+    Process injection requires PROCESS_VM_WRITE (0x0020) + PROCESS_VM_OPERATION (0x0008)
+    at minimum, or PROCESS_ALL_ACCESS (0x1FFFFF). A process holding such a handle to a
+    victim that also has malfind hits corroborates the injection. Verified against Windows
+    API documentation and ATT&CK T1055.001.
+  references:
+    - "MITRE ATT&CK T1055.001 Dynamic-link Library Injection https://attack.mitre.org/techniques/T1055/001/"
+    - "https://learn.microsoft.com/en-us/windows/win32/procthread/process-security-and-access-rights"
+    - "https://www.ired.team/offensive-security/code-injection-process-injection/process-injection"
+  weight_basis: expert_guess
+attack:
+  - technique: T1055.001
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_inject_handle.yaml]
+  negative: [cases/negative_no_malfind.yaml]

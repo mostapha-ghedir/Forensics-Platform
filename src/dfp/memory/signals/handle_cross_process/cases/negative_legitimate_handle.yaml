@@ -1,0 +1,6 @@
+description: legitimate handle without broad access
+artifacts:
+  handle:
+    - {owner_pid: 22002, target_pid: 22003, handle_type: "File", granted_access: 0x00000001, target_name: "C:\\Temp\\log.txt"}
+expect:
+  any_hits: false

@@ -1,0 +1,31 @@
+id: memory.dotnet_assembly_load
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [memory_region, scan_hit, loaded_module]
+signal:
+  weight: 2.5
+  group: injection_artifacts
+  baseline_artifact: memory_region
+  confidence: 0.8
+  description: .NET assembly loaded from memory (no disk file) - indicative of execute-assembly or reflective .NET loading
+  status: experimental
+  rationale: |
+    .NET assemblies loaded via Assembly.Load(byte[]) or similar memory-only methods create
+    memory regions with .NET metadata (CLR header) but no corresponding file on disk.
+    Legitimate scenarios: plugin systems, dynamic compilation (rare). Malicious: Cobalt Strike execute-assembly,
+    SharpSploit, custom .NET loaders. Detection looks for CLR headers in private memory regions
+    without matching loaded_module entries.
+  references:
+    - "https://attack.mitre.org/techniques/T1055/012/ (Process Injection: .NET Assembly Injection)"
+    - "https://www.cobaltstrike.com/help-execute-assembly (Cobalt Strike execute-assembly)"
+    - "https://github.com/dotnet/runtime/blob/main/docs/design/coreclr/binder/assembly-loading.md (Assembly loading)"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1055.012
+    attack_version: "20.0"
+  - technique: T1620
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_dotnet.yaml]
+  negative: [cases/negative_legit.yaml]

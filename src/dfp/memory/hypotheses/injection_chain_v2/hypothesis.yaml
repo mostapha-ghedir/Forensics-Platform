@@ -1,0 +1,14 @@
+title: Injection Chain v2
+description: >
+  Injection chain: PE injection in memory (T1093.001) as the leading indicator.
+prior: -2.0
+synergy: 2.7
+roles:
+  pe_inj:
+    signal: memory.pe_injection_memory
+    required: true
+relations: []
+benign_explanations: []
+verify:
+  - {artifact: process, params: {}}
+  - {artifact: malfind_hit, params: {}}

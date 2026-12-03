@@ -1,0 +1,29 @@
+id: memory.persistence_combined
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Multiple persistence mechanisms on the same system (registry run key + scheduled task + suspicious service).
+    The presence of multiple independent persistence techniques dramatically increases confidence that the
+    system is compromised. This is a high-confidence finding when 2+ persistence signals fire on different
+    processes or the same process.
+  status: experimental
+  rationale: >
+    Attackers often use multiple persistence mechanisms for redundancy. A single persistence signal has
+    moderate false-positive rates; correlation across multiple independent persistence techniques
+    (registry, scheduled tasks, services) dramatically increases specificity.
+  references:
+    - "MITRE ATT&CK T1547.001 (Registry Run Keys), T1053.005 (Scheduled Task), T1543.003 (Windows Service)"
+    - "Russinovich, Solomon, Ionescu - Windows Internals Part 1, 7th Ed., Ch. 13 (Persistence)"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1547.001
+    attack_version: "20.0"
+  - technique: T1053.005
+    attack_version: "20.0"
+  - technique: T1543.003
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_multiple.yaml]
+  negative: [cases/negative_single.yaml]

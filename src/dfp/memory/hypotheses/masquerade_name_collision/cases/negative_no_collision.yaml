@@ -1,0 +1,6 @@
+description: only the system copy runs
+artifacts:
+  process:
+    - {pid: 2744, ppid: 1580, name: notepad.exe, image_path: "C:\\Windows\\system32\\notepad.exe", create_time: "2026-01-01T12:00:00Z", eprocess_addr: 8192}
+expect:
+  findings: []

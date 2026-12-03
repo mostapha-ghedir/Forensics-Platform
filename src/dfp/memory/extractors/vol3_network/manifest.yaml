@@ -1,0 +1,10 @@
+id: memory.vol3_network
+kind: extractor
+version: 0.1.1
+entrypoint: dfp.memory.extractors.vol3:Vol3Network
+tier: triage
+applies_to: [memory]
+requires:
+  artifacts: [process]
+provides:
+  artifacts: [connection]

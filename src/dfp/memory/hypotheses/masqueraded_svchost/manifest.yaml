@@ -1,0 +1,13 @@
+id: memory.masqueraded_svchost
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Masqueraded svchost.exe (wrong parent) with network activity. Indicates masquerading (T1036.005)
+    potentially for C2.
+  status: draft
+attack:
+  - {technique: T1036.005, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_wrong_parent_with_network.yaml]
+  negative: [cases/negative_normal.yaml]

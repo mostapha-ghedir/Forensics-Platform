@@ -1,0 +1,8 @@
+description: RWX region that is an NT heap segment header (real Lab 5 shape)
+artifacts:
+  process:
+    - {pid: 2608, ppid: 1800, name: SearchFilterHo, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 8192}
+  malfind_hit:
+    - {owner_pid: 2608, start_vpn: 12386304, end_vpn: 12910591, protection: PAGE_EXECUTE_READWRITE, note: "\"00 00 00 00 00 00 00 00 fe 03 f4 f7 aa c3 00 01 ee ff ee ff 00 00 00 00 28 01 bd 00 00 00 00 00 28 01 bd 00 00 00 00 00 00 00 bd 00 00 00 00 00 00 00 bd 00 00 00 00 00 80 00 00 00 00 00 00 00\""}
+expect:
+  pids: [2608]

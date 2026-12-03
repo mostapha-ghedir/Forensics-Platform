@@ -1,0 +1,6 @@
+description: HTTPS not SSH
+artifacts:
+  connection:
+    - {owner_entity_id: 'proc:000000000000000000000001', owner_pid: 4100, protocol: 'TCPv4', local_addr: '10.0.0.5', local_port: 49234, remote_addr: '10.0.0.100', remote_port: 443, state: 'ESTABLISHED'}
+expect:
+  any_hits: false

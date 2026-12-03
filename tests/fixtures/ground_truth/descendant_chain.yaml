@@ -1,0 +1,11 @@
+expect_findings:
+  - memory.suspicious_parent_credential_access
+  - memory.masqueraded_svchost
+  - memory.credential_dumping_candidate
+expect_signals:
+  - memory.handle_cross_process
+  - memory.handle_proc_memory_lsass
+  - memory.lsass_handle_user_path
+  - memory.masquerade_task_service
+  - memory.meta_process_burst
+  - memory.svchost_unexpected_parent

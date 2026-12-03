@@ -1,0 +1,27 @@
+id: memory.scheduled_task_malicious
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [scheduled_task]
+signal:
+  weight: 2.3
+  group: persistence_artifacts
+  baseline_artifact: scheduled_task
+  confidence: 0.8
+  description: >
+    Detection of malicious scheduled tasks (T1053.005): tasks with suspicious
+    commands, user-writable paths, or deceptive names.
+  status: experimental
+  rationale: >
+    Scheduled tasks are a common persistence mechanism; tasks running from
+    Temp/AppData or with deceptive names indicate malicious persistence.
+  references:
+    - "MITRE ATT&CK T1053.005 (Scheduled Task) https://attack.mitre.org/techniques/T1053/005/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1053.005
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_suspicious_task.yaml]
+  negative: [cases/negative_legitimate_task.yaml]

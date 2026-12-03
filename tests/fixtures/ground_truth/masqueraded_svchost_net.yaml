@@ -1,0 +1,9 @@
+expect_findings:
+  - memory.masqueraded_svchost
+expect_signals:
+  - memory.automated_exfiltration
+  - memory.masquerade_task_service
+  - memory.meta_process_burst
+  - memory.meta_quiet_accumulation
+  - memory.outbound_connection
+  - memory.svchost_unexpected_parent

@@ -1,0 +1,7 @@
+description: svchost.exe running from Temp folder (masquerading)
+artifacts:
+  process:
+    - {pid: 9999, ppid: 4, name: svchost.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 9003,
+       image_path: "C:\\Windows\\Temp\\svchost.exe", cmdline: "svchost.exe -k netsvcs"}
+expect:
+  pids: [9999]

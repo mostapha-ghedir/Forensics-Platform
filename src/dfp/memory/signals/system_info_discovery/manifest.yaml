@@ -1,0 +1,27 @@
+id: memory.system_info_discovery
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process]
+signal:
+  weight: 1.4
+  group: discovery_artifacts
+  baseline_artifact: process
+  confidence: 0.65
+  description: >
+    Detection of system information discovery (T1082): adversaries gather OS,
+    hardware, and system details using systeminfo, hostname, whoami, ver, or wmic.
+  status: experimental
+  rationale: >
+    System information discovery helps adversaries profile the target for
+    exploitation or payload selection.
+  references:
+    - "MITRE ATT&CK T1082 (System Information Discovery) https://attack.mitre.org/techniques/T1082/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1082
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_systeminfo.yaml]
+  negative: [cases/negative_legitimate_admin.yaml]

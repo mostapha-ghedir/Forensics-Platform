@@ -1,0 +1,10 @@
+id: memory.vol3_yara
+kind: extractor
+version: 0.1.1
+entrypoint: dfp.memory.extractors.vol3:Vol3YaraScan
+tier: deep
+applies_to: [memory]
+requires:
+  artifacts: [process]
+provides:
+  artifacts: [scan_hit]

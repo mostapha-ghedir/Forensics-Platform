@@ -1,0 +1,25 @@
+id: memory.document_app_spawns_interpreter
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process]
+signal:
+  weight: 2.4
+  group: execution_artifacts
+  baseline_artifact: process
+  confidence: 0.75
+  status: experimental
+  description: >
+    An Office or PDF application is the parent of a command interpreter or script/LOLBin host (cmd, powershell, wscript, cscript, mshta, rundll32, regsvr32, certutil, bitsadmin, msbuild, wmic).
+  rationale: >
+    Documents that run code through a child interpreter are the usual result of a malicious attachment or exploit (T1204.002 + T1059). Document apps do not normally launch these.
+  references:
+    - "MITRE ATT&CK T1204.002 (Malicious File) and T1059 (Command and Scripting Interpreter)"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1204.002
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_word_powershell.yaml]
+  negative: [cases/negative_explorer_cmd.yaml]

@@ -1,0 +1,6 @@
+description: procdump dumping lsass memory
+artifacts:
+  process:
+    - {pid: 11000, ppid: 1234, name: procdump.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 110000, cmdline: "procdump.exe -accepteula -ma lsass.exe C:\\Temp\\lsass.dmp", image_path: "C:\\Temp\\procdump.exe"}
+expect:
+  pids: [11000]

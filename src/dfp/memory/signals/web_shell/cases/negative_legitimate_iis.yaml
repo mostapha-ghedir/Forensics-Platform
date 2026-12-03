@@ -1,0 +1,8 @@
+description: legitimate w3wp.exe with web connection but no suspicious children
+artifacts:
+  process:
+    - {pid: 2000, ppid: 4, name: w3wp.exe, image_path: "C:\\Windows\\System32\\inetsrv\\w3wp.exe", create_time: "2026-01-01T12:00:00Z", eprocess_addr: 20000}
+  connection:
+    - {owner_pid: 2000, protocol: "TCP", local_addr: "0.0.0.0", local_port: 80, remote_addr: "192.168.1.100", remote_port: 54321, state: "ESTABLISHED"}
+expect:
+  pids: []

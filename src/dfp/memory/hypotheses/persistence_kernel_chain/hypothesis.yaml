@@ -1,0 +1,25 @@
+title: Persistence Kernel Chain
+description: >
+  Adversary establishes persistence via registry Run key, scheduled task, and
+  suspicious kernel driver on the same entity.
+prior: -3.5
+synergy: 2.5
+roles:
+  registry_persist:
+    signal: memory.registry_persistence
+    required: true
+  scheduled_task:
+    signal: memory.scheduled_task_malicious
+    required: false
+  kernel_driver:
+    signal: memory.kernel_driver_anomaly
+    required: false
+relations:
+  - {kind: same_entity, roles: [registry_persist, scheduled_task]}
+  - {kind: same_entity, roles: [registry_persist, kernel_driver]}
+  - {kind: same_entity, roles: [scheduled_task, kernel_driver]}
+benign_explanations: []
+verify:
+  - {artifact: registry_key, params: {}}
+  - {artifact: scheduled_task, params: {}}
+  - {artifact: kernel_driver, params: {}}

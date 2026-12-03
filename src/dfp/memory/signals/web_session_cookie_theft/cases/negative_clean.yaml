@@ -1,0 +1,6 @@
+description: no cookie theft
+artifacts:
+  process:
+    - {pid: 53001, ppid: 1234, name: 'chrome.exe', create_time: '2026-01-01T12:00:00Z', eprocess_addr: 530001, cmdline: 'chrome.exe', image_path: 'C:\\Program Files\\Google\\Chrome\\chrome.exe'}
+expect:
+  any_hits: false

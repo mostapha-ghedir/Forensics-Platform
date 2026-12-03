@@ -1,0 +1,7 @@
+description: legit
+artifacts:
+  process:
+    - {pid: 10, ppid: 4, name: "taskhostw.exe", create_time: "2026-01-01T12:00:00Z", eprocess_addr: 4096}
+    - {pid: 12, ppid: 4, name: "svchost.exe", create_time: "2026-01-01T12:00:00Z", eprocess_addr: 8192}
+expect:
+  findings: []

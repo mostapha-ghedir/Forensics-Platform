@@ -1,0 +1,34 @@
+id: memory.shimcache_anomaly
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [shimcache]
+signal:
+  weight: 1.0
+  group: defense_evasion_artifacts
+  baseline_artifact: shimcache
+  confidence: 0.55
+  description: >
+    Application Compatibility Cache (ShimCache) entry for an executable in a user-writable
+    location (Temp, AppData, Public, ProgramData). ShimCache records every executed binary
+    path on Windows; an entry in a writable location indicates a binary was run from there.
+    Attackers stage payloads in these directories. T1027 Obfuscated Files or Information /
+    T1036 Masquerading. Weight conservative: shimcache path alone is weak without corroboration.
+  status: experimental
+  rationale: >
+    ShimCache (AppCompatCache) is a forensic artifact that records executed binary paths.
+    Entries in Temp/AppData are anomalous for persistent or system-level software.
+    Verified against Windows shimcache documentation and Vol3 shimcachemem plugin.
+  references:
+    - "MITRE ATT&CK T1027 https://attack.mitre.org/techniques/T1027/"
+    - "https://www.mandiant.com/resources/blog/caching-out-the-val"
+    - "https://github.com/volatilityfoundation/volatility3/blob/master/volatility3/framework/plugins/windows/shimcachemem.py"
+  weight_basis: expert_guess
+attack:
+  - technique: T1027
+    attack_version: "20.0"
+  - technique: T1036
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_temp_binary.yaml]
+  negative: [cases/negative_system32_binary.yaml]

@@ -1,0 +1,6 @@
+description: partial attack - only discovery, no credential dumping - should not report full chain
+artifacts:
+  process:
+    - {pid: 52001, ppid: 1234, name: cmd.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 520001, cmdline: "systeminfo /fo csv", image_path: "C:\\Windows\\System32\\cmd.exe"}
+expect:
+  findings: []

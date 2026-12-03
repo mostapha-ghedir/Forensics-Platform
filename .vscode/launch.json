@@ -1,0 +1,35 @@
+{
+  "version": "0.2.0",
+  "inputs": [
+    { "id": "evidence", "type": "promptString", "description": "Path to your evidence file (memory image)" }
+  ],
+  "configurations": [
+    {
+      "name": "dfp: trace pipeline on a test fixture",
+      "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/tools/trace_pipeline.py",
+      "args": ["tests/fixtures/synthetic/injected_confirmed.json", "--kind", "synthetic"],
+      "env": { "DFP_PLUGIN_DIRS": "${workspaceFolder}/tests/fixtures/plugins", "PYTHONPATH": "${workspaceFolder}" },
+      "subProcess": true, "justMyCode": true, "console": "integratedTerminal"
+    },
+    {
+      "name": "dfp: trace pipeline on YOUR evidence",
+      "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/tools/trace_pipeline.py",
+      "args": ["${input:evidence}", "--kind", "memory"],
+      "subProcess": true, "justMyCode": true, "console": "integratedTerminal"
+    },
+    {
+      "name": "dfp: pytest current file",
+      "type": "debugpy", "request": "launch", "module": "pytest",
+      "args": ["${file}", "-x", "-s"],
+      "subProcess": true, "justMyCode": false, "console": "integratedTerminal"
+    },
+    {
+      "name": "dfp: web app (workspace case)",
+      "type": "debugpy", "request": "launch", "module": "dfp.cli.main",
+      "args": ["serve", "cases/workspace", "--open"],
+      "subProcess": true, "justMyCode": true, "console": "integratedTerminal"
+    }
+  ]
+}

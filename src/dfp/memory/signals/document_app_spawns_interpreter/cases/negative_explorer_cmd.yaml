@@ -1,0 +1,9 @@
+description: winword starts a spell-check helper; explorer starts cmd
+artifacts:
+  process:
+    - {pid: 900, ppid: 800, name: "explorer.exe", create_time: "2026-01-01T12:00:00Z", eprocess_addr: 4096}
+    - {pid: 1500, ppid: 900, name: "WINWORD.EXE", create_time: "2026-01-01T12:00:10Z", eprocess_addr: 8192}
+    - {pid: 1700, ppid: 900, name: "cmd.exe", create_time: "2026-01-01T12:00:10Z", eprocess_addr: 12288}
+    - {pid: 1800, ppid: 1500, name: "splwow64.exe", create_time: "2026-01-01T12:00:20Z", eprocess_addr: 16384}
+expect:
+  pids: []

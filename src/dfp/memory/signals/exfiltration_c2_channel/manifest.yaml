@@ -1,0 +1,27 @@
+id: memory.exfiltration_c2_channel
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, connection]
+signal:
+  weight: 2.4
+  group: command_control_artifacts
+  baseline_artifact: connection
+  confidence: 0.78
+  description: >
+    Detection of exfiltration over C2 channel (T1041): adversaries exfiltrate
+    data through their command and control channel.
+  status: experimental
+  rationale: >
+    C2 channel exfiltration uses the same channel as command and control, making
+    detection harder without traffic analysis.
+  references:
+    - "MITRE ATT&CK T1041 (Exfiltration Over C2 Channel) https://attack.mitre.org/techniques/T1041/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1041
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_c2_exfil.yaml]
+  negative: [cases/negative_legitimate_admin.yaml]

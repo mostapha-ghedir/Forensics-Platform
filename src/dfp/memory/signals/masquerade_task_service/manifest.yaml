@@ -1,0 +1,25 @@
+id: memory.masquerade_task_service
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: ['process']
+signal:
+  weight: 2.2
+  group: defense_evasion_artifacts
+  baseline_artifact: process
+  confidence: 0.75
+  description: >
+    Detection of masqueraded task/service names (T1036.004): svchost.exe outside system32.
+  status: experimental
+  rationale: >
+    Malware masquerades as legitimate system services by using similar names from non-standard paths.
+  references:
+    - "MITRE ATT&CK T1036.004 https://attack.mitre.org/techniques/T1036.004/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1036.004
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_svchost_temp.yaml]
+  negative: [cases/negative_legit_svchost.yaml]

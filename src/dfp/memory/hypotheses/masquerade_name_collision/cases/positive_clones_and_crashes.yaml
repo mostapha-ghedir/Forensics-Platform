@@ -1,0 +1,11 @@
+description: Lab 5 shape - masquerading NOTEPAD.EXE, path-less re-launch and WerFault crash reports
+artifacts:
+  process:
+    - {pid: 1580, ppid: 2256, name: "explorer.exe", image_path: "C:\\Windows\\Explorer.EXE", create_time: "2026-01-01T11:00:00Z", eprocess_addr: 4096}
+    - {pid: 2744, ppid: 1580, name: "notepad.exe", image_path: "C:\\Windows\\system32\\notepad.exe", create_time: "2026-01-01T12:00:00Z", eprocess_addr: 8192}
+    - {pid: 2724, ppid: 1580, name: "NOTEPAD.EXE", image_path: "C:\\Users\\SmartNet\\Videos\\NOTEPAD.EXE", create_time: "2026-01-01T12:00:30Z", eprocess_addr: 12288}
+    - {pid: 2716, ppid: 2632, name: "WerFault.exe", image_path: "C:\\Windows\\SysWOW64\\WerFault.exe", cmdline: "C:\\Windows\\SysWOW64\\WerFault.exe -u -p 2724 -s 156", create_time: "2026-01-01T12:00:31Z", eprocess_addr: 16384}
+    - {pid: 1388, ppid: 1580, name: "NOTEPAD.EXE", create_time: "2026-01-01T12:00:40Z", eprocess_addr: 20480}
+    - {pid: 780, ppid: 2632, name: "WerFault.exe", image_path: "C:\\Windows\\SysWOW64\\WerFault.exe", cmdline: "C:\\Windows\\SysWOW64\\WerFault.exe -u -p 1388 -s 156", create_time: "2026-01-01T12:00:41Z", eprocess_addr: 24576}
+expect:
+  findings: [memory.masquerade_name_collision]

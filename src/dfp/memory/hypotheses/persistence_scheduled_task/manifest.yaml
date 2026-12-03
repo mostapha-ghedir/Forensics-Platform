@@ -1,0 +1,22 @@
+id: memory.persistence_scheduled_task
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Suspicious scheduled task indicating persistence (T1053.005). Tasks running as SYSTEM with PowerShell/cmd
+    from Temp or AppData are high risk. Legitimate tasks (Chrome updater, AV scans) are filtered by the signal.
+  status: experimental
+  rationale: >
+    Scheduled tasks are a common persistence mechanism. The signal filters known benign tasks and focuses on
+    suspicious commands and paths. A finding here indicates a task that warrants investigation.
+  references:
+    - "MITRE ATT&CK T1053.005 (Scheduled Task)"
+    - "https://github.com/volatilityfoundation/volatility3/blob/master/volatility3/framework/plugins/windows/registry/scheduled_tasks.py"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1053.005
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_suspicious.yaml]
+  negative: [cases/negative_legitimate.yaml]

@@ -1,0 +1,31 @@
+id: memory.full_attack_chain
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Full attack chain: discovery → credential access → lateral movement → collection →
+    exfiltration → impact. This indicates a complete adversary operation from
+    reconnaissance to ransomware.
+  status: draft
+  rationale: >
+    Multiple ATT&CK tactics chained together indicate a mature, multi-stage
+    intrusion campaign.
+  references:
+    - "MITRE ATT&CK T1082 https://attack.mitre.org/techniques/T1082/"
+    - "MITRE ATT&CK T1003 https://attack.mitre.org/techniques/T1003/"
+    - "MITRE ATT&CK T1021 https://attack.mitre.org/techniques/T1021/"
+    - "MITRE ATT&CK T1560 https://attack.mitre.org/techniques/T1560/"
+    - "MITRE ATT&CK T1020 https://attack.mitre.org/techniques/T1020/"
+    - "MITRE ATT&CK T1486 https://attack.mitre.org/techniques/T1486/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - {technique: T1082, attack_version: "20.0"}
+  - {technique: T1003, attack_version: "20.0"}
+  - {technique: T1021, attack_version: "20.0"}
+  - {technique: T1560, attack_version: "20.0"}
+  - {technique: T1020, attack_version: "20.0"}
+  - {technique: T1486, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_chain.yaml]
+  negative: [cases/negative_partial.yaml]

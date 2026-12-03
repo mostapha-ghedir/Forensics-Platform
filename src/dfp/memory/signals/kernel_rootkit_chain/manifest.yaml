@@ -1,0 +1,33 @@
+id: memory.kernel_rootkit_chain
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [kernel_driver, ssdt_hook, system_callback]
+signal:
+  weight: 3.0
+  group: rootkit_artifacts
+  baseline_artifact: kernel_driver
+  confidence: 0.85
+  description: >
+    Kernel rootkit chain: an unsigned or anomalous kernel driver is loaded AND at least
+    one SSDT hook is detected AND a suspicious system callback is registered — all three
+    together form the classic kernel rootkit triad. Each alone is weaker; the combination
+    is a high-confidence rootkit indicator. T1014 Rootkit / T1547.006 Kernel Modules and Extensions.
+  status: experimental
+  rationale: >
+    Kernel rootkits typically load a driver, hook SSDT to intercept system calls, and
+    register callbacks to monitor process/thread creation. The triad is documented in
+    multiple rootkit analyses. Verified against ATT&CK T1014 and T1547.006.
+  references:
+    - "MITRE ATT&CK T1014 Rootkit https://attack.mitre.org/techniques/T1014/"
+    - "MITRE ATT&CK T1547.006 https://attack.mitre.org/techniques/T1547/006/"
+    - "https://www.blackhat.com/presentations/bh-usa-06/BH-US-06-Silberman.pdf"
+  weight_basis: expert_guess
+attack:
+  - technique: T1014
+    attack_version: "20.0"
+  - technique: T1547.006
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_rootkit_triad.yaml]
+  negative: [cases/negative_clean_driver.yaml]

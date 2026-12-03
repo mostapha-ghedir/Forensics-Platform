@@ -1,0 +1,27 @@
+id: memory.software_discovery
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, registry_key]
+signal:
+  weight: 1.5
+  group: discovery_artifacts
+  baseline_artifact: process
+  confidence: 0.7
+  description: >
+    Detection of software discovery (T1518): adversaries enumerate installed
+    software using wmic product, registry uninstall keys, or Get-WmiObject.
+  status: experimental
+  rationale: >
+    Software discovery helps adversaries identify security products or vulnerable
+    applications to target.
+  references:
+    - "MITRE ATT&CK T1518 (Software Discovery) https://attack.mitre.org/techniques/T1518/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1518
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_wmic_product.yaml]
+  negative: [cases/negative_legitimate_admin.yaml]

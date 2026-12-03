@@ -1,0 +1,15 @@
+title: Obfuscated file name together with a masqueraded system binary
+description: >
+  An obfuscated file name alone is weak; combined with a system-named binary running from a
+  user-writable folder (within two parent hops, e.g. siblings under explorer.exe) it is reported.
+prior: -1.0
+synergy: 1.0
+roles:
+  encoded: {signal: memory.encoded_filename_argument}
+  collision: {signal: memory.system_name_user_path, required: false}
+relations:
+  - {kind: edge, roles: [encoded, collision], edge_kind: parent_of, max_hops: 2}
+benign_explanations:
+  - Some tools store files under encoded names; portable copies of system tools exist.
+verify:
+  - {artifact: handle, params: {}}

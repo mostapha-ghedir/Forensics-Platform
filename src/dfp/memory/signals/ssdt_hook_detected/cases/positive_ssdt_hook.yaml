@@ -1,0 +1,8 @@
+description: SSDT hook on NtCreateFile by rootkit driver
+artifacts:
+  process:
+    - {pid: 4, ppid: 0, name: System, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 40000}
+  ssdt_hook:
+    - {owner_pid: 4, hook_index: 42, function_name: "NtCreateFile", hook_addr: 4294967295, module_name: "rootkit.sys", is_hooked: true}
+expect:
+  pids: [4]

@@ -1,0 +1,24 @@
+id: memory.service_unquoted_path
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, service]
+signal:
+  weight: 0.8
+  group: service_hijack
+  baseline_artifact: null
+  confidence: 0.7
+  status: experimental
+  description: >
+    A service binary path that contains a space in a folder name and is not quoted.
+  rationale: >
+    Windows tries each space-separated prefix of an unquoted path as an executable, so a writable parent folder lets someone plant a program that runs as the service. Many vendor installers have this flaw innocently, so the weight is low: it raises suspicion only alongside other evidence.
+  references:
+    - "MITRE ATT&CK T1574.009 Path Interception by Unquoted Path"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - {technique: T1574, attack_version: "20.0"}
+tests:
+  positive: [cases/positive.yaml]
+  negative: [cases/negative.yaml]

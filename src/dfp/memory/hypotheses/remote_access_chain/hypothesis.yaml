@@ -1,0 +1,25 @@
+title: Remote Access Chain
+description: >
+  Remote access chain: RDP → WinRM → SMB admin share → SSH lateral movement.
+prior: -3.0
+synergy: 2.8
+roles:
+  rdp:
+    signal: memory.remote_desktop_protocol
+    required: true
+  winrm:
+    signal: memory.winrm_remote_services
+    required: false
+  smb:
+    signal: memory.smb_admin_shares
+    required: false
+  ssh:
+    signal: memory.ssh_remote_services
+    required: false
+relations:
+  - {kind: same_entity, roles: [rdp, winrm]}
+  - {kind: same_entity, roles: [rdp, smb]}
+  - {kind: same_entity, roles: [rdp, ssh]}
+benign_explanations: []
+verify:
+  - {artifact: process, params: {}}

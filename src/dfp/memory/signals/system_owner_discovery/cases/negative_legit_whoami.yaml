@@ -1,0 +1,6 @@
+description: legitimate whoami from system32
+artifacts:
+  process:
+    - {pid: 43001, ppid: 1234, name: 'whoami.exe', create_time: '2026-01-01T12:00:00Z', eprocess_addr: 430001, cmdline: 'whoami', image_path: 'C:\\Windows\\System32\\whoami.exe'}
+expect:
+  any_hits: false

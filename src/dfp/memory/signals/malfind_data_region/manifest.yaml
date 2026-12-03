@@ -1,0 +1,32 @@
+id: memory.malfind_data_region
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, malfind_hit]
+signal:
+  weight: 0.3
+  group: injection_artifacts
+  baseline_artifact: malfind_hit
+  confidence: 0.5
+  status: experimental
+  description: >
+    A malfind region whose dumped head holds NO code evidence: either a valid NT heap segment
+    header (0xFFEEFFEE at offset 0x10, i.e. an executable heap) or a page that is at least 90%
+    zero bytes (and is not a PE). It is kept as a low-weight signal instead of being dropped:
+    the first 64 bytes cannot rule out code placed deeper in the region.
+  rationale: >
+    malfind reports every private RWX VAD, and executable heaps / near-empty RWX pages are
+    ordinary. Measured on Lab 5 (Windows 7 x64): 6 of 14 hits are of this kind. Separating them
+    stops them from being reported as injection while keeping them as weak corroboration.
+  references:
+    - "Barabosch et al., Quincy: Detecting Host-Based Code Injection Attacks in Memory Dumps, DIMVA 2017 (malfind has a high false positive rate)"
+    - "Windows Internals (HEAP_SEGMENT.SegmentSignature = 0xFFEEFFEE)"
+    - "Measured on Lab 5: malfind hex heads (SearchFilterHost.exe heap header; WerFault.exe, dllhost.exe near-empty pages)"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1055
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_heap_header.yaml]
+  negative: [cases/negative_code_region.yaml]

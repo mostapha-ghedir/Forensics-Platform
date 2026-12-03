@@ -1,0 +1,27 @@
+id: memory.app_layer_protocol
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [connection]
+signal:
+  weight: 1.8
+  group: command_control_artifacts
+  baseline_artifact: connection
+  confidence: 0.7
+  description: >
+    Detection of application layer protocol (T1071): adversaries communicate over
+    non-standard or unexpected ports/protocols for command and control.
+  status: experimental
+  rationale: >
+    C2 traffic often uses non-standard ports or protocols to blend in or bypass
+    simple port-based controls.
+  references:
+    - "MITRE ATT&CK T1071 (Application Layer Protocol) https://attack.mitre.org/techniques/T1071/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1071
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_nonstandard_port.yaml]
+  negative: [cases/negative_standard_port.yaml]

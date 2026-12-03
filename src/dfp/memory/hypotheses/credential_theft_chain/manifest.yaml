@@ -1,0 +1,25 @@
+id: memory.credential_theft_chain
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Credential theft chain: adversaries access password stores, find unsecured
+    credentials, and search credential files. This chain indicates systematic
+    credential harvesting.
+  status: draft
+  rationale: >
+    Combining password store access (T1555), unsecured credentials (T1552), and
+    credential files (T1081) indicates organized credential theft.
+  references:
+    - "MITRE ATT&CK T1555 https://attack.mitre.org/techniques/T1555/"
+    - "MITRE ATT&CK T1552 https://attack.mitre.org/techniques/T1552/"
+    - "MITRE ATT&CK T1081 https://attack.mitre.org/techniques/T1081/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - {technique: T1555, attack_version: "20.0"}
+  - {technique: T1552, attack_version: "20.0"}
+  - {technique: T1081, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_chain.yaml]
+  negative: [cases/negative_single.yaml]

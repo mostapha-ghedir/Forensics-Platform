@@ -1,0 +1,35 @@
+id: memory.apc_injection
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, handle, suspicious_thread]
+signal:
+  weight: 2.7
+  group: injection_artifacts
+  baseline_artifact: handle
+  confidence: 0.88
+  description: >
+    Asynchronous Procedure Call (APC) Injection (T1055.004) — a process queues an APC to a thread
+    in another process using QueueUserAPC / NtQueueApcThread. This requires a handle to the target
+    thread with THREAD_SET_CONTEXT or THREAD_ALL_ACCESS. The signal detects handles with these
+    access rights to threads in other processes, correlated with suspicious_thread showing
+    unusual start addresses (the APC routine). This is a stealthy injection technique that
+    executes in the context of an existing thread when it enters an alertable wait state.
+  status: experimental
+  rationale: >
+    T1055.004 (APC Injection) is a well-known injection technique (used by AtomBombing, etc.).
+    It requires thread handles with SET_CONTEXT/ALL_ACCESS and a suspicious thread start address
+    pointing to the APC routine. Combined with suspicious_thread artifact, this provides high
+    fidelity detection. Verified against Windows APC mechanism and ATT&CK.
+  references:
+    - "MITRE ATT&CK T1055.004 (APC Injection) https://attack.mitre.org/techniques/T1055/004/"
+    - "https://learn.microsoft.com/en-us/windows/win32/procthread/asynchronous-procedure-calls"
+    - "https://github.com/volatilityfoundation/volatility3/blob/master/volatility3/framework/plugins/windows/suspicious_threads.py"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1055.004
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_apc_injection.yaml]
+  negative: [cases/negative_legitimate_apc.yaml]

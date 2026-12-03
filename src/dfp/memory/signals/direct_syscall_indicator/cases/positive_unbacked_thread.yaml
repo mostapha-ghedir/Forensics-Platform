@@ -1,0 +1,11 @@
+description: thread starting in unbacked memory (direct syscall stub)
+artifacts:
+  process:
+    - {pid: 4,    ppid: 0, name: System,     create_time: "2026-01-01T00:00:00Z", eprocess_addr: 4096}
+    - {pid: 1234, ppid: 4, name: malware.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 8192}
+  suspicious_thread:
+    - {owner_pid: 1234, tid: 5000, start_address: 824633720832,
+       start_path: null, protection: PAGE_EXECUTE_READWRITE,
+       note: "thread start in unbacked memory"}
+expect:
+  pids: [1234]

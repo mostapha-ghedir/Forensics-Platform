@@ -1,0 +1,27 @@
+id: memory.credential_password_stores
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process]
+signal:
+  weight: 2.5
+  group: credential_access_artifacts
+  baseline_artifact: process
+  confidence: 0.82
+  description: >
+    Detection of credentials from password stores (T1555): adversaries access
+    browser password stores, credential managers, or vault files.
+  status: experimental
+  rationale: >
+    Password stores contain cached credentials that adversaries can extract for
+    lateral movement or credential access.
+  references:
+    - "MITRE ATT&CK T1555 (Credentials from Password Stores) https://attack.mitre.org/techniques/T1555/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1555
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_chrome_password.yaml]
+  negative: [cases/negative_legitimate_admin.yaml]

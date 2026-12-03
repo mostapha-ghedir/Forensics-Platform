@@ -1,0 +1,8 @@
+description: suspicious process connects to external IP on non-standard port (exfiltration)
+artifacts:
+  process:
+    - {pid: 1234, ppid: 1, name: evil.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 9000}
+  connection:
+    - {owner_pid: 1234, protocol: "tcp", local_addr: "10.0.0.5", local_port: 49152, remote_addr: "203.0.113.45", remote_port: 8443, state: "ESTABLISHED"}
+expect:
+  pids: [1234]

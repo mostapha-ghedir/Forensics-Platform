@@ -1,0 +1,11 @@
+description: malware.exe holds THREAD_SET_CONTEXT + THREAD_SUSPEND_RESUME to target thread, suspicious_thread confirms unusual start address
+artifacts:
+  process:
+    - {pid: 1000, ppid: 4, name: malware.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 10000}
+    - {pid: 2000, ppid: 4, name: notepad.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 20000}
+  handle:
+    - {owner_pid: 1000, target_pid: 3000, target_name: "notepad.exe", handle_type: "Thread", granted_access: 1048594}
+  suspicious_thread:
+    - {owner_pid: 2000, tid: 3000, start_address: 4294967296, start_path: "", protection: "RWX", note: "unusual start address"}
+expect:
+  pids: [1000]

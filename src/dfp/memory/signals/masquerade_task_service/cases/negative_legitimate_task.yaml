@@ -1,0 +1,8 @@
+description: legitimate Google Update task
+artifacts:
+  process:
+    - {pid: 2000, ppid: 4, name: GoogleUpdate.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 20000}
+  scheduled_task:
+    - {owner_pid: 2000, task_name: "GoogleUpdateTaskMachineCore", task_path: "\\Google", command: "C:\\Program Files (x86)\\Google\\Update\\GoogleUpdate.exe", author: "SYSTEM", enabled: true}
+expect:
+  pids: []

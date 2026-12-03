@@ -1,0 +1,12 @@
+id: memory.duplicate_core_process
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    A second lsass.exe, services.exe, wininit.exe or lsm.exe exists, optionally with private RWX memory in that process.
+  status: draft
+attack:
+  - {technique: T1036.005, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_case.yaml]
+  negative: [cases/negative_case.yaml]

@@ -1,0 +1,26 @@
+title: Discovery to lateral movement chain
+description: >
+  Adversary profiles system/software/accounts, then uses remote services to move laterally.
+prior: -2.5
+synergy: 2.5
+roles:
+  system_info:
+    signal: memory.system_info_discovery
+    required: false
+  software_discovery:
+    signal: memory.software_discovery
+    required: false
+  account_discovery:
+    signal: memory.account_discovery
+    required: false
+  remote_services:
+    signal: memory.remote_services
+    required: true
+relations:
+  - {kind: same_entity, roles: [system_info, remote_services]}
+  - {kind: same_entity, roles: [software_discovery, remote_services]}
+  - {kind: same_entity, roles: [account_discovery, remote_services]}
+benign_explanations: []
+verify:
+  - {artifact: process, params: {}}
+  - {artifact: connection, params: {}}

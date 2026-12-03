@@ -1,0 +1,6 @@
+description: suspicious driver from Temp
+artifacts:
+  kernel_driver:
+    - {owner_pid: 26000, driver_name: "srvk.sys", driver_path: "C:\\Temp\\srvk.sys", start_addr: 0xFFFFF80001000000, service_name: "srvk", start_type: "SERVICE_KERNEL_DRIVER"}
+expect:
+  any_hits: true

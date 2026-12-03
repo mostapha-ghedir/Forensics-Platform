@@ -1,0 +1,34 @@
+id: memory.data_exfiltration_large_transfer
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, connection]
+signal:
+  weight: 1.7
+  group: exfiltration_artifacts
+  baseline_artifact: connection
+  confidence: 0.6
+  description: >
+    Outbound connection from a non-browser, non-system process to an external IP on a
+    non-standard port. Sustained connections from unexpected processes to external
+    destinations are a common exfiltration pattern (ATT&CK T1048/T1020). Baseline
+    excludes browsers and system services.
+  status: experimental
+  rationale: >
+    NetScan shows active connections. Connections from non-browser processes to external
+    IPs on non-standard ports (not 80/443) are suspicious for exfiltration. Byte counts
+    are not in the schema yet; threshold-based detection pending schema extension.
+  references:
+    - "MITRE ATT&CK T1048 (Exfiltration Over Alternative Protocol)"
+    - "MITRE ATT&CK T1020 (Automated Exfiltration)"
+    - "https://github.com/volatilityfoundation/volatility3/blob/master/volatility3/framework/plugins/windows/netscan.py"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1048
+    attack_version: "20.0"
+  - technique: T1020
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_external_connection.yaml]
+  negative: [cases/negative_browser_https.yaml]

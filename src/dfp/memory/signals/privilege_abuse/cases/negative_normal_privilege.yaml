@@ -1,0 +1,6 @@
+description: normal process without sensitive privileges
+artifacts:
+  process_privileges:
+    - {owner_pid: 27001, privilege_name: "SeShutdownPrivilege", attributes: 0, is_enabled: false}
+expect:
+  any_hits: false

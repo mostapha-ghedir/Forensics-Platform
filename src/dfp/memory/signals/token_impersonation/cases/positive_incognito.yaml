@@ -1,0 +1,6 @@
+description: incognito token theft
+artifacts:
+  process:
+    - {pid: 50000, ppid: 1234, name: 'meterpreter.exe', create_time: '2026-01-01T12:00:00Z', eprocess_addr: 500000, cmdline: 'load incognito; impersonate_token', image_path: 'C:\\Temp\\meterpreter.exe'}
+expect:
+  any_hits: true

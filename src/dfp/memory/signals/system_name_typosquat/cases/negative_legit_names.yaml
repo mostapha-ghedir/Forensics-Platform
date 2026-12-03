@@ -1,0 +1,10 @@
+description: legit near-names and ordinary tools
+artifacts:
+  process:
+    - {pid: 10, ppid: 4, name: "taskhostw.exe", create_time: "2026-01-01T12:00:00Z", eprocess_addr: 4096}
+    - {pid: 11, ppid: 4, name: "conhost.exe", create_time: "2026-01-01T12:00:00Z", eprocess_addr: 8192}
+    - {pid: 12, ppid: 4, name: "svchost.exe", create_time: "2026-01-01T12:00:00Z", eprocess_addr: 12288}
+    - {pid: 13, ppid: 4, name: "psxss.exe", create_time: "2026-01-01T12:00:00Z", eprocess_addr: 16384}
+    - {pid: 14, ppid: 4, name: "lsm.exe", create_time: "2026-01-01T12:00:00Z", eprocess_addr: 20480}
+expect:
+  pids: []

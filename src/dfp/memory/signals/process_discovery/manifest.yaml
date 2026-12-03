@@ -1,0 +1,27 @@
+id: memory.process_discovery
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process]
+signal:
+  weight: 1.2
+  group: discovery_artifacts
+  baseline_artifact: process
+  confidence: 0.6
+  description: >
+    Detection of process discovery (T1057): adversaries enumerate running processes
+    using tasklist, wmic process, powershell Get-Process, or similar.
+  status: experimental
+  rationale: >
+    Process discovery helps adversaries understand the target environment and identify
+    security tools or high-value processes to target.
+  references:
+    - "MITRE ATT&CK T1057 (Process Discovery) https://attack.mitre.org/techniques/T1057/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1057
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_tasklist.yaml]
+  negative: [cases/negative_legitimate_admin.yaml]

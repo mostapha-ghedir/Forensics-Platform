@@ -1,0 +1,8 @@
+description: browser connects to HTTPS port 443 (normal traffic, not lateral movement)
+artifacts:
+  process:
+    - {pid: 2124, ppid: 1, name: chrome.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 9001}
+  connection:
+    - {owner_pid: 2124, protocol: "tcp", local_addr: "10.0.0.5", local_port: 49153, remote_addr: "142.250.190.46", remote_port: 443, state: "ESTABLISHED"}
+expect:
+  pids: []

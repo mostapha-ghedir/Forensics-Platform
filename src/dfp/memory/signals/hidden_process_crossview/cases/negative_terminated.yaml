@@ -1,0 +1,10 @@
+description: >
+  Terminated process still in the pool: psscan sees it, pslist does not, but no threads remain
+  (thrdscan False). Must NOT be flagged.
+artifacts:
+  process:
+    - {pid: 777, ppid: 4, name: gone.exe, create_time: "2026-01-01T00:00:00Z", eprocess_addr: 6000}
+  process_visibility:
+    - {owner_pid: 777, process_name: gone.exe, pslist: false, psscan: true, csrss: false, thrdscan: false}
+expect:
+  pids: []

@@ -1,0 +1,6 @@
+description: net stop non-security service
+artifacts:
+  process:
+    - {pid: 46001, ppid: 1234, name: 'cmd.exe', create_time: '2026-01-01T12:00:00Z', eprocess_addr: 460001, cmdline: 'net stop spooler', image_path: 'C:\\Windows\\System32\\cmd.exe'}
+expect:
+  any_hits: false

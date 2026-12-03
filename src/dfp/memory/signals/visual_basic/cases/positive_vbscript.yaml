@@ -1,0 +1,6 @@
+description: vbscript execution
+artifacts:
+  process:
+    - {pid: 46000, ppid: 1234, name: wscript.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 460000, cmdline: "wscript.exe C:\\Temp\\malware.vbs", image_path: "C:\\Windows\\System32\\wscript.exe"}
+expect:
+  pids: [46000]

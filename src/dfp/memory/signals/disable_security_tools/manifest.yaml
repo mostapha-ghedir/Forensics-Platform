@@ -1,0 +1,25 @@
+id: memory.disable_security_tools
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: ['process']
+signal:
+  weight: 2.5
+  group: defense_evasion_artifacts
+  baseline_artifact: process
+  confidence: 0.8
+  description: >
+    Detection of security tool disabling (T1562.001): net stop, sc stop AV/EDR services.
+  status: experimental
+  rationale: >
+    Disabling security tools is a strong indicator of active defense evasion.
+  references:
+    - "MITRE ATT&CK T1562.001 https://attack.mitre.org/techniques/T1562.001/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1562.001
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_net_stop_defender.yaml]
+  negative: [cases/negative_clean_net_stop.yaml]

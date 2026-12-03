@@ -1,0 +1,8 @@
+description: network discovery chain on same process
+artifacts:
+  process:
+    - {pid: 61000, ppid: 1234, name: 'cmd.exe', create_time: '2026-01-01T12:00:00Z', eprocess_addr: 610000, cmdline: 'netstat -ano && ipconfig /all && whoami && net use \\\\10.0.0.10\\admin$', image_path: 'C:\\Windows\\System32\\cmd.exe'}
+  connection:
+    - {owner_entity_id: 'proc:000000000000000000000001', owner_pid: 61000, protocol: 'TCPv4', local_addr: '10.0.0.5', local_port: 49234, remote_addr: '10.0.0.100', remote_port: 3389, state: 'ESTABLISHED'}
+expect:
+  findings: ['memory.network_discovery_chain']

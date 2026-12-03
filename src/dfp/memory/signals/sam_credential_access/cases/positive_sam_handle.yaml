@@ -1,0 +1,10 @@
+description: non-system process holds handle to SAM registry hive
+artifacts:
+  process:
+    - {pid: 4,    ppid: 0, name: System,     create_time: "2026-01-01T00:00:00Z", eprocess_addr: 4096}
+    - {pid: 1234, ppid: 4, name: mimikatz.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 8192}
+  handle:
+    - {owner_pid: 1234, handle_type: Key,
+       target_name: "\\REGISTRY\\MACHINE\\SAM", granted_access: 131097}
+expect:
+  pids: [1234]

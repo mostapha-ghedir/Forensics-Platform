@@ -1,0 +1,31 @@
+id: memory.privilege_escalation_sensitive
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, process_privileges]
+signal:
+  weight: 1.6
+  group: privilege_escalation_artifacts
+  baseline_artifact: process_privileges
+  confidence: 0.7
+  description: >
+    Process holds sensitive Windows privileges (SeDebugPrivilege, SeTcbPrivilege,
+    SeTakeOwnershipPrivilege, SeLoadDriverPrivilege, SeBackupPrivilege, SeRestorePrivilege)
+    that enable elevation or system manipulation. Normal user processes rarely hold these;
+    SYSTEM and services do. ATT&CK T1548 (Abuse Elevation Control Mechanism).
+  status: experimental
+  rationale: >
+    Sensitive privileges are a well-documented elevation mechanism (Microsoft privilege constants,
+    Windows Internals). Vol3 privileges extractor lists enabled privileges per process.
+  references:
+    - "MITRE ATT&CK T1548 (Abuse Elevation Control Mechanism)"
+    - "https://learn.microsoft.com/en-us/windows/win32/secauthz/privilege-constants"
+    - "https://github.com/volatilityfoundation/volatility3/blob/master/volatility3/framework/plugins/windows/privileges.py"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1548
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_sensitive_privs.yaml]
+  negative: [cases/negative_legit_privs.yaml]

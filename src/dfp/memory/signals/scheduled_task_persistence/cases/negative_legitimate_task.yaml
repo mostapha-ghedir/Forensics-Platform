@@ -1,0 +1,8 @@
+description: legitimate Chrome updater task
+artifacts:
+  process:
+    - {pid: 4000, ppid: 4, name: chrome.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 40000}
+  scheduled_task:
+    - {owner_pid: 4000, task_name: "GoogleUpdateTaskMachineCore", task_path: "\\Google", command: "C:\\Program Files\\Google\\Update\\GoogleUpdate.exe /c", author: "SYSTEM", enabled: true}
+expect:
+  pids: []

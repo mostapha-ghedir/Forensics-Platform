@@ -1,0 +1,8 @@
+description: legitimate OneDrive run key (should be filtered by signal baseline)
+artifacts:
+  process:
+    - {pid: 2000, ppid: 4, name: explorer.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 20000}
+  registry_key:
+    - {owner_pid: 2000, key_path: "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run", value_name: "OneDrive", value_data: "C:\\Users\\user\\AppData\\Local\\Microsoft\\OneDrive\\OneDrive.exe", key_type: "Run"}
+expect:
+  findings: []

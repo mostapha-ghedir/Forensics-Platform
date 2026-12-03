@@ -1,0 +1,6 @@
+description: single phishing signal only - should not report chain
+artifacts:
+  process:
+    - {pid: 51001, ppid: 1234, name: outlook.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 510001, cmdline: "outlook.exe /attach C:\\Temp\\invoice.exe", image_path: "C:\\Program Files\\Microsoft Office\\root\\Office16\\OUTLOOK.EXE"}
+expect:
+  findings: []

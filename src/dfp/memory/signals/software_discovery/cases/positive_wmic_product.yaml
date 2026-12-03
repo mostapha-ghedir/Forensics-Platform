@@ -1,0 +1,6 @@
+description: wmic product enumerating installed software
+artifacts:
+  process:
+    - {pid: 18000, ppid: 1234, name: wmic.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 180000, cmdline: "wmic product get name,version", image_path: "C:\\Windows\\System32\\wbem\\wmic.exe"}
+expect:
+  pids: [18000]

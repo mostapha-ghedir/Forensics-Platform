@@ -1,0 +1,27 @@
+id: memory.remote_system_discovery
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, connection]
+signal:
+  weight: 1.6
+  group: discovery_artifacts
+  baseline_artifact: process
+  confidence: 0.7
+  description: >
+    Detection of remote system discovery (T1018): adversaries discover remote systems
+    using net view, ping, nbtstat, or similar network reconnaissance.
+  status: experimental
+  rationale: >
+    Remote system discovery helps adversaries map the network and identify lateral
+    movement targets.
+  references:
+    - "MITRE ATT&CK T1018 (Remote System Discovery) https://attack.mitre.org/techniques/T1018/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1018
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_net_view.yaml]
+  negative: [cases/negative_legitimate_ping.yaml]

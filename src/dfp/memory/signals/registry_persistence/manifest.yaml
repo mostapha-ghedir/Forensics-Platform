@@ -1,0 +1,27 @@
+id: memory.registry_persistence
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [registry_key]
+signal:
+  weight: 2.1
+  group: persistence_artifacts
+  baseline_artifact: registry_key
+  confidence: 0.78
+  description: >
+    Detection of registry persistence (T1547): Run/RunOnce keys, Winlogon
+    helper DLLs, or services with suspicious binary paths.
+  status: experimental
+  rationale: >
+    Registry Run keys are a classic persistence mechanism; suspicious values
+    point to malware surviving reboots.
+  references:
+    - "MITRE ATT&CK T1547 (Boot or Logon Autostart Execution) https://attack.mitre.org/techniques/T1547/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1547
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_run_key.yaml]
+  negative: [cases/negative_legitimate_run_key.yaml]

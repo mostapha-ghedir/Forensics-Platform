@@ -1,0 +1,9 @@
+description: malfind hit in lsass.exe (credential access target)
+artifacts:
+  process:
+    - {pid: 710, ppid: 600, name: lsass.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 20000}
+  malfind_hit:
+    - {owner_pid: 710, start_vpn: 50000, end_vpn: 60000, protection: PAGE_EXECUTE_READWRITE, note: "injected thread"}
+    - {owner_pid: 710, start_vpn: 70000, end_vpn: 80000, protection: PAGE_EXECUTE_READ, note: "pe header"}
+expect:
+  pids: [710]

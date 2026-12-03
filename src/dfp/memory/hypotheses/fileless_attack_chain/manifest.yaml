@@ -1,0 +1,17 @@
+id: memory.fileless_attack_chain
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Fileless attack pattern: suspicious PowerShell (encoded/bypass) combined with private
+    RWX memory and outbound network activity on the same process. This triad — script
+    execution, injected shellcode region, and C2 beacon — is the canonical fileless attack
+    chain (T1059.001 + T1055 + T1071).
+  status: draft
+attack:
+  - {technique: T1059.001, attack_version: "20.0"}
+  - {technique: T1055,     attack_version: "20.0"}
+  - {technique: T1071,     attack_version: "20.0"}
+tests:
+  positive: [cases/positive_full_chain.yaml]
+  negative: [cases/negative_ps_only.yaml]

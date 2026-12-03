@@ -1,0 +1,8 @@
+description: malfind flagged a process VAD as suspicious/injected
+artifacts:
+  process:
+    - {pid: 4242, ppid: 1200, name: victim.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 8192}
+  malfind_hit:
+    - {owner_pid: 4242, start_vpn: 4096, end_vpn: 8192, protection: PAGE_EXECUTE_READWRITE, note: "mz header"}
+expect:
+  pids: [4242]

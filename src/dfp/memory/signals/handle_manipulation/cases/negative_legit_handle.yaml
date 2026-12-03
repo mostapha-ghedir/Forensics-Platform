@@ -1,0 +1,9 @@
+description: legitimate cross-process handle without ALL_ACCESS (not suspicious)
+artifacts:
+  process:
+    - {pid: 1234, ppid: 1, name: legit.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 9000}
+    - {pid: 5678, ppid: 4, name: target.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 8000}
+  handle:
+    - {owner_pid: 1234, handle_type: "Process", target_name: "target.exe", target_pid: 5678, granted_access: 65536}
+expect:
+  pids: []

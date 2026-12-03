@@ -1,0 +1,7 @@
+description: legitimate admin command not matching recovery inhibition patterns
+artifacts:
+  process:
+    - {pid: 3333, ppid: 1234, name: vssadmin.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 9005,
+       cmdline: "vssadmin list shadows"}
+expect:
+  pids: []

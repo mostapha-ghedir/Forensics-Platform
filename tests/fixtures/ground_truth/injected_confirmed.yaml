@@ -1,0 +1,13 @@
+expect_findings:
+  - memory.injection_outbound_c2
+  - memory.quiet_multi_technique_process
+expect_signals:
+  - memory.outbound_connection
+  - memory.rwx_private_region
+  - memory.yara_hit_in_process
+  - memory.automated_exfiltration
+  - memory.masquerade_task_service
+  - memory.memory_region_rwx
+  - memory.meta_process_burst
+  - memory.unbacked_memory_region
+  - memory.yara_scan_hit

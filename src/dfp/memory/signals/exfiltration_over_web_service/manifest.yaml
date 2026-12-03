@@ -1,0 +1,27 @@
+id: memory.exfiltration_over_web_service
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, connection]
+signal:
+  weight: 2.2
+  group: exfiltration_artifacts
+  baseline_artifact: connection
+  confidence: 0.75
+  description: >
+    Detection of exfiltration over web service (T1567): adversaries exfiltrate data
+    through external web services, cloud storage, or file-sharing sites.
+  status: experimental
+  rationale: >
+    Web service exfiltration blends malicious traffic with legitimate HTTPS to cloud
+    services, making detection harder without payload inspection.
+  references:
+    - "MITRE ATT&CK T1567 (Exfiltration Over Web Service) https://attack.mitre.org/techniques/T1567/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1567
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_cloud_upload.yaml]
+  negative: [cases/negative_legitimate_cloud.yaml]

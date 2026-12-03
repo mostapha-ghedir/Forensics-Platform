@@ -1,0 +1,27 @@
+id: memory.create_account
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process]
+signal:
+  weight: 2.4
+  group: persistence_artifacts
+  baseline_artifact: process
+  confidence: 0.8
+  description: >
+    Detection of account creation (T1136): adversaries add local or domain
+    accounts using net user /add, net localgroup /add, dsadd user, or similar.
+  status: experimental
+  rationale: >
+    Creating accounts is a persistence and access-maintenance technique that
+    allows adversaries to retain access even if original credentials change.
+  references:
+    - "MITRE ATT&CK T1136 (Create Account) https://attack.mitre.org/techniques/T1136/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1136
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_net_user_add.yaml]
+  negative: [cases/negative_legitimate_admin.yaml]

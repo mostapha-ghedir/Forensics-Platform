@@ -1,0 +1,8 @@
+description: process with PATH pointing to AppData (T1574.007 path hijack)
+artifacts:
+  process:
+    - {pid: 1234, ppid: 4, name: evil.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 8192}
+  envars:
+    - {owner_pid: 1234, var_name: PATH, var_value: "C:\\Users\\user\\AppData\\Roaming;C:\\Windows\\System32"}
+expect:
+  pids: [1234]

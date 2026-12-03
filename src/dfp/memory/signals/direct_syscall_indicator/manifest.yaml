@@ -1,0 +1,32 @@
+id: memory.direct_syscall_indicator
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, suspicious_thread]
+signal:
+  weight: 2.0
+  group: defense_evasion_artifacts
+  baseline_artifact: suspicious_thread
+  confidence: 0.75
+  description: >
+    A suspicious thread starts at an address outside any known module (unbacked memory),
+    which is the hallmark of direct syscall stubs or Heaven's Gate trampolines used to
+    bypass EDR hooks in ntdll. Attackers copy syscall stubs into private memory and call
+    them directly, bypassing user-mode hooks. T1055.004 Asynchronous Procedure Call /
+    T1562.001 Impair Defenses: Disable or Modify Tools.
+  status: experimental
+  rationale: >
+    Direct syscalls from unbacked memory are a documented EDR bypass technique (SysWhispers,
+    Hell's Gate, Halo's Gate). Vol3 suspicious_threads detects threads starting in
+    non-module memory. Verified against ATT&CK T1562.001.
+  references:
+    - "MITRE ATT&CK T1562.001 https://attack.mitre.org/techniques/T1562/001/"
+    - "https://github.com/jthuraisamy/SysWhispers"
+    - "https://www.mdsec.co.uk/2020/12/bypassing-user-mode-hooks-and-direct-invocation-of-system-calls-for-red-teams/"
+  weight_basis: expert_guess
+attack:
+  - technique: T1562.001
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_unbacked_thread.yaml]
+  negative: [cases/negative_normal_thread.yaml]

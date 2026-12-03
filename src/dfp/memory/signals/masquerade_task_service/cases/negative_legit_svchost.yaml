@@ -1,0 +1,6 @@
+description: legitimate svchost from system32
+artifacts:
+  process:
+    - {pid: 49001, ppid: 540, name: 'svchost.exe', create_time: '2026-01-01T12:00:00Z', eprocess_addr: 490001, cmdline: 'svchost.exe -k DcomLaunch', image_path: 'C:\\Windows\\System32\\svchost.exe'}
+expect:
+  any_hits: false

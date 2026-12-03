@@ -1,0 +1,7 @@
+expect_findings: []
+expect_signals:
+  - memory.outbound_connection
+  - memory.meta_process_burst
+  - memory.meta_quiet_accumulation
+  - memory.automated_exfiltration
+  - memory.masquerade_task_service

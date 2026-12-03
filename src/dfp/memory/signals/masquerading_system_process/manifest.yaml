@@ -1,0 +1,31 @@
+id: memory.masquerading_system_process
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process]
+signal:
+  weight: 1.9
+  group: masquerading_artifacts
+  baseline_artifact: process
+  confidence: 0.7
+  description: >
+    Process with a legitimate system-process name (svchost.exe, lsass.exe, services.exe,
+    winlogon.exe, csrss.exe, explorer.exe, spoolsv.exe) running from a non-standard path
+    (Temp, AppData, Users\\Public, ProgramData). Masquerading as a trusted binary is a
+    common defense evasion technique (ATT&CK T1036).
+  status: experimental
+  rationale: >
+    Malware often copies itself using a trusted process name but runs from an unusual
+    location. Vol3 pslist/cmdline provides image path. Comparing process name to image
+    path directory is a basic masquerading check.
+  references:
+    - "MITRE ATT&CK T1036 (Masquerading)"
+    - "https://github.com/volatilityfoundation/volatility3/blob/master/volatility3/framework/plugins/windows/pslist.py"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1036
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_svchost_temp.yaml]
+  negative: [cases/negative_legit_svchost.yaml]

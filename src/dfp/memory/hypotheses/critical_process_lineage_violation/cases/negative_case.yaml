@@ -1,0 +1,7 @@
+description: normal lineage
+artifacts:
+  process:
+    - {pid: 428, ppid: 4, name: "wininit.exe", create_time: "2026-01-01T12:00:00Z", eprocess_addr: 8192}
+    - {pid: 492, ppid: 428, name: "lsass.exe", create_time: "2026-01-01T12:00:10Z", eprocess_addr: 12288}
+expect:
+  findings: []

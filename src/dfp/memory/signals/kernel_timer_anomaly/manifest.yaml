@@ -1,0 +1,27 @@
+id: memory.kernel_timer_anomaly
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [kernel_timer]
+signal:
+  weight: 1.8
+  group: kernel_artifacts
+  baseline_artifact: kernel_timer
+  confidence: 0.7
+  description: >
+    Detection of anomalous kernel timers (T1543): timers with unusual DPC routines
+    or modules from non-standard paths.
+  status: experimental
+  rationale: >
+    Kernel timers with unusual DPC routines can be used for stealthy code execution
+    in kernel context.
+  references:
+    - "MITRE ATT&CK T1543 (Create or Modify System Process) https://attack.mitre.org/techniques/T1543/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1543
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_suspicious_timer.yaml]
+  negative: [cases/negative_normal_timer.yaml]

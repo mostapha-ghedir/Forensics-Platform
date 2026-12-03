@@ -1,0 +1,11 @@
+description: HKCU CLSID override pointing to AppData DLL (COM hijacking)
+artifacts:
+  process: []
+  registry_key:
+    - {owner_pid: null,
+       key_path: "HKCU\\Software\\Classes\\CLSID\\{B5F8350B-0548-48B1-A6EE-88BD00B4A5E7}\\InprocServer32",
+       value_name: "(Default)",
+       value_data: "C:\\Users\\user\\AppData\\Roaming\\malicious.dll",
+       key_type: "CLSID"}
+expect:
+  any_hits: true

@@ -1,0 +1,7 @@
+description: a single crash
+artifacts:
+  process:
+    - {pid: 2724, ppid: 1580, name: "NOTEPAD.EXE", create_time: "2026-01-01T12:00:00Z", eprocess_addr: 4096}
+    - {pid: 2716, ppid: 2632, name: "WerFault.exe", image_path: "C:\\Windows\\SysWOW64\\WerFault.exe", cmdline: "C:\\Windows\\SysWOW64\\WerFault.exe -u -p 2724 -s 156", create_time: "2026-01-01T12:00:10Z", eprocess_addr: 8192}
+expect:
+  pids: []

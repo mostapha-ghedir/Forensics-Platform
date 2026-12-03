@@ -1,0 +1,15 @@
+title: Possible hidden process (cross-view inconsistency)
+description: >
+  A process appears in some enumeration views but not others (psxview-style indicator). Conservative
+  and uncalibrated; visibility semantics and false-positive rate UNVERIFIED on real images (Phase 0).
+prior: -0.5
+synergy: 1.0
+roles:
+  hidden: {signal: memory.hidden_process_crossview}
+  network: {signal: memory.outbound_connection, required: false}
+relations:
+  - {kind: same_entity, roles: [hidden, network]}
+benign_explanations:
+  - Some legitimate system states or timing artifacts can cause cross-view differences; verify on a real image.
+verify:
+  - {artifact: process_visibility, params: {}}

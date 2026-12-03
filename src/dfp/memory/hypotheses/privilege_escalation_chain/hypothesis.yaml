@@ -1,0 +1,26 @@
+title: Privilege escalation chain — token impersonation + LSASS handle
+description: >
+  A process holds SeImpersonatePrivilege (token impersonation capability) AND has an
+  open handle to lsass.exe from a user-writable path. The combination strongly suggests
+  a post-exploitation tool performing both privilege escalation and credential dumping.
+  Either signal alone is weaker; together they form a high-confidence chain.
+prior: -2.5
+synergy: 2.0
+roles:
+  token_imp:
+    signal: memory.token_impersonation
+    required: true
+  lsass_hdl:
+    signal: memory.lsass_handle_user_path
+    required: false
+  malfind:
+    signal: memory.malfind_injection
+    required: false
+relations:
+  - {kind: same_entity, roles: [token_imp, lsass_hdl]}
+  - {kind: same_entity, roles: [token_imp, malfind]}
+benign_explanations:
+  - Some EDR and security tools legitimately hold both impersonation privileges and LSASS handles.
+verify:
+  - {artifact: malfind_hit, params: {}}
+  - {artifact: scan_hit,    params: {}}

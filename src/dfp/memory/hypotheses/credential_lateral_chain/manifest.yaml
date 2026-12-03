@@ -1,0 +1,25 @@
+id: memory.credential_lateral_chain
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Credential dumping followed by account discovery and remote services: an adversary
+    dumps credentials, discovers accounts, then moves laterally. This chain indicates
+    active credential-based lateral movement.
+  status: draft
+  rationale: >
+    Combining credential dumping (T1003), account discovery (T1087), and remote services
+    (T1021) raises confidence in an active lateral movement campaign.
+  references:
+    - "MITRE ATT&CK T1003 https://attack.mitre.org/techniques/T1003/"
+    - "MITRE ATT&CK T1087 https://attack.mitre.org/techniques/T1087/"
+    - "MITRE ATT&CK T1021 https://attack.mitre.org/techniques/T1021/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - {technique: T1003, attack_version: "20.0"}
+  - {technique: T1087, attack_version: "20.0"}
+  - {technique: T1021, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_chain.yaml]
+  negative: [cases/negative_single.yaml]

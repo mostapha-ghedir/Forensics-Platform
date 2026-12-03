@@ -1,0 +1,23 @@
+id: memory.persistence_suspicious_service
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Suspicious Windows service indicating persistence (T1543.003). Services with binary paths in Temp, AppData,
+    Users\Public, ProgramData, or outside standard system locations (System32, SysWOW64, Program Files).
+    Legitimate services (AV, system services) are filtered by the signal.
+  status: experimental
+  rationale: >
+    Malicious services are a persistence mechanism. The signal filters known legitimate services and focuses on
+    unusual binary paths. A finding here indicates a service that warrants investigation.
+  references:
+    - "MITRE ATT&CK T1543.003 (Windows Service)"
+    - "https://github.com/volatilityfoundation/volatility3/blob/master/volatility3/framework/plugins/windows/svcscan.py"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1543.003
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_suspicious.yaml]
+  negative: [cases/negative_legitimate.yaml]

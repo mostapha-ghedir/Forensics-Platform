@@ -1,0 +1,35 @@
+id: memory.dll_search_order_hijack
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, memory_region]
+signal:
+  weight: 2.0
+  group: defense_evasion_artifacts
+  baseline_artifact: memory_region
+  confidence: 0.75
+  description: >
+    DLL Search Order Hijacking (T1574.001) — a process loads a DLL from a suspicious location
+    (same directory as the executable, Temp, AppData, current working directory) instead of
+    System32. The signal detects memory regions (loaded modules) where the mapped_file path
+    indicates a DLL loaded from a non-system directory, especially when the DLL name matches
+    a known system DLL (e.g., version.dll, winmm.dll, dwmapi.dll) but the path is not System32.
+    Legitimate cases: application private DLLs in same folder as exe (common for portable apps).
+  status: experimental
+  rationale: >
+    T1574.001 abuses the DLL search order. Malware places a malicious DLL (named like a system DLL)
+    in the same directory as a vulnerable executable, or in Temp/AppData. The executable loads
+    the malicious DLL instead of the system one. Verified against Windows DLL search order
+    documentation and ATT&CK.
+  references:
+    - "MITRE ATT&CK T1574.001 (DLL Search Order Hijacking) https://attack.mitre.org/techniques/T1574/001/"
+    - "https://learn.microsoft.com/en-us/windows/win32/dlls/dynamic-link-library-search-order"
+    - "https://github.com/volatilityfoundation/volatility3/blob/master/volatility3/framework/plugins/windows/vadinfo.py"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1574.001
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_dll_hijack.yaml]
+  negative: [cases/negative_private_dll.yaml]

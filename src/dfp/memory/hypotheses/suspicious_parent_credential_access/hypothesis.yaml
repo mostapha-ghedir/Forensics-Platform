@@ -1,0 +1,11 @@
+title: Credential access by a descendant of a masqueraded svchost.exe
+description: Two weak facts on DIFFERENT processes become strong when the process tree links them.
+prior: -2.5
+synergy: 2.0
+roles:
+  lineage: {signal: memory.svchost_unexpected_parent}
+  cred: {signal: memory.lsass_handle_user_path}
+relations:
+  - {kind: edge, roles: [lineage, cred], edge_kind: parent_of, max_hops: 2}
+benign_explanations:
+  - Unlikely to be benign; check whether an admin tool deliberately spawned the chain.

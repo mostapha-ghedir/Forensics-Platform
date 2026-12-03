@@ -1,0 +1,33 @@
+title: Discovery to exfiltration chain
+description: >
+  An adversary discovers processes/files/remote systems and then exfiltrates data
+  out through external connections or web services.
+prior: -3.0
+synergy: 2.5
+roles:
+  process_discovery:
+    signal: memory.process_discovery
+    required: false
+  file_discovery:
+    signal: memory.file_directory_discovery
+    required: false
+  remote_discovery:
+    signal: memory.remote_system_discovery
+    required: false
+  automated_exfil:
+    signal: memory.automated_exfiltration
+    required: true
+  web_service_exfil:
+    signal: memory.exfiltration_over_web_service
+    required: false
+relations:
+  - {kind: same_entity, roles: [process_discovery, automated_exfil]}
+  - {kind: same_entity, roles: [process_discovery, web_service_exfil]}
+  - {kind: same_entity, roles: [file_discovery, automated_exfil]}
+  - {kind: same_entity, roles: [file_discovery, web_service_exfil]}
+  - {kind: same_entity, roles: [remote_discovery, automated_exfil]}
+  - {kind: same_entity, roles: [remote_discovery, web_service_exfil]}
+benign_explanations: []
+verify:
+  - {artifact: connection, params: {}}
+  - {artifact: process, params: {}}

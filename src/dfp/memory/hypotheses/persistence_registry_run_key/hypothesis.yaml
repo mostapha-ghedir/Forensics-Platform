@@ -1,0 +1,13 @@
+title: Persistence via suspicious registry Run key
+description: >
+  A suspicious registry Run/RunOnce/Winlogon key pointing to an unusual location (Temp, AppData, Users\Public,
+  ProgramData) or with an unknown executable name. The signal already excludes known legitimate entries
+  (OneDrive, Teams, browsers, AV updaters). This hypothesis elevates the signal to a finding when the
+  suspicious autostart entry is confirmed.
+prior: -0.5
+synergy: 0.0
+roles:
+  run_key: {signal: memory.registry_run_key, required: true}
+relations: []
+verify:
+  - {artifact: registry_key, params: {}}

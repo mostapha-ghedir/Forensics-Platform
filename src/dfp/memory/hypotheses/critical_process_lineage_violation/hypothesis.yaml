@@ -1,0 +1,14 @@
+title: Core Windows process started by the wrong parent
+description: >
+  lsass.exe, services.exe or lsm.exe has a parent other than wininit.exe, optionally with private RWX memory in the same process.
+prior: -1.5
+synergy: 1.0
+roles:
+  lineage: {signal: memory.critical_process_wrong_parent}
+  injected: {signal: memory.rwx_private_region, required: false}
+relations:
+  - {kind: same_entity, roles: [lineage, injected]}
+benign_explanations:
+  - A truncated or partial process list can hide the real parent; confirm with psxview.
+verify:
+  - {artifact: malfind_hit, params: {}}

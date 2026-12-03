@@ -1,0 +1,10 @@
+description: >
+  Real-image shape after merging psxview's two rows: visible in pslist, psscan and thrdscan; csrss is
+  False because the process predates csrss (normal). Must NOT be flagged.
+artifacts:
+  process:
+    - {pid: 4, ppid: 0, name: System, create_time: "2026-01-01T00:00:00Z", eprocess_addr: 4096}
+  process_visibility:
+    - {owner_pid: 4, process_name: System, pslist: true, psscan: true, csrss: false, thrdscan: true}
+expect:
+  pids: []

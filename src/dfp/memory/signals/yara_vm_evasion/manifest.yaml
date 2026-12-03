@@ -1,0 +1,25 @@
+id: memory.yara_vm_evasion
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: ['scan_hit']
+signal:
+  weight: 1.7
+  group: evasion_artifacts
+  baseline_artifact: scan_hit
+  confidence: 0.7
+  description: >
+    Detection of YARA VM/sandbox evasion rules (T1497): VBox, VMware, QEMU pattern matches.
+  status: experimental
+  rationale: >
+    YARA rules matching virtualization artifacts indicate sandbox evasion attempts.
+  references:
+    - "MITRE ATT&CK T1497 https://attack.mitre.org/techniques/T1497/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1497
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_vmware_yara.yaml]
+  negative: [cases/negative_clean_yara.yaml]

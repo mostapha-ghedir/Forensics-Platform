@@ -1,0 +1,6 @@
+description: suspicious Run key pointing to Temp
+artifacts:
+  registry_key:
+    - {owner_pid: 29000, key_path: "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run", value_name: "update", value_data: "C:\\Users\\admin\\Temp\\malware.exe", key_type: "Run"}
+expect:
+  any_hits: true

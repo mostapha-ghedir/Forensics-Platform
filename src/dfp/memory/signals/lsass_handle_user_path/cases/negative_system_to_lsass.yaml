@@ -1,0 +1,9 @@
+description: a system binary opens lsass (e.g. an EDR or csrss) - not flagged
+artifacts:
+  process:
+    - {pid: 700, ppid: 4, name: lsass.exe, create_time: "2026-01-01T00:00:00Z", eprocess_addr: 4096, image_path: 'C:\Windows\System32\lsass.exe'}
+    - {pid: 500, ppid: 4, name: csrss.exe, create_time: "2026-01-01T00:00:05Z", eprocess_addr: 8192, image_path: 'C:\Windows\System32\csrss.exe'}
+  handle:
+    - {owner_pid: 500, handle_type: Process, target_name: 'lsass.exe', target_pid: 700, granted_access: 4096}
+expect:
+  pids: []

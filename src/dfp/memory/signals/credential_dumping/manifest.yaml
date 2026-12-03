@@ -1,0 +1,28 @@
+id: memory.credential_dumping
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process]
+signal:
+  weight: 2.8
+  group: credential_access_artifacts
+  baseline_artifact: process
+  confidence: 0.85
+  description: >
+    Detection of credential dumping (T1003): adversaries dump LSASS memory or
+    Active Directory database using procdump, comsvcs.dll, rundll32, vssadmin,
+    ntdsutil, or direct lsass access.
+  status: experimental
+  rationale: >
+    Credential dumping is a high-fidelity adversary technique used to obtain
+    plaintext passwords, hashes, and tickets from memory or the AD database.
+  references:
+    - "MITRE ATT&CK T1003 (OS Credential Dumping) https://attack.mitre.org/techniques/T1003/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1003
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_procdump.yaml]
+  negative: [cases/negative_legitimate_admin.yaml]

@@ -1,0 +1,7 @@
+description: Base64-named archive with no masquerade is not reported
+artifacts:
+  process:
+    - {pid: 1580, ppid: 2256, name: explorer.exe, image_path: "C:\\Windows\\Explorer.EXE", create_time: "2026-01-01T11:00:00Z", eprocess_addr: 4096}
+    - {pid: 2924, ppid: 1580, name: WinRAR.exe, image_path: "C:\\Program Files\\WinRAR\\WinRAR.exe", cmdline: "\"C:\\Program Files\\WinRAR\\WinRAR.exe\" \"C:\\Users\\SmartNet\\Documents\\SW1wb3J0YW50.rar\"", create_time: "2026-01-01T12:00:00Z", eprocess_addr: 8192}
+expect:
+  findings: []

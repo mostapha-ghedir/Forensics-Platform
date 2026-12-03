@@ -1,0 +1,12 @@
+id: memory.double_extension_lure
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    A running image has a double extension such as invoice.pdf.exe, optionally together with an outbound connection from the same process.
+  status: draft
+attack:
+  - {technique: T1036.007, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_case.yaml]
+  negative: [cases/negative_case.yaml]

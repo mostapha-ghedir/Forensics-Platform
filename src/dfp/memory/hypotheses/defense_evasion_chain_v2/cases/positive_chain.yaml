@@ -1,0 +1,6 @@
+description: defense evasion chain on same process
+artifacts:
+  process:
+    - {pid: 64000, ppid: 1234, name: 'cmd.exe', create_time: '2026-01-01T12:00:00Z', eprocess_addr: 640000, cmdline: 'net stop windefend && timestomp && vssadmin delete shadows', image_path: 'C:\\Windows\\System32\\cmd.exe'}
+expect:
+  findings: ['memory.defense_evasion_chain_v2']

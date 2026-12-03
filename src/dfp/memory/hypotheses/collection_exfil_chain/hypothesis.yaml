@@ -1,0 +1,22 @@
+title: Collection to exfiltration chain
+description: >
+  Adversary archives data, then exfiltrates it through external connections or web services.
+prior: -2.5
+synergy: 2.5
+roles:
+  data_archived:
+    signal: memory.data_archived
+    required: true
+  automated_exfil:
+    signal: memory.automated_exfiltration
+    required: false
+  web_service_exfil:
+    signal: memory.exfiltration_over_web_service
+    required: false
+relations:
+  - {kind: same_entity, roles: [data_archived, automated_exfil]}
+  - {kind: same_entity, roles: [data_archived, web_service_exfil]}
+benign_explanations: []
+verify:
+  - {artifact: process, params: {}}
+  - {artifact: connection, params: {}}

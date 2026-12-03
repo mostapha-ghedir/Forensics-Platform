@@ -1,0 +1,22 @@
+id: memory.credential_theft_chain_v2
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Credential theft chain: pass-the-hash → pass-the-ticket → web session cookie theft.
+  status: draft
+  rationale: >
+    Multiple ATT&CK techniques chained together indicate a coordinated adversary operation.
+  references:
+    - "MITRE ATT&CK T1550.002 https://attack.mitre.org/techniques/T1550.002/"
+    - "MITRE ATT&CK T1550.003 https://attack.mitre.org/techniques/T1550.003/"
+    - "MITRE ATT&CK T1550.004 https://attack.mitre.org/techniques/T1550.004/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - {technique: T1550.002, attack_version: "20.0"}
+  - {technique: T1550.003, attack_version: "20.0"}
+  - {technique: T1550.004, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_chain.yaml]
+  negative: [cases/negative_single.yaml]

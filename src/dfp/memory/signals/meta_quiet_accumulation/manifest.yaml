@@ -1,0 +1,23 @@
+id: memory.meta_quiet_accumulation
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process]
+signal:
+  level: 2
+  weight: 2.0
+  group: meta_accumulation
+  baseline_artifact: null
+  confidence: 0.65
+  status: experimental
+  description: >
+    A process collects at least three independent kinds of weak evidence that add up, while no single signal on it is strong.
+  rationale: >
+    This is the low-and-slow case: nothing on the process would trigger any hypothesis by itself, yet three or more independent weak clues (each in a different evidence group, counted once per group exactly as the reasoner does) together outweigh what a clean process shows.
+  references:
+    - "Project reasoner: evidence accumulation by independence group (dfp.core.reasoner.engine)"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+tests:
+  positive: [cases/positive.yaml]
+  negative: [cases/negative.yaml]

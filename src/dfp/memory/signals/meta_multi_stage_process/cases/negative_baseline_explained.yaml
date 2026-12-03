@@ -1,0 +1,11 @@
+description: three stages, but two of the three signals are explained away by a baseline rule
+artifacts:
+  process:
+    - {pid: 4, ppid: 0, name: "System", image_path: "System", create_time: "2026-01-01T12:00:00Z", eprocess_addr: 16384}
+    - {pid: 900, ppid: 4, name: "chrome.exe", image_path: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", create_time: "2026-01-01T12:00:00Z", eprocess_addr: 3686400}
+hits:
+  - {signal_id: memory.x_exec, pid: 900, weight: 1.0, group: g1, tactics: [execution]}
+  - {signal_id: memory.x_evade, pid: 900, weight: 1.0, group: g2, tactics: [defense-evasion], benign: true}
+  - {signal_id: memory.x_c2, pid: 900, weight: 0.8, group: g3, tactics: [command-and-control], benign: true}
+expect:
+  pids: []

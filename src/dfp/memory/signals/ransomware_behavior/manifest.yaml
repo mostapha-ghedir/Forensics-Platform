@@ -1,0 +1,39 @@
+id: memory.ransomware_behavior
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, connection, memory_region]
+signal:
+  weight: 2.5
+  group: ransomware
+  baseline_artifact: memory_region
+  confidence: 0.8
+  description: >
+    A process masquerading as a legitimate system binary (T1036.005) with an outbound
+    connection to a suspicious IP (T1071) AND evidence of code injection (RWX private memory
+    regions, thread hijacking, or APC injection). This combination is highly indicative of
+    ransomware or post-exploitation malware even when file handles are not available
+    (e.g., encryption already completed).
+  status: experimental
+  rationale: >
+    Ransomware often masquerades as legitimate tools (notepad, svchost, taskhost) from
+    suspicious paths, communicates with C2, and uses code injection techniques. This signal
+    correlates masquerade + C2 + injection indicators without requiring file handles.
+  references:
+    - "https://attack.mitre.org/techniques/T1486/"
+    - "https://attack.mitre.org/techniques/T1036/005/"
+    - "https://attack.mitre.org/techniques/T1055/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1486
+    attack_version: "20.0"
+  - technique: T1036.005
+    attack_version: "20.0"
+  - technique: T1055
+    attack_version: "20.0"
+  - technique: T1071
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive.yaml]
+  negative: [cases/negative.yaml]

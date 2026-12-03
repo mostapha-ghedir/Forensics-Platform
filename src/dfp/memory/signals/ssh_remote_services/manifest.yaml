@@ -1,0 +1,25 @@
+id: memory.ssh_remote_services
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: ['connection']
+signal:
+  weight: 1.6
+  group: lateral_movement_artifacts
+  baseline_artifact: connection
+  confidence: 0.65
+  description: >
+    Detection of SSH connections (T1021.004): port 22 remote connections.
+  status: experimental
+  rationale: >
+    SSH can be used for lateral movement and C2 on Windows hosts.
+  references:
+    - "MITRE ATT&CK T1021.004 https://attack.mitre.org/techniques/T1021.004/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1021.004
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_ssh.yaml]
+  negative: [cases/negative_https.yaml]

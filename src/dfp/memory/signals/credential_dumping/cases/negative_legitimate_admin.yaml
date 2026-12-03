@@ -1,0 +1,6 @@
+description: legitimate admin task without dumping
+artifacts:
+  process:
+    - {pid: 11001, ppid: 4, name: taskmgr.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 110001, cmdline: "taskmgr.exe", image_path: "C:\\Windows\\System32\\taskmgr.exe"}
+expect:
+  pids: []

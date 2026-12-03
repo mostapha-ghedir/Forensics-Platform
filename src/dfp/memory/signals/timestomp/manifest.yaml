@@ -1,0 +1,25 @@
+id: memory.timestomp
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: ['process']
+signal:
+  weight: 2.1
+  group: defense_evasion_artifacts
+  baseline_artifact: process
+  confidence: 0.75
+  description: >
+    Detection of timestomp (T1070.006): timestamp modification to hide file creation.
+  status: experimental
+  rationale: >
+    Timestomping modifies file timestamps to blend in with legitimate system files.
+  references:
+    - "MITRE ATT&CK T1070.006 https://attack.mitre.org/techniques/T1070.006/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1070.006
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_timestomp.yaml]
+  negative: [cases/negative_clean.yaml]

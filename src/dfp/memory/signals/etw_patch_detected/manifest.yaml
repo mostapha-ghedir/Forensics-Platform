@@ -1,0 +1,32 @@
+id: memory.etw_patch_detected
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, malfind_hit]
+signal:
+  weight: 2.5
+  group: defense_evasion_artifacts
+  baseline_artifact: malfind_hit
+  confidence: 0.83
+  description: >
+    ETW (Event Tracing for Windows) patching: a malfind hit in ntdll.dll or
+    EtwEventWrite function region of a process. Attackers patch EtwEventWrite with
+    a RET instruction to blind EDR/AV tools that rely on ETW for telemetry.
+    Combined with a process name that is not a known patcher, this is a strong
+    defense evasion indicator. T1562.006 Impair Defenses: Indicator Blocking.
+  status: experimental
+  rationale: >
+    ETW patching is documented in multiple red team frameworks (Cobalt Strike, Metasploit).
+    Patching EtwEventWrite blinds Windows event logging. Malfind in ntdll region of a
+    non-system process is anomalous. Verified against ATT&CK T1562.006.
+  references:
+    - "MITRE ATT&CK T1562.006 https://attack.mitre.org/techniques/T1562/006/"
+    - "https://www.mdsec.co.uk/2020/03/hiding-your-net-etw/"
+    - "https://blog.xpnsec.com/hiding-your-dotnet-etw/"
+  weight_basis: expert_guess
+attack:
+  - technique: T1562.006
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_etw_patch.yaml]
+  negative: [cases/negative_no_etw.yaml]

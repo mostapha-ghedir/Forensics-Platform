@@ -1,0 +1,14 @@
+description: two flagged processes contact one public address
+artifacts:
+  process:
+    - {pid: 4, ppid: 0, name: "System", image_path: "C:\\Windows\\system32\\System", create_time: "2026-01-01T12:00:00Z", eprocess_addr: 16384}
+    - {pid: 900, ppid: 4, name: "a.exe", image_path: "C:\\Windows\\system32\\a.exe", create_time: "2026-01-01T12:00:00Z", eprocess_addr: 3686400}
+    - {pid: 910, ppid: 4, name: "b.exe", image_path: "C:\\Windows\\system32\\b.exe", create_time: "2026-01-01T12:00:00Z", eprocess_addr: 3727360}
+  connection:
+    - {owner_pid: 900, protocol: TCPv4, remote_addr: 203.0.113.9, remote_port: 443, state: ESTABLISHED}
+    - {owner_pid: 910, protocol: TCPv4, remote_addr: 203.0.113.9, remote_port: 443, state: ESTABLISHED}
+hits:
+  - {signal_id: memory.x_a, pid: 900, weight: 1.0, group: g1, tactics: [execution]}
+  - {signal_id: memory.x_b, pid: 910, weight: 1.0, group: g2, tactics: [defense-evasion]}
+expect:
+  pids: [900, 910]

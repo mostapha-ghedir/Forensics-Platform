@@ -1,0 +1,29 @@
+id: memory.coff_loader_detection
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [memory_region, scan_hit, malfind_hit]
+signal:
+  weight: 2.8
+  group: injection_artifacts
+  baseline_artifact: memory_region
+  confidence: 0.85
+  description: COFF (Common Object File Format) loader detected - memory-only executable loading without disk file
+  status: experimental
+  rationale: |
+    COFF loaders (like Cobalt Strike's execute-assembly, custom loaders) load executables directly into memory
+    without writing to disk. They exhibit: memory regions with COFF/PE headers (MZ, PE\0\0) but no backing file,
+    often RWX or RX private memory. This is a strong indicator of fileless malware execution.
+  references:
+    - "https://attack.mitre.org/techniques/T1055/001/ (Process Injection: Dynamic-link Library Injection)"
+    - "https://www.cobaltstrike.com/help-execute-assembly (Cobalt Strike execute-assembly)"
+    - "https://github.com/rsmudge/Malleable-C2-Profiles (Malleable C2 profiles with COFF loaders)"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1055.001
+    attack_version: "20.0"
+  - technique: T1620
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_coff.yaml]
+  negative: [cases/negative_legit.yaml]

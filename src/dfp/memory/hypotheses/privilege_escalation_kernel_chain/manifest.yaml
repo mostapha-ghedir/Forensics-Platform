@@ -1,0 +1,25 @@
+id: memory.privilege_escalation_kernel_chain
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Sensitive privilege abuse + kernel driver + kernel timer: an adversary abuses
+    privileges, loads a kernel driver, and sets up a kernel timer for stealthy
+    execution. This indicates kernel-level privilege escalation.
+  status: draft
+  rationale: >
+    Combining privilege abuse (T1134), kernel driver loading (T1068), and kernel
+    timer manipulation (T1543) indicates advanced kernel-level compromise.
+  references:
+    - "MITRE ATT&CK T1134 https://attack.mitre.org/techniques/T1134/"
+    - "MITRE ATT&CK T1068 https://attack.mitre.org/techniques/T1068/"
+    - "MITRE ATT&CK T1543 https://attack.mitre.org/techniques/T1543/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - {technique: T1134, attack_version: "20.0"}
+  - {technique: T1068, attack_version: "20.0"}
+  - {technique: T1543, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_chain.yaml]
+  negative: [cases/negative_single.yaml]

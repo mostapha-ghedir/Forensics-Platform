@@ -1,0 +1,27 @@
+id: memory.file_directory_discovery
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process]
+signal:
+  weight: 1.4
+  group: discovery_artifacts
+  baseline_artifact: process
+  confidence: 0.65
+  description: >
+    Detection of file and directory discovery (T1083): adversaries enumerate files
+    and directories using dir, findstr, powershell Get-ChildItem, or similar.
+  status: experimental
+  rationale: >
+    File and directory discovery is used to locate sensitive files, credentials, or
+    interesting data for exfiltration or encryption.
+  references:
+    - "MITRE ATT&CK T1083 (File and Directory Discovery) https://attack.mitre.org/techniques/T1083/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1083
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_dir_search.yaml]
+  negative: [cases/negative_normal_dir.yaml]

@@ -1,0 +1,6 @@
+description: normal kernel timer from ntoskrnl
+artifacts:
+  kernel_timer:
+    - {owner_pid: 28001, timer_type: "periodic", due_time: 10000000, period: 5000, dpc_routine: 0xFFFFF80001000000, module_name: "ntoskrnl.exe"}
+expect:
+  any_hits: false

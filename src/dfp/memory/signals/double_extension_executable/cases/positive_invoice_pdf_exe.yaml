@@ -1,0 +1,6 @@
+description: invoice.pdf.exe
+artifacts:
+  process:
+    - {pid: 2000, ppid: 1500, name: "invoice.pdf.exe", image_path: "C:\\Users\\u\\Downloads\\invoice.pdf.exe", create_time: "2026-01-01T12:00:00Z", eprocess_addr: 4096}
+expect:
+  pids: [2000]

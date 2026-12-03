@@ -1,0 +1,14 @@
+title: Executable disguised as a document
+description: >
+  A running image has a double extension such as invoice.pdf.exe, optionally together with an outbound connection from the same process.
+prior: -1.0
+synergy: 1.0
+roles:
+  lure: {signal: memory.double_extension_executable}
+  net: {signal: memory.outbound_connection, required: false}
+relations:
+  - {kind: same_entity, roles: [lure, net]}
+benign_explanations:
+  - Some installers keep the original document name in the file name; check the origin of the file.
+verify:
+  - {artifact: handle, params: {}}

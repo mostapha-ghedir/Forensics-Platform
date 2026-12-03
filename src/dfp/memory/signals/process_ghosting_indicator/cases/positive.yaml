@@ -1,0 +1,8 @@
+description: ghosting indicator present
+artifacts:
+  process:
+    - {pid: 5555, ppid: 1, name: ghost.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 6000}
+  ghost_process:
+    - {owner_pid: 5555, process_name: ghost.exe, note: "ghost"}
+expect:
+  pids: [5555]

@@ -1,0 +1,6 @@
+description: discovery only, no remote services - should not report chain
+artifacts:
+  process:
+    - {pid: 20001, ppid: 1234, name: cmd.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 200001, cmdline: "systeminfo /fo csv", image_path: "C:\\Windows\\System32\\cmd.exe"}
+expect:
+  findings: []

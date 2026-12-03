@@ -1,0 +1,11 @@
+description: HKLM CLSID pointing to System32 DLL (legitimate — must not fire)
+artifacts:
+  process: []
+  registry_key:
+    - {owner_pid: null,
+       key_path: "HKLM\\Software\\Classes\\CLSID\\{B5F8350B-0548-48B1-A6EE-88BD00B4A5E7}\\InprocServer32",
+       value_name: "(Default)",
+       value_data: "C:\\Windows\\System32\\shell32.dll",
+       key_type: "CLSID"}
+expect:
+  any_hits: false

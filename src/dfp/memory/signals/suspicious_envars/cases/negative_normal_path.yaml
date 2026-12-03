@@ -1,0 +1,8 @@
+description: normal process with standard system PATH (must not fire)
+artifacts:
+  process:
+    - {pid: 500, ppid: 4, name: svchost.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 4096}
+  envars:
+    - {owner_pid: 500, var_name: PATH, var_value: "C:\\Windows\\System32;C:\\Windows;C:\\Windows\\System32\\Wbem"}
+expect:
+  pids: []

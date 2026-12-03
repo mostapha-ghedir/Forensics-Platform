@@ -1,0 +1,26 @@
+id: memory.system_process_loads_user_dll
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, loaded_module]
+signal:
+  weight: 3.0
+  group: dll_artifacts
+  baseline_artifact: null
+  confidence: 0.7
+  status: experimental
+  description: >
+    A core Windows process (svchost, lsass, services, winlogon, ...) has a DLL loaded from a user-writable folder.
+  rationale: >
+    System processes load libraries from System32 and WinSxS. A DLL from Users\Public, Windows\Temp, AppData\Local\Temp, Downloads, PerfLogs or ProgramData (outside Microsoft) inside one of them means code was planted or injected into a high-privilege process.
+  references:
+    - "MITRE ATT&CK T1574.001 DLL Search Order Hijacking"
+    - "MITRE ATT&CK T1055.001 DLL Injection"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - {technique: T1574.001, attack_version: "20.0"}
+  - {technique: T1055, attack_version: "20.0"}
+tests:
+  positive: [cases/positive.yaml]
+  negative: [cases/negative.yaml]

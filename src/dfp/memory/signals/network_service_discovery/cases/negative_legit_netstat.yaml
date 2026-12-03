@@ -1,0 +1,6 @@
+description: legitimate netstat from system32
+artifacts:
+  process:
+    - {pid: 41001, ppid: 1234, name: 'netstat.exe', create_time: '2026-01-01T12:00:00Z', eprocess_addr: 410001, cmdline: 'netstat -e', image_path: 'C:\\Windows\\System32\\netstat.exe'}
+expect:
+  any_hits: false

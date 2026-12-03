@@ -1,0 +1,6 @@
+description: WinRAR opening an archive whose name is Base64 for "Important" (Lab 5 shape)
+artifacts:
+  process:
+    - {pid: 2924, ppid: 1580, name: WinRAR.exe, image_path: "C:\\Program Files\\WinRAR\\WinRAR.exe", cmdline: "\"C:\\Program Files\\WinRAR\\WinRAR.exe\" \"C:\\Users\\SmartNet\\Documents\\SW1wb3J0YW50.rar\"", create_time: "2026-01-01T12:00:00Z", eprocess_addr: 8192}
+expect:
+  pids: [2924]

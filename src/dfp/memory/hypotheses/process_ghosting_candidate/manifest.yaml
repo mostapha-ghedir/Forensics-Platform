@@ -1,0 +1,13 @@
+id: memory.process_ghosting_candidate
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Possible process ghosting. Volatility processghosting reported an indicator. Conservative
+    and uncalibrated; field semantics UNVERIFIED on real images (Phase 0).
+  status: draft
+attack:
+  - {technique: T1055.012, attack_version: "20.0"}
+tests:
+  positive: [cases/positive.yaml]
+  negative: [cases/negative.yaml]

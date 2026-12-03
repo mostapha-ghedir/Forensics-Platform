@@ -1,0 +1,27 @@
+id: memory.automated_exfiltration
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, connection]
+signal:
+  weight: 2.4
+  group: exfiltration_artifacts
+  baseline_artifact: connection
+  confidence: 0.8
+  description: >
+    Detection of automated exfiltration (T1020): large or scheduled outbound data
+    transfers to external endpoints without typical user interaction patterns.
+  status: experimental
+  rationale: >
+    Automated exfiltration moves stolen data out of the environment on a schedule
+    or trigger, often to external IPs, distinct from normal user browsing.
+  references:
+    - "MITRE ATT&CK T1020 (Automated Exfiltration) https://attack.mitre.org/techniques/T1020/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1020
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_large_outbound.yaml]
+  negative: [cases/negative_normal_browsing.yaml]

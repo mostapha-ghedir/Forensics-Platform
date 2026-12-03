@@ -1,0 +1,34 @@
+id: memory.pe_injection_classic
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, malfind_hit, hollow_process]
+signal:
+  weight: 2.0
+  group: injection_artifacts
+  baseline_artifact: malfind_hit
+  confidence: 0.8
+  description: >
+    Process has BOTH malfind hits AND hollowprocesses indicators — strong evidence of
+    classic PE injection / process hollowing (T1055.001 / T1055.012). Requires correlation
+    of two independent Volatility 3 plugins, reducing false positives from JIT/packed software.
+    Weight conservative but higher than single indicators; confidence 0.8 reflects correlation.
+  status: experimental
+  rationale: >
+    Correlation of malfind (code injection) + hollowprocesses (process hollowing) from two
+    independent Volatility 3 plugins significantly reduces false positives vs single indicators.
+    JIT/packed software triggers malfind but not hollowing; legitimate hollowing is rare.
+  references:
+    - "https://github.com/volatilityfoundation/volatility3/blob/master/volatility3/framework/plugins/windows/malfind.py"
+    - "https://github.com/volatilityfoundation/volatility3/blob/master/volatility3/framework/plugins/windows/hollowprocesses.py"
+    - "MITRE ATT&CK T1055.001 (Process Injection), T1055.012 (Process Hollowing)"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1055.001
+    attack_version: "20.0"
+  - technique: T1055.012
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_correlated.yaml]
+  negative: [cases/negative_malfind_only.yaml]

@@ -1,0 +1,8 @@
+description: single privilege signal only - should not report chain
+artifacts:
+  process:
+    - {pid: 32001, ppid: 1234, name: exploit.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 320001, cmdline: "exploit.exe", image_path: "C:\\Temp\\exploit.exe"}
+  process_privileges:
+    - {owner_pid: 32001, privilege_name: "SeDebugPrivilege", attributes: 2, is_enabled: true}
+expect:
+  findings: []

@@ -1,0 +1,29 @@
+id: memory.suspicious_service
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, handle]
+signal:
+  weight: 1.5
+  group: persistence_artifacts
+  baseline_artifact: process
+  confidence: 0.65
+  description: >
+    Suspicious Windows service (T1543.003). Services with unusual binary paths (Temp, AppData),
+    non-Microsoft binaries in System32, or services running as SYSTEM with no description.
+    Legitimate services covered by baseline rules (e.g., AV, system services).
+  status: experimental
+  rationale: >
+    Malicious services are a persistence mechanism. Volatility's svcscan/svclist can extract
+    service information. Many legitimate services exist; baseline rules needed for known good.
+  references:
+    - "MITRE ATT&CK T1543.003 (Windows Service)"
+    - "https://github.com/volatilityfoundation/volatility3/blob/master/volatility3/framework/plugins/windows/svcscan.py"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1543.003
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_suspicious_service.yaml]
+  negative: [cases/negative_legitimate_service.yaml]

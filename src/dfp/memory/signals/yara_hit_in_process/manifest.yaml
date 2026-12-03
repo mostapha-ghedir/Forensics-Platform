@@ -1,0 +1,24 @@
+id: memory.yara_hit_in_process
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, scan_hit]
+signal:
+  weight: 3.0
+  group: content_match
+  baseline_artifact: scan_hit
+  confidence: 0.9
+  description: A content rule (e.g. YARA) matched inside the process memory. Needs the deep scan.
+  status: experimental
+  rationale: >
+    YARA/content matches in process memory indicate known malware patterns, shellcode, or
+    suspicious strings. High confidence but requires curated rules. T1027 Obfuscated/Stored Files.
+  references:
+    - "MITRE ATT&CK T1027 https://attack.mitre.org/techniques/T1027/"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1027
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_hit.yaml]
+  negative: [cases/negative_no_hit.yaml]

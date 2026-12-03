@@ -1,0 +1,19 @@
+id: memory.suspicious_thread_start
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, suspicious_thread]
+signal:
+  weight: 1.0
+  group: execution_anomaly
+  baseline_artifact: suspicious_thread
+  confidence: 0.5
+  description: >
+    Volatility suspicious_threads reported a thread with a suspicious start context. Conservative,
+    uncalibrated; semantics UNVERIFIED on real images (Phase 0).
+attack:
+  - technique: T1055
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive.yaml]
+  negative: [cases/negative.yaml]

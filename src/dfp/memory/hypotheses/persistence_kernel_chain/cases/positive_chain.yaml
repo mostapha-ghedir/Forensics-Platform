@@ -1,0 +1,12 @@
+description: persistence chain - registry + task + driver on same entity
+artifacts:
+  process:
+    - {pid: 31000, ppid: 1234, name: svchost.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 310000, cmdline: "svchost.exe", image_path: "C:\\Windows\\System32\\svchost.exe"}
+  registry_key:
+    - {owner_pid: 31000, key_path: "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run", value_name: "sysupdate", value_data: "C:\\Temp\\sysupdate.exe", key_type: "Run"}
+  scheduled_task:
+    - {owner_pid: 31000, task_name: "SystemUpdate", task_path: "\\Temp\\", command: "C:\\Temp\\sysupdate.exe", author: "Administrator", enabled: true}
+  kernel_driver:
+    - {owner_pid: 31000, driver_name: "sysdrv.sys", driver_path: "C:\\Temp\\sysdrv.sys", start_addr: 0xFFFFF80004000000, service_name: "sysdrv", start_type: "SERVICE_KERNEL_DRIVER"}
+expect:
+  findings: [memory.persistence_kernel_chain]

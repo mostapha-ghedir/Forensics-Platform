@@ -1,0 +1,6 @@
+description: cipher encrypting files
+artifacts:
+  process:
+    - {pid: 36000, ppid: 1234, name: cipher.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 360000, cmdline: "cipher /e C:\\Users\\admin\\Documents\\*", image_path: "C:\\Windows\\System32\\cipher.exe"}
+expect:
+  pids: [36000]

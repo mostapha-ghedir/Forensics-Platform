@@ -1,0 +1,26 @@
+title: Ransomware Encryption Chain
+description: >
+  Adversary encrypts data, inhibits recovery, and exfiltrates before encryption.
+prior: -2.5
+synergy: 2.5
+roles:
+  data_encrypted:
+    signal: memory.data_encrypted_impact
+    required: true
+  inhibit_recovery:
+    signal: memory.ransomware_inhibit_recovery
+    required: false
+  automated_exfil:
+    signal: memory.automated_exfiltration
+    required: false
+  web_service_exfil:
+    signal: memory.exfiltration_over_web_service
+    required: false
+relations:
+  - {kind: same_entity, roles: [data_encrypted, inhibit_recovery]}
+  - {kind: same_entity, roles: [data_encrypted, automated_exfil]}
+  - {kind: same_entity, roles: [data_encrypted, web_service_exfil]}
+benign_explanations: []
+verify:
+  - {artifact: process, params: {}}
+  - {artifact: connection, params: {}}

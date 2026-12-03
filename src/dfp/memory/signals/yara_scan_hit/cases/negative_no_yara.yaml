@@ -1,0 +1,5 @@
+description: no YARA hits
+artifacts:
+  scan_hit: []
+expect:
+  any_hits: false

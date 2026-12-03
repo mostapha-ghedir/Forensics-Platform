@@ -1,0 +1,34 @@
+id: memory.handle_manipulation
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, handle]
+signal:
+  weight: 1.7
+  group: handle_artifacts
+  baseline_artifact: handle
+  confidence: 0.7
+  description: >
+    Process holds handles to sensitive targets (lsass.exe, the Security Account Manager,
+    another process with dangerous access rights). Handle access to lsass is a strong
+    indicator of credential dumping (ATT&CK T1003); cross-process handles with
+    PROCESS_ALL_ACCESS suggest injection or manipulation (ATT&CK T1562/T1218).
+  status: experimental
+  rationale: >
+    Handles are kernel objects referencing processes/files/registry. Vol3 handles plugin
+    lists open handles per process with target names and granted access rights.
+    Accessing lsass.exe handles outside lsass.exe itself is suspicious.
+  references:
+    - "MITRE ATT&CK T1003 (OS Credential Dumping)"
+    - "MITRE ATT&CK T1562 (Impair Defenses)"
+    - "https://github.com/volatilityfoundation/volatility3/blob/master/volatility3/framework/plugins/windows/handles.py"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1003
+    attack_version: "20.0"
+  - technique: T1562
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_lsass_handle.yaml]
+  negative: [cases/negative_legit_handle.yaml]

@@ -1,0 +1,9 @@
+description: WinDbg debugging lsass.exe (legitimate)
+artifacts:
+  process:
+    - {pid: 2000, ppid: 4, name: windbg.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 20000}
+    - {pid: 600, ppid: 4, name: lsass.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 6000}
+  handle:
+    - {owner_pid: 2000, target_pid: 600, target_name: "lsass.exe", handle_type: "Process", granted_access: 2097151}
+expect:
+  pids: []

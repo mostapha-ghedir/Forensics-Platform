@@ -1,0 +1,19 @@
+id: memory.hollow_process_indicator
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, hollow_process]
+signal:
+  weight: 1.2
+  group: injection_artifacts
+  baseline_artifact: hollow_process
+  confidence: 0.5
+  description: >
+    Volatility hollowprocesses reported an indicator for this process. Conservative, uncalibrated;
+    field semantics UNVERIFIED on real images (Phase 0).
+attack:
+  - technique: T1055.012
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive.yaml]
+  negative: [cases/negative.yaml]

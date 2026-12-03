@@ -1,0 +1,11 @@
+description: Legitimate process with only one indicator (RWX from JIT) — no finding
+artifacts:
+  process:
+    - {pid: 4,    ppid: 0, name: System,       create_time: "2026-01-01T00:00:00Z", eprocess_addr: 4096}
+    - {pid: 484,  ppid: 4, name: services.exe, create_time: "2026-01-01T10:00:00Z", eprocess_addr: 8192}
+    - {pid: 1044, ppid: 484, name: chrome.exe, create_time: "2026-01-01T10:30:00Z", eprocess_addr: 12288,
+       cmdline: "chrome.exe", image_path: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"}
+  memory_region:
+    - {owner_pid: 1044, start_addr: 65536, end_addr: 69632, protection: PAGE_EXECUTE_READWRITE, is_private: true}
+expect:
+  findings: []

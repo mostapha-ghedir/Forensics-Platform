@@ -1,0 +1,27 @@
+id: memory.privilege_abuse
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process_privileges]
+signal:
+  weight: 2.0
+  group: privilege_artifacts
+  baseline_artifact: process_privileges
+  confidence: 0.75
+  description: >
+    Detection of sensitive privilege abuse (T1134): non-system processes holding
+    SeDebugPrivilege, SeTcbPrivilege, SeTakeOwnershipPrivilege, or SeLoadDriverPrivilege.
+  status: experimental
+  rationale: >
+    Sensitive privileges enable debugging, token impersonation, and driver loading;
+    non-system processes holding them are suspicious.
+  references:
+    - "MITRE ATT&CK T1134 (Access Token Manipulation) https://attack.mitre.org/techniques/T1134/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1134
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_debug_privilege.yaml]
+  negative: [cases/negative_normal_privilege.yaml]

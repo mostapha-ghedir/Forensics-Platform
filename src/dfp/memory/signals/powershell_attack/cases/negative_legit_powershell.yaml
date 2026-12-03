@@ -1,0 +1,7 @@
+description: legitimate PowerShell without suspicious indicators
+artifacts:
+  process:
+    - {pid: 5678, ppid: 1234, name: powershell.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 9002,
+       cmdline: "powershell.exe -NoProfile -File C:\\Scripts\\backup.ps1"}
+expect:
+  pids: []

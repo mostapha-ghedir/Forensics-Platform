@@ -1,0 +1,30 @@
+id: memory.lolbin_execution
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process]
+signal:
+  weight: 1.5
+  group: execution_artifacts
+  baseline_artifact: process
+  confidence: 0.65
+  description: >
+    Living-off-the-land binary (LOLBin) used with arguments that indicate malicious use:
+    certutil downloading a file, regsvr32 with /s /u /i:http, mshta with http/vbscript,
+    installutil executing code, msbuild with inline tasks, odbcconf loading a DLL,
+    ieexec downloading, or xwizard executing arbitrary code. T1218 System Binary Proxy Execution.
+  status: experimental
+  rationale: >
+    LOLBins are documented in the LOLBAS project. Each pattern below is a known malicious
+    usage of a signed Windows binary. Verified against ATT&CK T1218 sub-techniques.
+  references:
+    - "MITRE ATT&CK T1218 https://attack.mitre.org/techniques/T1218/"
+    - "https://lolbas-project.github.io/"
+    - "https://github.com/LOLBAS-Project/LOLBAS"
+  weight_basis: expert_guess
+attack:
+  - technique: T1218
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_certutil_download.yaml]
+  negative: [cases/negative_certutil_verify.yaml]

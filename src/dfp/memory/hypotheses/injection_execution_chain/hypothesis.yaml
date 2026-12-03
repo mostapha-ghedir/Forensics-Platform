@@ -1,0 +1,25 @@
+title: Process Injection Execution Chain
+description: >
+  Adversary opens target process via handle, allocates RWX memory, and injects
+  code detected by YARA signatures.
+prior: -3.5
+synergy: 2.5
+roles:
+  cross_handle:
+    signal: memory.handle_cross_process
+    required: true
+  rwx_region:
+    signal: memory.memory_region_rwx
+    required: false
+  yara_hit:
+    signal: memory.yara_scan_hit
+    required: false
+relations:
+  - {kind: same_entity, roles: [cross_handle, rwx_region]}
+  - {kind: same_entity, roles: [cross_handle, yara_hit]}
+  - {kind: same_entity, roles: [rwx_region, yara_hit]}
+benign_explanations: []
+verify:
+  - {artifact: handle, params: {}}
+  - {artifact: memory_region, params: {}}
+  - {artifact: scan_hit, params: {}}

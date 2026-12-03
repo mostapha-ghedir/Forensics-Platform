@@ -1,0 +1,24 @@
+title: WMI lateral movement — suspicious child with network activity
+description: >
+  WMI provider host spawns a suspicious scripting/shell process, and the same process
+  (or its WMI parent) has an outbound connection to a public address. This combination
+  is a strong indicator of WMI-based lateral movement or remote execution.
+prior: -2.5
+synergy: 2.0
+roles:
+  wmi_exec:
+    signal: memory.wmi_child_process
+    required: true
+  network:
+    signal: memory.outbound_connection
+    required: false
+  lateral:
+    signal: memory.lateral_movement_connection
+    required: false
+relations:
+  - {kind: same_entity, roles: [wmi_exec, network]}
+  - {kind: same_entity, roles: [wmi_exec, lateral]}
+benign_explanations:
+  - WMI is used by some management and monitoring tools for legitimate remote queries.
+verify:
+  - {artifact: scan_hit, params: {}}

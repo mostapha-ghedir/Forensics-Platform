@@ -1,0 +1,20 @@
+id: memory.malfind_injection
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, malfind_hit]
+signal:
+  weight: 1.2
+  group: injection_artifacts
+  baseline_artifact: malfind_hit
+  confidence: 0.6
+  description: >
+    Volatility malfind flagged a VAD as potentially injected/suspicious. Malfind can also flag
+    legitimate packed or JIT regions in some cases; treat as an indicator, not proof.
+    Weight conservative and uncalibrated (real-image validation pending, Phase 0).
+attack:
+  - technique: T1055
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_hit.yaml]
+  negative: [cases/negative_clean.yaml, cases/negative_heap_header.yaml]

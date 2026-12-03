@@ -1,0 +1,7 @@
+description: no hidden process
+artifacts:
+  process:
+    - {pid: 100, ppid: 4, name: clean.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 4096}
+  process_visibility: []
+expect:
+  findings: []

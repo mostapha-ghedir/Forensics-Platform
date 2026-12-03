@@ -1,0 +1,6 @@
+description: legitimate outlook without attachment
+artifacts:
+  process:
+    - {pid: 43001, ppid: 4, name: outlook.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 430001, cmdline: "outlook.exe", image_path: "C:\\Program Files\\Microsoft Office\\root\\Office16\\OUTLOOK.EXE"}
+expect:
+  pids: []

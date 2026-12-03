@@ -1,0 +1,27 @@
+id: memory.credential_files
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process]
+signal:
+  weight: 2.3
+  group: credential_access_artifacts
+  baseline_artifact: process
+  confidence: 0.78
+  description: >
+    Detection of credentials in files (T1081): adversaries search for files
+    containing credentials like .txt, .xml, .ini, .yaml, .json.
+  status: experimental
+  rationale: >
+    Credential files often contain plaintext passwords or keys that adversaries
+    can use for lateral movement.
+  references:
+    - "MITRE ATT&CK T1081 (Credentials in Files) https://attack.mitre.org/techniques/T1081/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1081
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_cred_file.yaml]
+  negative: [cases/negative_legitimate_admin.yaml]

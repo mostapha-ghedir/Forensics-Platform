@@ -1,0 +1,33 @@
+id: memory.reflective_dll_injection
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, malfind_hit]
+signal:
+  weight: 2.3
+  group: injection_artifacts
+  baseline_artifact: malfind_hit
+  confidence: 0.80
+  description: >
+    Malfind hit with a PE header (MZ/PE) in a private RWX region AND the region is NOT
+    backed by a file on disk (no mapped file). Reflective DLL injection loads a DLL
+    directly from memory without touching disk — the injected region contains a full PE
+    but appears as anonymous private memory. T1055.001 / T1620 Reflective Code Loading.
+  status: experimental
+  rationale: >
+    Reflective DLL injection is a well-documented technique (ReflectiveDLLInjection by
+    Stephen Fewer). The combination of MZ header in private anonymous memory is a strong
+    indicator. Verified against ATT&CK T1620 and Volatility malfind documentation.
+  references:
+    - "MITRE ATT&CK T1620 Reflective Code Loading https://attack.mitre.org/techniques/T1620/"
+    - "MITRE ATT&CK T1055.001 https://attack.mitre.org/techniques/T1055/001/"
+    - "https://github.com/stephenfewer/ReflectiveDLLInjection"
+  weight_basis: expert_guess
+attack:
+  - technique: T1620
+    attack_version: "20.0"
+  - technique: T1055.001
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_mz_in_rwx.yaml]
+  negative: [cases/negative_jit_no_mz.yaml]

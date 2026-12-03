@@ -1,0 +1,6 @@
+description: non-standard outbound port to external IP
+artifacts:
+  connection:
+    - {owner_pid: 16000, owner_entity_id: proc:000000000000000000000016, protocol: "TCPv4", local_addr: "10.0.0.5", local_port: 49214, remote_addr: "203.0.113.50", remote_port: 8444, state: "ESTABLISHED"}
+expect:
+  any_hits: true

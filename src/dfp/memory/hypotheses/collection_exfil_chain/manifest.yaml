@@ -1,0 +1,25 @@
+id: memory.collection_exfil_chain
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Data archiving followed by exfiltration: an adversary archives collected data,
+    then transfers it out via external connections or web services. This chain indicates
+    staged data theft.
+  status: draft
+  rationale: >
+    Combining archive collected data (T1560) with automated exfiltration (T1020) or
+    exfiltration over web service (T1567) indicates a data theft campaign.
+  references:
+    - "MITRE ATT&CK T1560 https://attack.mitre.org/techniques/T1560/"
+    - "MITRE ATT&CK T1020 https://attack.mitre.org/techniques/T1020/"
+    - "MITRE ATT&CK T1567 https://attack.mitre.org/techniques/T1567/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - {technique: T1560, attack_version: "20.0"}
+  - {technique: T1020, attack_version: "20.0"}
+  - {technique: T1567, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_chain.yaml]
+  negative: [cases/negative_archive_only.yaml]

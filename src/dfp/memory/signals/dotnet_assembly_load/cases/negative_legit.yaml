@@ -1,0 +1,23 @@
+description: Legitimate .NET process with disk-backed assemblies
+artifacts:
+  process:
+    - pid: 5600
+      ppid: 1234
+      name: "dotnet.exe"
+      image_path: "C:\\Program Files\\dotnet\\dotnet.exe"
+      create_time: "2026-01-01T12:00:00Z"
+  memory_region:
+    - owner_pid: 5600
+      start_addr: 3221225472
+      end_addr: 3221325472
+      protection: "PAGE_EXECUTE_READ"
+      is_private: false
+      mapped_file: "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\mscorlib.dll"
+  loaded_module:
+    - owner_pid: 5600
+      base_addr: 3221225472
+      size: 100000
+      module_name: "mscorlib.dll"
+      path: "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\mscorlib.dll"
+expect:
+  any_hits: false

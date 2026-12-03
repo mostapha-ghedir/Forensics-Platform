@@ -1,0 +1,6 @@
+description: systeminfo gathering OS details
+artifacts:
+  process:
+    - {pid: 17000, ppid: 1234, name: cmd.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 170000, cmdline: "systeminfo /fo csv", image_path: "C:\\Windows\\System32\\cmd.exe"}
+expect:
+  pids: [17000]

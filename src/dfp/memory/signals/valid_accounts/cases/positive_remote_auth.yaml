@@ -1,0 +1,8 @@
+description: runas with remote authentication
+artifacts:
+  process:
+    - {pid: 35000, ppid: 1234, name: runas.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 350000, cmdline: "runas /user:administrator cmd.exe", image_path: "C:\\Windows\\System32\\runas.exe"}
+  connection:
+    - {owner_pid: 35000, protocol: "TCPv4", local_addr: "10.0.0.5", local_port: 49220, remote_addr: "203.0.113.30", remote_port: 445, state: "ESTABLISHED"}
+expect:
+  pids: [35000]

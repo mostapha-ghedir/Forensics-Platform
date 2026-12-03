@@ -1,0 +1,6 @@
+description: RWX memory region in process
+artifacts:
+  memory_region:
+    - {owner_pid: 23000, start_addr: 0x10000000, end_addr: 0x10001000, protection: "PAGE_EXECUTE_READWRITE", is_private: true, mapped_file: ""}
+expect:
+  any_hits: true

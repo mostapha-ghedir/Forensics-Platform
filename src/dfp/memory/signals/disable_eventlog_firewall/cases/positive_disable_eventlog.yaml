@@ -1,0 +1,8 @@
+description: EventLog service disabled via registry (Start=4)
+artifacts:
+  process:
+    - {pid: 1000, ppid: 4, name: services.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 10000}
+  registry_key:
+    - {owner_pid: 1000, key_path: "HKLM\\SYSTEM\\CurrentControlSet\\Services\\EventLog\\System", value_name: "Start", value_data: "4", key_type: "Service"}
+expect:
+  pids: [1000]

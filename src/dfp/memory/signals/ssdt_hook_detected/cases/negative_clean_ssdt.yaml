@@ -1,0 +1,9 @@
+description: clean SSDT with no hooks
+artifacts:
+  process:
+    - {pid: 4, ppid: 0, name: System, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 40000}
+  ssdt_hook:
+    - {owner_pid: 4, hook_index: 42, function_name: "NtCreateFile", hook_addr: 0, module_name: "ntoskrnl.exe", is_hooked: false}
+    - {owner_pid: 4, hook_index: 43, function_name: "NtReadFile", hook_addr: 0, module_name: "ntoskrnl.exe", is_hooked: false}
+expect:
+  pids: []

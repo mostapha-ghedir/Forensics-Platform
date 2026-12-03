@@ -1,0 +1,13 @@
+id: memory.critical_process_lineage_violation
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    lsass.exe, services.exe or lsm.exe has a parent other than wininit.exe, optionally with private RWX memory in the same process.
+  status: draft
+attack:
+  - {technique: T1036.005, attack_version: "20.0"}
+  - {technique: T1134.004, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_case.yaml]
+  negative: [cases/negative_case.yaml]

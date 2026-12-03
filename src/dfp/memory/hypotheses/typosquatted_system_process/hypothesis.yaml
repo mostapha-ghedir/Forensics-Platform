@@ -1,0 +1,14 @@
+title: Look-alike name of a core Windows process
+description: >
+  A process is named one character away from a core Windows process, optionally with an outbound connection from the same process.
+prior: -1.0
+synergy: 1.0
+roles:
+  typo: {signal: memory.system_name_typosquat}
+  net: {signal: memory.outbound_connection, required: false}
+relations:
+  - {kind: same_entity, roles: [typo, net]}
+benign_explanations:
+  - Rare legitimate vendor tools can have similar names; check the path and signature.
+verify:
+  - {artifact: handle, params: {}}

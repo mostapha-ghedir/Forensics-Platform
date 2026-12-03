@@ -1,0 +1,6 @@
+description: credential theft chain on same process
+artifacts:
+  process:
+    - {pid: 63000, ppid: 1234, name: 'mimikatz.exe', create_time: '2026-01-01T12:00:00Z', eprocess_addr: 630000, cmdline: 'sekurlsa::pth /hash:abc && Rubeus ptt && steal cookie', image_path: 'C:\\Temp\\mimikatz.exe'}
+expect:
+  findings: ['memory.credential_theft_chain_v2']

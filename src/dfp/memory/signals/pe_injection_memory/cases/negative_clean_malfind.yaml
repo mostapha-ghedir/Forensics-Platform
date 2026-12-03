@@ -1,0 +1,6 @@
+description: no PE tag malfind
+artifacts:
+  malfind_hit:
+    - {entity_id: 'mem:000000000000000000000002', owner_entity_id: 'proc:000000000000000000000001', owner_pid: 4100, start_vpn: 4096, end_vpn: 8192, protection: 'PAGE_READONLY', tag: 'clean_region', commit_charge: 10, private_memory: true, note: 'clean'}
+expect:
+  any_hits: false

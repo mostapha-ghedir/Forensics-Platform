@@ -1,0 +1,25 @@
+id: memory.data_destruction
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: ['process']
+signal:
+  weight: 2.7
+  group: impact_artifacts
+  baseline_artifact: process
+  confidence: 0.8
+  description: >
+    Detection of data destruction (T1485): sdelete, cipher /w, delete all files.
+  status: experimental
+  rationale: >
+    Data destruction is used by wipers and ransomware to irreversibly destroy data.
+  references:
+    - "MITRE ATT&CK T1485 https://attack.mitre.org/techniques/T1485/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1485
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_sdelete.yaml]
+  negative: [cases/negative_clean.yaml]

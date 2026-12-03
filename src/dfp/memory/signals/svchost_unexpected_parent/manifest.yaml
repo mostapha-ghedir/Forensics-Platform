@@ -1,0 +1,17 @@
+id: memory.svchost_unexpected_parent
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process]
+signal:
+  weight: 2.0
+  group: process_lineage
+  baseline_artifact: process
+  confidence: 0.8
+  description: svchost.exe is normally started by services.exe; another parent is unusual.
+attack:
+  - technique: T1036.005
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_wrong_parent.yaml]
+  negative: [cases/negative_normal_parent.yaml]

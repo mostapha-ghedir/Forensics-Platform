@@ -1,0 +1,6 @@
+description: legitimate Run key from System32
+artifacts:
+  registry_key:
+    - {owner_pid: 29001, key_path: "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run", value_name: "RTHDVCPL", value_data: "C:\\Program Files\\Realtek\\Audio\\HDA\\RtkNGUI64.exe", key_type: "Run"}
+expect:
+  any_hits: false

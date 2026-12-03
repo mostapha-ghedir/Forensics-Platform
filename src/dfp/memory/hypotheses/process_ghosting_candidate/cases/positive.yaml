@@ -1,0 +1,10 @@
+description: ghosting indicator
+artifacts:
+  process:
+    - {pid: 5555, ppid: 1, name: ghost.exe, create_time: "2026-01-01T12:00:00Z", eprocess_addr: 6000}
+  ghost_process:
+    - {owner_pid: 5555, process_name: ghost.exe, note: "ghost"}
+  connection:
+    - {owner_pid: 5555, local_addr: "192.168.1.100", local_port: 5555, remote_addr: "8.8.8.8", remote_port: 80, proto: "TCP", state: "ESTABLISHED"}
+expect:
+  findings: [memory.process_ghosting_candidate]

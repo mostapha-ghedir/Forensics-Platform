@@ -1,0 +1,26 @@
+id: memory.duplicate_critical_process
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process]
+signal:
+  weight: 2.8
+  group: masquerading_artifacts
+  baseline_artifact: process
+  confidence: 0.8
+  status: experimental
+  description: >
+    A second (or later) instance of a process that exists once per boot: lsass.exe, services.exe, wininit.exe or lsm.exe.
+  rationale: >
+    Only one of each runs on a normal Windows system; a second copy is the classic fake-lsass trick (T1036.005). All instances after the earliest are reported.
+  references:
+    - "SANS DFIR 'Hunt Evil' poster: expected parent/child relationships and singleton Windows processes"
+    - "MITRE ATT&CK T1036.005"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1036.005
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_two_lsass.yaml]
+  negative: [cases/negative_single_instances.yaml]

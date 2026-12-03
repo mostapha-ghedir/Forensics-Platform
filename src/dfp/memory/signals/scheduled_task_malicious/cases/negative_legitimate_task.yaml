@@ -1,0 +1,6 @@
+description: legitimate scheduled task from System32
+artifacts:
+  scheduled_task:
+    - {owner_pid: 25001, task_name: "GoogleUpdate", task_path: "\\Google\\", command: "C:\\Program Files\\Google\\Update\\GoogleUpdate.exe", author: "Google Inc", enabled: true}
+expect:
+  any_hits: false

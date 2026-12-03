@@ -1,0 +1,10 @@
+description: remote access chain on same process
+artifacts:
+  process:
+    - {pid: 62000, ppid: 1234, name: 'svchost.exe', create_time: '2026-01-01T12:00:00Z', eprocess_addr: 620000, cmdline: 'svchost.exe -k', image_path: 'C:\\Temp\\svchost.exe'}
+  connection:
+    - {owner_entity_id: 'proc:000000000000000000000001', owner_pid: 62000, protocol: 'TCPv4', local_addr: '10.0.0.5', local_port: 49234, remote_addr: '10.0.0.100', remote_port: 3389, state: 'ESTABLISHED'}
+    - {owner_entity_id: 'proc:000000000000000000000001', owner_pid: 62000, protocol: 'TCPv4', local_addr: '10.0.0.5', local_port: 49235, remote_addr: '10.0.0.100', remote_port: 5985, state: 'ESTABLISHED'}
+    - {owner_entity_id: 'proc:000000000000000000000001', owner_pid: 62000, protocol: 'TCPv4', local_addr: '10.0.0.5', local_port: 49236, remote_addr: '10.0.0.100', remote_port: 445, state: 'ESTABLISHED'}
+expect:
+  findings: ['memory.remote_access_chain']

@@ -1,0 +1,27 @@
+id: memory.account_manipulation
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process]
+signal:
+  weight: 2.4
+  group: persistence_artifacts
+  baseline_artifact: process
+  confidence: 0.78
+  description: >
+    Detection of account manipulation (T1098): adversaries modify, create, or
+    disable accounts to maintain access or elevate privileges.
+  status: experimental
+  rationale: >
+    Account manipulation is a persistence technique that allows adversaries to
+    maintain access even after credentials change.
+  references:
+    - "MITRE ATT&CK T1098 (Account Manipulation) https://attack.mitre.org/techniques/T1098/"
+  reviewed_by: "dfp team"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1098
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_account_mod.yaml]
+  negative: [cases/negative_legitimate_admin.yaml]

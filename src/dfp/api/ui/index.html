@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>DFP — Digital Forensics Platform</title>
+  <link rel="preload" href="/ui/fonts/ibm-plex-sans-arabic-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/ui/style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- ───────── Rail ───────── -->
+    <aside class="rail" aria-label="Main navigation">
+      <div class="brand" id="brand" title="DFP"></div>
+      <nav class="rail-nav" id="rail-nav"></nav>
+      <div class="rail-foot">
+        <button class="rail-btn" id="btn-theme" type="button"></button>
+        <button class="rail-btn rail-lang" id="btn-lang" type="button" aria-label="Language"></button>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <!-- ───────── Top bar ───────── -->
+      <header class="topbar">
+        <div class="case-id">
+          <span class="case-name" id="case-name">—</span>
+          <span class="case-sub ltr" id="case-sub"></span>
+        </div>
+        <div class="topbar-mid">
+          <label class="ev-picker">
+            <span class="ev-picker-icon" id="ev-icon"></span>
+            <select id="ev-select" aria-label="Evidence"></select>
+          </label>
+          <button class="btn btn-ghost btn-icon-only" id="btn-register" type="button" data-i18n-title="btn.register"></button>
+        </div>
+        <div class="topbar-end">
+          <div class="job" id="job" data-state="idle">
+            <span class="job-dot"></span>
+            <span class="job-text" id="job-text"></span>
+          </div>
+          <button class="btn btn-primary" id="btn-analyze" type="button"></button>
+        </div>
+      </header>
+
+      <div class="banner hidden" id="banner" role="alert"></div>
+
+      <main class="main" id="main">
+        <!-- ═════ Overview ═════ -->
+        <section class="page" id="page-overview" data-page="overview">
+          <div class="ov-grid">
+            <div class="ov-hero">
+              <div class="ov-hero-canvas" id="mini-graph" role="button" tabindex="0"></div>
+              <div class="ov-hero-copy">
+                <h1 id="ov-title"></h1>
+                <p id="ov-lede"></p>
+                <div class="ov-kpis" id="ov-kpis"></div>
+              </div>
+            </div>
+
+            <section class="panel ov-sev">
+              <header class="panel-head"><h2 data-i18n="ov.sev"></h2></header>
+              <div class="sevbar" id="sevbar" role="img"></div>
+              <ul class="sevlegend" id="sevlegend"></ul>
+              <h3 class="sub-h" data-i18n="ov.top"></h3>
+              <ol class="toplist" id="toplist"></ol>
+            </section>
+
+            <section class="panel ov-run">
+              <header class="panel-head"><h2 data-i18n="ov.run"></h2></header>
+              <ol class="runlog" id="runlog"></ol>
+            </section>
+
+            <section class="panel ov-art">
+              <header class="panel-head"><h2 data-i18n="ov.art"></h2></header>
+              <ul class="bars" id="art-bars"></ul>
+            </section>
+
+            <section class="panel ov-ev">
+              <header class="panel-head">
+                <h2 data-i18n="ov.ev"></h2>
+                <button class="btn btn-ghost btn-sm" id="btn-register-2" type="button"></button>
+              </header>
+              <div class="evlist" id="evlist"></div>
+            </section>
+          </div>
+        </section>
+
+        <!-- ═════ Attack story ═════ -->
+        <section class="page hidden" id="page-story" data-page="story">
+          <div class="case-bar">
+            <div class="seg" id="story-tabs" role="tablist"></div>
+            <p class="case-hint" id="story-hint"></p>
+          </div>
+          <div class="story-body" id="story-inc">
+            <div class="split">
+              <div class="split-list"><ul class="flist" id="inc-list"></ul></div>
+              <article class="split-detail" id="inc-detail"></article>
+            </div>
+          </div>
+          <div class="story-body hidden" id="story-time">
+            <div class="list-tools tl-tools">
+              <label class="search"><span class="search-icon" id="tl-search-icon"></span><input type="search" id="tl-search" autocomplete="off" data-i18n-ph="ph.search-tl"></label>
+              <div class="seg" id="tl-kinds" role="group"></div>
+              <button class="btn btn-ghost btn-sm" id="tl-flagged" type="button" aria-pressed="false"></button>
+            </div>
+            <div class="tl-density" id="tl-density" role="img"></div>
+            <div class="tl-range ltr" id="tl-range"></div>
+            <div class="table-wrap" id="tl-list"></div>
+            <div class="pager" id="tl-pager"></div>
+          </div>
+        </section>
+
+        <!-- ═════ Findings ═════ -->
+        <section class="page hidden" id="page-findings" data-page="findings">
+          <div class="split">
+            <div class="split-list">
+              <div class="list-tools">
+                <div class="seg" id="sev-seg" role="group"></div>
+                <label class="search">
+                  <span class="search-icon" id="find-search-icon"></span>
+                  <input type="search" id="find-search" autocomplete="off" data-i18n-ph="ph.search-findings">
+                </label>
+              </div>
+              <ul class="flist" id="flist"></ul>
+            </div>
+            <article class="split-detail" id="fdetail"></article>
+          </div>
+        </section>
+
+        <!-- ═════ Graph ═════ -->
+        <section class="page page-graph hidden" id="page-graph" data-page="graph">
+          <div class="gstage" id="gstage">
+            <canvas id="gcanvas" tabindex="0" aria-label="Process graph"></canvas>
+
+            <div class="gbar gbar-top">
+              <div class="seg" id="gmode" role="group"></div>
+              <label class="search search-dark">
+                <span class="search-icon" id="g-search-icon"></span>
+                <input type="search" id="g-search" autocomplete="off" data-i18n-ph="ph.search-graph">
+              </label>
+              <div class="gtools" id="gtools"></div>
+            </div>
+
+            <div class="glegend" id="glegend"></div>
+            <div class="gstats" id="gstats"></div>
+            <div class="gtip hidden" id="gtip"></div>
+            <div class="gempty hidden" id="gempty"></div>
+
+            <aside class="gdrawer hidden" id="gdrawer" aria-live="polite"></aside>
+          </div>
+        </section>
+        <!-- ═════ My case ═════ -->
+        <section class="page hidden" id="page-case" data-page="case">
+          <div class="case-bar">
+            <div class="seg" id="case-tabs" role="tablist"></div>
+            <p class="case-hint" id="case-hint"></p>
+          </div>
+
+          <!-- audience 1: people who are not forensic experts -->
+          <div class="case-simple" id="case-simple"></div>
+
+          <!-- audience 2: investigators working by hand -->
+          <div class="case-expert hidden" id="case-expert">
+            <div class="split split-art">
+              <div class="split-list">
+                <header class="panel-head"><h2 data-i18n="art.types"></h2></header>
+                <ul class="typelist" id="typelist"></ul>
+              </div>
+              <div class="split-detail art-detail">
+                <div class="art-about" id="art-about"></div>
+                <div class="list-tools art-tools">
+                  <h2 class="art-title ltr" id="art-title"></h2>
+                  <label class="search">
+                    <span class="search-icon" id="art-search-icon"></span>
+                    <input type="search" id="art-search" autocomplete="off" data-i18n-ph="ph.search-art">
+                  </label>
+                  <button class="btn btn-ghost btn-sm" id="art-labels" type="button" aria-pressed="true"></button>
+                  <button class="btn btn-ghost btn-sm" id="art-cols" type="button" aria-haspopup="true"></button>
+                  <button class="btn btn-ghost btn-sm" id="art-export" type="button"></button>
+                  <select id="art-size" aria-label="Rows per page">
+                    <option value="50">50</option><option value="100" selected>100</option><option value="200">200</option>
+                  </select>
+                </div>
+                <div class="filter-chips hidden" id="art-filters"></div>
+                <div class="table-wrap" id="art-wrap"></div>
+                <div class="pager" id="art-pager"></div>
+                <div class="pop hidden" id="art-pop" role="dialog"></div>
+              </div>
+            </div>
+            <aside class="drawer hidden" id="art-drawer" aria-live="polite"></aside>
+          </div>
+        </section>
+
+        <!-- ═════ Custody ═════ -->
+        <section class="page hidden" id="page-custody" data-page="custody">
+          <div class="custody-head">
+            <div>
+              <h1 data-i18n="cu.title"></h1>
+              <p class="lede" data-i18n="cu.lede"></p>
+            </div>
+            <div class="verify" id="verify"></div>
+          </div>
+          <ol class="chain c-list" id="chain"></ol>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ───────── Dialogs ───────── -->
+  <dialog id="dlg-register" class="dlg">
+    <form method="dialog" id="form-register">
+      <h2 data-i18n="reg.title"></h2>
+      <p class="lede" data-i18n="reg.lede"></p>
+      <label class="field"><span data-i18n="reg.path"></span>
+        <input type="text" id="reg-path" class="ltr mono" required autocomplete="off" spellcheck="false" data-i18n-ph="reg.path-ph">
+      </label>
+      <div class="field-row">
+        <label class="field"><span data-i18n="reg.kind"></span>
+          <select id="reg-kind"><option value="memory">memory</option><option value="disk">disk</option></select>
+        </label>
+        <label class="field"><span data-i18n="reg.host"></span>
+          <input type="text" id="reg-host" class="ltr mono" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+      <div class="dlg-actions">
+        <button class="btn btn-ghost" value="cancel" type="submit" data-i18n="btn.cancel"></button>
+        <button class="btn btn-primary" id="reg-submit" value="ok" type="submit" data-i18n="btn.register"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-analyze" class="dlg">
+    <form method="dialog" id="form-analyze">
+      <h2 data-i18n="an.title"></h2>
+      <p class="lede" data-i18n="an.lede"></p>
+      <div class="field-row">
+        <label class="field"><span data-i18n="an.budget"></span>
+          <input type="number" id="an-budget" class="ltr mono" min="30" step="30" value="600">
+        </label>
+        <label class="field"><span data-i18n="an.timeout"></span>
+          <input type="number" id="an-timeout" class="ltr mono" min="10" step="10" value="300">
+        </label>
+      </div>
+      <div class="dlg-actions">
+        <button class="btn btn-ghost" value="cancel" type="submit" data-i18n="btn.cancel"></button>
+        <button class="btn btn-primary" id="an-submit" value="ok" type="submit" data-i18n="btn.start"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="/ui/graph.js"></script>
+  <script src="/ui/app.js"></script>
+</body>
+</html>
