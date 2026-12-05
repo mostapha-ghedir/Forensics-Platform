@@ -522,7 +522,7 @@ def test_fusion_graph_edges_and_unlock(analyzed_case, disk_case):
             )
             store.write(key, table)
             cat.register(key, store.path(key), table.num_rows)
-        fresult = analyze_fusion(case, [rec.fingerprint, mem.fingerprint], registry)
+        analyze_fusion(case, [rec.fingerprint, mem.fingerprint], registry)
     # the graph edges are the point of this test (the unlock finding itself
     # is covered by the hypothesis case tests; whether it fires here depends
     # on which earlier tests ran the supplied-FVEK unlock)
@@ -727,7 +727,9 @@ def test_timeline_covers_new_sources(analyzed_case):
     assert "browser_download" in kinds
     assert "browser_visit" in kinds
     assert "program_run" in kinds
-    assert "folder_accessed" in kinds or "shellbags" in {r["source"] for r in tables["timeline_event"].to_pylist()}
+    assert "folder_accessed" in kinds or "shellbags" in {
+        r["source"] for r in tables["timeline_event"].to_pylist()
+    }
 
 
 def _signal_hits(analyzed_case, signal_id: str) -> list:
@@ -771,7 +773,11 @@ def test_vss_historical_rows_do_not_double_count_signals(analyzed_case):
     live_1102 = [
         r
         for r in ev
-        if not r["snapshot_id"] and r.get("event_id") == 1102 and (r.get("channel") or "").lower() == "security"
+        if (
+            not r["snapshot_id"]
+            and r.get("event_id") == 1102
+            and (r.get("channel") or "").lower() == "security"
+        )
     ]
     if live_1102:
         assert any(r["snapshot_id"] for r in ev), "historical log rows exist in the fixture"
@@ -789,6 +795,7 @@ def test_fat_fixture_deep_paths_with_spaces_list_through_tsk(tmp_path):
 
     sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
     import make_disk_fixtures as fx
+
     from dfp.disk.extractors import _tsk
 
     vol = fx.FatVolume()
@@ -817,6 +824,7 @@ def test_ese_roundtrip_and_checksums(tmp_path):
 
     sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
     import ese_fixture as ex
+
     from dfp.disk.extractors._ese import EseDatabase
 
     tables = {
