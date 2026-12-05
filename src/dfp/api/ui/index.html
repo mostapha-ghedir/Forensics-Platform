@@ -6,39 +6,61 @@
   <meta name="color-scheme" content="dark light">
   <title>DFP — Digital Forensics Platform</title>
   <link rel="preload" href="/ui/fonts/ibm-plex-sans-arabic-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/ui/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/ui/style.css">
 </head>
 <body>
-  <div class="app">
-    <!-- ───────── Rail ───────── -->
-    <aside class="rail" aria-label="Main navigation">
-      <div class="brand" id="brand" title="DFP"></div>
-      <nav class="rail-nav" id="rail-nav"></nav>
+  <div class="app" id="app">
+    <!-- ───────── Navigation Sidebar ───────── -->
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="sidebar-top">
+        <button class="brand-wrap" id="btn-brand" type="button" title="DFP">
+          <span class="brand" id="brand"></span>
+          <span class="brand-copy">
+            <strong class="brand-name">DFP</strong>
+            <span class="brand-sub" data-i18n="brand.sub"></span>
+          </span>
+        </button>
+        <button class="collapse-btn" id="btn-collapse" type="button" aria-expanded="true"></button>
+      </div>
+
+      <nav class="rail-nav" id="rail-nav" aria-label="Primary"></nav>
+
       <div class="rail-foot">
-        <button class="rail-btn" id="btn-theme" type="button"></button>
-        <button class="rail-btn rail-lang" id="btn-lang" type="button" aria-label="Language"></button>
+        <button class="rail-btn rail-util" id="btn-cmd-rail" type="button"></button>
+        <button class="rail-btn rail-util" id="btn-theme" type="button"></button>
+        <button class="rail-btn rail-util rail-lang" id="btn-lang" type="button" aria-label="Language"></button>
       </div>
     </aside>
 
     <div class="workspace">
-      <!-- ───────── Top bar ───────── -->
+      <!-- ───────── Top Command Header ───────── -->
       <header class="topbar">
-        <div class="case-id">
-          <span class="case-name" id="case-name">—</span>
-          <span class="case-sub ltr" id="case-sub"></span>
+        <div class="topbar-start">
+          <div class="case-id">
+            <div class="case-title-row">
+              <span class="case-name" id="case-name">—</span>
+              <button class="custody-pill" id="custody-pill" type="button"></button>
+            </div>
+            <span class="case-sub ltr" id="case-sub"></span>
+          </div>
         </div>
+
         <div class="topbar-mid">
           <label class="ev-picker">
             <span class="ev-picker-icon" id="ev-icon"></span>
             <select id="ev-select" aria-label="Evidence"></select>
           </label>
-          <button class="btn btn-ghost btn-icon-only" id="btn-register" type="button" data-i18n-title="btn.register"></button>
+          <button class="btn btn-ghost btn-sm" id="btn-register" type="button" data-i18n-title="btn.register"></button>
+          <button class="btn btn-ghost btn-sm cmd-trigger" id="btn-cmd" type="button"></button>
         </div>
+
         <div class="topbar-end">
           <div class="job" id="job" data-state="idle">
             <span class="job-dot"></span>
             <span class="job-text" id="job-text"></span>
           </div>
+          <button class="btn btn-ghost btn-sm" id="btn-report-top" type="button"></button>
           <button class="btn btn-primary" id="btn-analyze" type="button"></button>
         </div>
       </header>
@@ -49,30 +71,46 @@
         <!-- ═════ Overview ═════ -->
         <section class="page" id="page-overview" data-page="overview">
           <div class="ov-grid">
-            <div class="ov-hero">
-              <div class="ov-hero-canvas" id="mini-graph" role="button" tabindex="0"></div>
+            <section class="ov-hero" id="ov-hero">
               <div class="ov-hero-copy">
+                <div class="ov-status-badge" id="ov-badge"></div>
                 <h1 id="ov-title"></h1>
                 <p id="ov-lede"></p>
+                <div class="ov-hero-actions" id="ov-actions"></div>
                 <div class="ov-kpis" id="ov-kpis"></div>
               </div>
-            </div>
+              <div class="ov-hero-visual">
+                <div class="ov-hero-canvas" id="mini-graph" role="button" tabindex="0"></div>
+                <div class="ov-hero-hint" id="ov-graph-hint"></div>
+              </div>
+            </section>
 
             <section class="panel ov-sev">
-              <header class="panel-head"><h2 data-i18n="ov.sev"></h2></header>
+              <header class="panel-head">
+                <h2 data-i18n="ov.sev"></h2>
+                <button class="link-btn" id="btn-ov-findings" type="button" data-i18n="ov.viewall"></button>
+              </header>
               <div class="sevbar" id="sevbar" role="img"></div>
               <ul class="sevlegend" id="sevlegend"></ul>
+              <h3 class="sub-h" data-i18n="ov.tactics"></h3>
+              <div class="tactic-mini" id="ov-tactics"></div>
               <h3 class="sub-h" data-i18n="ov.top"></h3>
               <ol class="toplist" id="toplist"></ol>
             </section>
 
             <section class="panel ov-run">
-              <header class="panel-head"><h2 data-i18n="ov.run"></h2></header>
+              <header class="panel-head">
+                <h2 data-i18n="ov.run"></h2>
+                <span class="tag" id="run-badge"></span>
+              </header>
               <ol class="runlog" id="runlog"></ol>
             </section>
 
             <section class="panel ov-art">
-              <header class="panel-head"><h2 data-i18n="ov.art"></h2></header>
+              <header class="panel-head">
+                <h2 data-i18n="ov.art"></h2>
+                <button class="link-btn" id="btn-ov-art" type="button" data-i18n="ov.explore"></button>
+              </header>
               <ul class="bars" id="art-bars"></ul>
             </section>
 
@@ -86,58 +124,102 @@
           </div>
         </section>
 
-        <!-- ═════ Attack story ═════ -->
+        <!-- ═════ Plain Summary ═════ -->
+        <section class="page hidden" id="page-case" data-page="case">
+          <div class="view-bar">
+            <div>
+              <h2 class="view-bar-title" data-i18n="nav.case"></h2>
+              <p class="view-bar-hint" data-i18n="case.hint.simple"></p>
+            </div>
+            <div class="view-bar-actions">
+              <button class="btn btn-ghost btn-sm" id="btn-simple-report" type="button"></button>
+              <button class="btn btn-ghost btn-sm" id="btn-simple-tech" type="button"></button>
+            </div>
+          </div>
+          <div class="case-simple" id="case-simple"></div>
+        </section>
+
+        <!-- ═════ Attack Story & Timeline ═════ -->
         <section class="page hidden" id="page-story" data-page="story">
-          <div class="case-bar">
+          <div class="view-bar">
             <div class="seg" id="story-tabs" role="tablist"></div>
-            <p class="case-hint" id="story-hint"></p>
+            <p class="view-bar-hint" id="story-hint"></p>
           </div>
           <div class="story-body" id="story-inc">
             <div class="split">
-              <div class="split-list"><ul class="flist" id="inc-list"></ul></div>
+              <div class="split-list">
+                <ul class="flist" id="inc-list" role="listbox"></ul>
+              </div>
               <article class="split-detail" id="inc-detail"></article>
             </div>
           </div>
           <div class="story-body hidden" id="story-time">
             <div class="list-tools tl-tools">
-              <label class="search"><span class="search-icon" id="tl-search-icon"></span><input type="search" id="tl-search" autocomplete="off" data-i18n-ph="ph.search-tl"></label>
-              <div class="seg" id="tl-kinds" role="group"></div>
+              <label class="search">
+                <span class="search-icon" id="tl-search-icon"></span>
+                <input type="search" id="tl-search" autocomplete="off" data-i18n-ph="ph.search-tl">
+              </label>
+              <div class="tl-dates">
+                <input type="text" id="tl-start" class="ltr mono" autocomplete="off" data-i18n-ph="tl.start-ph" aria-label="Start time">
+                <span class="muted">→</span>
+                <input type="text" id="tl-end" class="ltr mono" autocomplete="off" data-i18n-ph="tl.end-ph" aria-label="End time">
+              </div>
+              <div class="seg tl-kinds-scroll" id="tl-kinds" role="group"></div>
               <button class="btn btn-ghost btn-sm" id="tl-flagged" type="button" aria-pressed="false"></button>
             </div>
-            <div class="tl-density" id="tl-density" role="img"></div>
-            <div class="tl-range ltr" id="tl-range"></div>
+            <div class="tl-strip">
+              <div class="tl-density" id="tl-density" role="img"></div>
+              <div class="tl-range ltr" id="tl-range"></div>
+            </div>
             <div class="table-wrap" id="tl-list"></div>
             <div class="pager" id="tl-pager"></div>
           </div>
         </section>
 
-        <!-- ═════ Findings ═════ -->
+        <!-- ═════ Findings & Signals ═════ -->
         <section class="page hidden" id="page-findings" data-page="findings">
-          <div class="split">
-            <div class="split-list">
-              <div class="list-tools">
-                <div class="seg" id="sev-seg" role="group"></div>
-                <label class="search">
-                  <span class="search-icon" id="find-search-icon"></span>
-                  <input type="search" id="find-search" autocomplete="off" data-i18n-ph="ph.search-findings">
-                </label>
+          <div class="view-bar">
+            <div class="seg" id="find-tabs" role="tablist"></div>
+            <p class="view-bar-hint" id="find-hint"></p>
+          </div>
+          <div class="find-body" id="find-hyps">
+            <div class="split">
+              <div class="split-list">
+                <div class="list-tools">
+                  <div class="seg" id="sev-seg" role="group"></div>
+                  <label class="search">
+                    <span class="search-icon" id="find-search-icon"></span>
+                    <input type="search" id="find-search" autocomplete="off" data-i18n-ph="ph.search-findings">
+                  </label>
+                </div>
+                <ul class="flist" id="flist" role="listbox"></ul>
               </div>
-              <ul class="flist" id="flist"></ul>
+              <article class="split-detail" id="fdetail"></article>
             </div>
-            <article class="split-detail" id="fdetail"></article>
+          </div>
+          <div class="find-body hidden" id="find-sigs">
+            <div class="list-tools sig-tools">
+              <label class="search">
+                <span class="search-icon" id="sig-search-icon"></span>
+                <input type="search" id="sig-search" autocomplete="off" data-i18n-ph="ph.search-signals">
+              </label>
+              <div class="seg tl-kinds-scroll" id="sig-groups" role="group"></div>
+            </div>
+            <div class="table-wrap" id="sig-table"></div>
           </div>
         </section>
 
         <!-- ═════ Graph ═════ -->
         <section class="page page-graph hidden" id="page-graph" data-page="graph">
           <div class="gstage" id="gstage">
-            <canvas id="gcanvas" tabindex="0" aria-label="Process graph"></canvas>
+            <canvas id="gcanvas" tabindex="0" aria-label="Entity and process graph"></canvas>
 
             <div class="gbar gbar-top">
               <div class="seg" id="gmode" role="group"></div>
               <label class="search search-dark">
                 <span class="search-icon" id="g-search-icon"></span>
                 <input type="search" id="g-search" autocomplete="off" data-i18n-ph="ph.search-graph">
+                <span class="search-badge hidden" id="g-match-count"></span>
               </label>
               <div class="gtools" id="gtools"></div>
             </div>
@@ -150,58 +232,68 @@
             <aside class="gdrawer hidden" id="gdrawer" aria-live="polite"></aside>
           </div>
         </section>
-        <!-- ═════ My case ═════ -->
-        <section class="page hidden" id="page-case" data-page="case">
-          <div class="case-bar">
-            <div class="seg" id="case-tabs" role="tablist"></div>
-            <p class="case-hint" id="case-hint"></p>
-          </div>
 
-          <!-- audience 1: people who are not forensic experts -->
-          <div class="case-simple" id="case-simple"></div>
-
-          <!-- audience 2: investigators working by hand -->
-          <div class="case-expert hidden" id="case-expert">
-            <div class="split split-art">
-              <div class="split-list">
-                <header class="panel-head"><h2 data-i18n="art.types"></h2></header>
-                <ul class="typelist" id="typelist"></ul>
+        <!-- ═════ Artifacts Workbench ═════ -->
+        <section class="page hidden" id="page-artifacts" data-page="artifacts">
+          <div class="split split-art">
+            <div class="split-list">
+              <header class="panel-head">
+                <h2 data-i18n="art.types"></h2>
+                <span class="tag" id="art-type-count"></span>
+              </header>
+              <div class="type-filter-wrap">
+                <label class="search">
+                  <span class="search-icon" id="type-search-icon"></span>
+                  <input type="search" id="type-search" autocomplete="off" data-i18n-ph="ph.search-types">
+                </label>
               </div>
-              <div class="split-detail art-detail">
-                <div class="art-about" id="art-about"></div>
-                <div class="list-tools art-tools">
-                  <h2 class="art-title ltr" id="art-title"></h2>
-                  <label class="search">
-                    <span class="search-icon" id="art-search-icon"></span>
-                    <input type="search" id="art-search" autocomplete="off" data-i18n-ph="ph.search-art">
-                  </label>
-                  <button class="btn btn-ghost btn-sm" id="art-labels" type="button" aria-pressed="true"></button>
-                  <button class="btn btn-ghost btn-sm" id="art-cols" type="button" aria-haspopup="true"></button>
-                  <button class="btn btn-ghost btn-sm" id="art-export" type="button"></button>
-                  <select id="art-size" aria-label="Rows per page">
-                    <option value="50">50</option><option value="100" selected>100</option><option value="200">200</option>
-                  </select>
-                </div>
-                <div class="filter-chips hidden" id="art-filters"></div>
-                <div class="table-wrap" id="art-wrap"></div>
-                <div class="pager" id="art-pager"></div>
-                <div class="pop hidden" id="art-pop" role="dialog"></div>
-              </div>
+              <ul class="typelist" id="typelist" role="listbox"></ul>
             </div>
-            <aside class="drawer hidden" id="art-drawer" aria-live="polite"></aside>
+            <div class="split-detail art-detail">
+              <div class="art-about" id="art-about"></div>
+              <div class="list-tools art-tools">
+                <h2 class="art-title ltr" id="art-title"></h2>
+                <label class="search">
+                  <span class="search-icon" id="art-search-icon"></span>
+                  <input type="search" id="art-search" autocomplete="off" data-i18n-ph="ph.search-art">
+                </label>
+                <button class="btn btn-ghost btn-sm" id="art-labels" type="button" aria-pressed="true"></button>
+                <button class="btn btn-ghost btn-sm" id="art-cols" type="button" aria-haspopup="true"></button>
+                <button class="btn btn-ghost btn-sm" id="art-export" type="button"></button>
+                <select id="art-size" aria-label="Rows per page">
+                  <option value="50">50</option>
+                  <option value="100" selected>100</option>
+                  <option value="200">200</option>
+                  <option value="500">500</option>
+                </select>
+              </div>
+              <div class="filter-chips hidden" id="art-filters"></div>
+              <div class="table-wrap" id="art-wrap"></div>
+              <div class="pager" id="art-pager"></div>
+              <div class="pop hidden" id="art-pop" role="dialog"></div>
+            </div>
           </div>
+          <aside class="drawer hidden" id="art-drawer" aria-live="polite"></aside>
         </section>
 
         <!-- ═════ Custody ═════ -->
         <section class="page hidden" id="page-custody" data-page="custody">
-          <div class="custody-head">
-            <div>
-              <h1 data-i18n="cu.title"></h1>
-              <p class="lede" data-i18n="cu.lede"></p>
+          <div class="custody-wrap">
+            <div class="custody-head">
+              <div>
+                <h1 data-i18n="cu.title"></h1>
+                <p class="lede" data-i18n="cu.lede"></p>
+              </div>
+              <div class="verify" id="verify"></div>
             </div>
-            <div class="verify" id="verify"></div>
+            <div class="custody-tools">
+              <label class="search">
+                <span class="search-icon" id="cu-search-icon"></span>
+                <input type="search" id="cu-search" autocomplete="off" data-i18n-ph="ph.search-custody">
+              </label>
+            </div>
+            <ol class="chain c-list" id="chain"></ol>
           </div>
-          <ol class="chain c-list" id="chain"></ol>
         </section>
       </main>
     </div>
@@ -247,6 +339,17 @@
         <button class="btn btn-primary" id="an-submit" value="ok" type="submit" data-i18n="btn.start"></button>
       </div>
     </form>
+  </dialog>
+
+  <dialog id="dlg-cmd" class="dlg dlg-cmd">
+    <div class="cmd-box">
+      <div class="cmd-input-row">
+        <span class="search-icon" id="cmd-search-icon"></span>
+        <input type="search" id="cmd-input" autocomplete="off" data-i18n-ph="ph.cmd">
+        <kbd class="kbd">ESC</kbd>
+      </div>
+      <ul class="cmd-list" id="cmd-list" role="listbox"></ul>
+    </div>
   </dialog>
 
   <div class="toasts" id="toasts" aria-live="polite"></div>

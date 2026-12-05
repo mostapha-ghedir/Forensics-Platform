@@ -79,7 +79,7 @@ def timeline(
         if SOURCES[kind][0] in s.cols and SOURCES[kind][2] in s.cols:
             src[kind] = s
     if not src:
-        return {"events": [], "total": 0, "range": None, "buckets": [], "sources": []}
+        return {"events": [], "total": 0, "range": None, "buckets": [], "sources": [], "kinds": []}
     union, uparams = _union(src)
     where, wparams = [], []
     if start:
@@ -110,13 +110,19 @@ def timeline(
         [*uparams, *wparams],
     )
     total, tmin, tmax = int(meta[0][0]), meta[0][1], meta[0][2]
+    _, kind_rows = raw._run(
+        f"WITH u AS ({union}) SELECT DISTINCT kind FROM u WHERE kind IS NOT NULL ORDER BY 1",
+        uparams,
+    )
+    all_kinds = [str(r[0]) for r in kind_rows if r[0]]
     buckets: list[int] = []
     if total and tmin != tmax:  # 48-bucket density strip for the overview of the timeline
         _, h = raw._run(
-            "/ greatest(1e-9, (epoch(CAST(? AS TIMESTAMP WITH TIME ZONE))"
-            " - epoch(CAST(? AS TIMESTAMP WITH TIME ZONE))) / 48.0)) AS INTEGER"
-            "/ greatest(1e-9, (epoch(CAST(? AS TIMESTAMP WITH TIME ZONE))"
-            " - epoch(CAST(? AS TIMESTAMP WITH TIME ZONE))) / 48.0)) AS INTEGER)) AS k, "
+            f"WITH b AS ({base}) "
+            "SELECT greatest(0, least(47, CAST(floor("
+            "(epoch(t) - epoch(CAST(? AS TIMESTAMP WITH TIME ZONE))) "
+            "/ greatest(1e-9, (epoch(CAST(? AS TIMESTAMP WITH TIME ZONE)) "
+            "- epoch(CAST(? AS TIMESTAMP WITH TIME ZONE))) / 48.0)) AS INTEGER))) AS k, "
             "count(*) FROM b GROUP BY 1",
             [*uparams, *wparams, tmin, tmax, tmin],
         )
@@ -141,4 +147,5 @@ def timeline(
         "range": {"min": tmin, "max": tmax} if total else None,
         "buckets": buckets,
         "sources": sorted(src),
+        "kinds": all_kinds,
     }

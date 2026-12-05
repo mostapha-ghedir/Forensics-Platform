@@ -1,15 +1,18 @@
 'use strict';
 /* DFP graph engine — dependency-free, canvas based, CSP-safe.
  * Modes: '3d' (force-directed, perspective, orbit camera), '2d' (flattened force layout),
- * 'tree' (layered process tree). Nodes: process (circle) / endpoint (diamond). Flagged entities
- * (from findings) get a severity ring. All text drawn with fillText: evidence text never becomes DOM here. */
+ * 'tree' (layered process tree).
+ * Nodes: process (circle), endpoint (diamond), file (rounded square).
+ * Edges: parent_of, connected_to, handle_to, executed_from, read, wrote.
+ * All text is rendered via Canvas fillText: evidence text never enters the DOM here. */
 (function () {
   const TAU = Math.PI * 2;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const cssVar = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-  const EDGE_KINDS = ['parent_of', 'connected_to', 'handle_to'];
-  const REST = { parent_of: 62, connected_to: 96, handle_to: 120 };
-  const K_SPRING = { parent_of: 0.05, connected_to: 0.02, handle_to: 0.008 };
+  const EDGE_KINDS = ['parent_of', 'connected_to', 'handle_to', 'executed_from', 'read', 'wrote'];
+  const REST = { parent_of: 64, connected_to: 98, handle_to: 120, executed_from: 90, read: 105, wrote: 105 };
+  const K_SPRING = { parent_of: 0.05, connected_to: 0.02, handle_to: 0.008, executed_from: 0.025, read: 0.015, wrote: 0.015 };
+  const FILE_EDGES = new Set(['executed_from', 'read', 'wrote']);
 
   class GraphView {
     constructor(canvas, opts = {}) {
@@ -19,12 +22,13 @@
       this.dpr = Math.min(window.devicePixelRatio || 1, 2);
       this.reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       this.W = 0; this.H = 0;
-      this.mode = '3d';
+      this.mode = 'tree';
       this.nodes = []; this.edges = []; this.byId = new Map();
       this.vn = []; this.ve = [];
       this.flags = new Map();
       this.hiddenKinds = new Set();
       this.focusThreats = false;
+      this.showLabels = !!this.opts.labels;
       this.query = ''; this.queryActive = false;
       this.hover = null; this.selected = null; this.selSet = null; this.focusSet = null;
       this.alpha = 1;
@@ -47,10 +51,20 @@
     /* ───────── theme ───────── */
     refreshTheme() {
       this.col = {
-        proc: cssVar('--c-proc'), end: cssVar('--c-end'), root: cssVar('--c-root'),
-        parent: cssVar('--c-e-parent'), conn: cssVar('--c-e-conn'), handle: cssVar('--c-e-handle'),
-        high: cssVar('--high'), medium: cssVar('--med'), low: cssVar('--low'),
-        label: cssVar('--g-label'), bg: cssVar('--g-bg-b'), accent: cssVar('--accent'),
+        proc: cssVar('--c-proc'),
+        end: cssVar('--c-end'),
+        file: cssVar('--c-file') || cssVar('--accent'),
+        root: cssVar('--c-root'),
+        parent: cssVar('--c-e-parent'),
+        conn: cssVar('--c-e-conn'),
+        handle: cssVar('--c-e-handle'),
+        fileEdge: cssVar('--c-e-file') || cssVar('--c-file') || cssVar('--accent'),
+        high: cssVar('--high'),
+        medium: cssVar('--med'),
+        low: cssVar('--low'),
+        label: cssVar('--g-label'),
+        bg: cssVar('--g-bg-b'),
+        accent: cssVar('--accent'),
       };
       this.font = cssVar('--font') || 'sans-serif';
       this.sprites.clear();
@@ -73,9 +87,13 @@
         let props = n.props;
         if (typeof props === 'string') { try { props = JSON.parse(props); } catch { props = {}; } }
         const o = {
-          id: n.entity_id, kind: n.kind || 'process', label: String(n.label || n.entity_id || ''),
-          props: props || {}, x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, adj: [], deg: 0, parent: null,
-          kids: [], depth: 0, tx: 0, ty: 0, vis: true, match: false, pinned: false, idx: i,
+          id: n.entity_id,
+          kind: n.kind || 'process',
+          label: String(n.label || n.entity_id || ''),
+          props: props || {},
+          x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0,
+          adj: [], deg: 0, parent: null, kids: [], depth: 0,
+          tx: 0, ty: 0, vis: true, match: false, pinned: false, idx: i,
           sx: 0, sy: 0, sf: 1, sz: 0, sr: 5, r: 5, phase: Math.random() * TAU,
         };
         this.byId.set(o.id, o);
@@ -99,7 +117,8 @@
       for (const n of this.nodes) {
         const sev = this.flags.get(n.id);
         n.sev = sev || null;
-        n.r = (n.kind === 'endpoint' ? 4.6 : 5.2) + Math.min(6.5, Math.sqrt(n.deg) * 1.5) + (n.parent || n.kind === 'endpoint' ? 0 : 2) + (sev ? 1.5 : 0);
+        const baseR = n.kind === 'endpoint' ? 4.6 : n.kind === 'file' ? 4.8 : 5.4;
+        n.r = baseR + Math.min(6.5, Math.sqrt(n.deg) * 1.45) + (n.kind === 'process' && !n.parent ? 2 : 0) + (sev ? 1.6 : 0);
       }
       this._layoutTree();
       this.selected = null; this.selSet = null; this.focusSet = null; this.hover = null;
@@ -116,13 +135,15 @@
     _initPositions() {
       const n = this.nodes.length;
       const R = Math.sqrt(n) * 34 + 40;
-      const roots = this.nodes.filter((x) => !x.parent);
+      const roots = this.nodes.filter((x) => x.kind === 'process' && !x.parent);
       const place = (o, base, depth) => {
         o.depth = depth;
         for (const k of o.kids) {
           if (k.placed) continue;
           k.placed = true;
-          k.x = base.x + (Math.random() - 0.5) * 70; k.y = base.y + (Math.random() - 0.5) * 70; k.z = base.z + (Math.random() - 0.5) * 70;
+          k.x = base.x + (Math.random() - 0.5) * 70;
+          k.y = base.y + (Math.random() - 0.5) * 70;
+          k.z = base.z + (Math.random() - 0.5) * 70;
           place(k, k, depth + 1);
         }
       };
@@ -134,7 +155,7 @@
         place(r, r, 0);
       }
       for (const o of this.nodes) {
-        if (o.placed) continue; // endpoints & parent cycles: sit near their first neighbour
+        if (o.placed) continue;
         const nb = o.adj[0] ? (o.adj[0].a === o ? o.adj[0].b : o.adj[0].a) : null;
         const b = nb || { x: 0, y: 0, z: 0 };
         o.x = b.x + (Math.random() - 0.5) * 90; o.y = b.y + (Math.random() - 0.5) * 90; o.z = b.z + (Math.random() - 0.5) * 90;
@@ -143,7 +164,7 @@
     }
 
     _layoutTree() {
-      const colW = 190, rowH = 30;
+      const colW = 195, rowH = 30;
       const procs = this.nodes.filter((n) => n.kind === 'process');
       const roots = procs.filter((n) => !n.parent);
       const done = new Set();
@@ -157,17 +178,30 @@
       };
       roots.sort((a, b) => a.label.localeCompare(b.label));
       for (const r of roots) walk(r, 0);
-      for (const p of procs) if (!done.has(p)) walk(p, 0); // cycles
-      const eps = this.nodes.filter((n) => n.kind === 'endpoint');
-      const owner = (e) => {
+      for (const p of procs) if (!done.has(p)) walk(p, 0);
+
+      const ownerY = (e) => {
         const ys = e.adj.map((x) => (x.a === e ? x.b : x.a).ty).filter((v) => Number.isFinite(v));
         return ys.length ? ys.reduce((s, v) => s + v, 0) / ys.length : 0;
       };
-      eps.sort((a, b) => owner(a) - owner(b));
-      const span = Math.max(leaf, eps.length) * rowH;
-      eps.forEach((e, i) => { e.tx = (maxDepth + 1.6) * colW; e.ty = eps.length > 1 ? (i / (eps.length - 1)) * Math.max(span - rowH, 0) : 0; });
+
+      const eps = this.nodes.filter((n) => n.kind === 'endpoint').sort((a, b) => ownerY(a) - ownerY(b));
+      const files = this.nodes.filter((n) => n.kind === 'file').sort((a, b) => ownerY(a) - ownerY(b));
+      const span = Math.max(leaf, eps.length, files.length) * rowH;
+
+      eps.forEach((e, i) => {
+        e.tx = (maxDepth + 1.55) * colW;
+        e.ty = eps.length > 1 ? (i / (eps.length - 1)) * Math.max(span - rowH, 0) : 0;
+      });
+      const fileCol = eps.length ? maxDepth + 2.75 : maxDepth + 1.55;
+      files.forEach((f, i) => {
+        f.tx = fileCol * colW;
+        f.ty = files.length > 1 ? (i / (files.length - 1)) * Math.max(span - rowH, 0) : 0;
+      });
+
       const all = this.nodes;
-      const cx = all.reduce((s, n) => s + n.tx, 0) / (all.length || 1), cy = all.reduce((s, n) => s + n.ty, 0) / (all.length || 1);
+      const cx = all.reduce((s, n) => s + n.tx, 0) / (all.length || 1);
+      const cy = all.reduce((s, n) => s + n.ty, 0) / (all.length || 1);
       for (const n of all) { n.tx -= cx; n.ty -= cy; }
     }
 
@@ -176,6 +210,7 @@
     /* ───────── filters / selection ───────── */
     applyFilters() {
       const hk = this.hiddenKinds;
+      const allFileEdgesHidden = hk.has('executed_from') && hk.has('read') && hk.has('wrote');
       let keep = null;
       if (this.focusThreats) {
         keep = new Set();
@@ -186,7 +221,11 @@
           for (const e of n.adj) keep.add(e.a === n ? e.b : e.a);
         }
       }
-      for (const n of this.nodes) n.vis = (!keep || keep.has(n)) && !(n.kind === 'endpoint' && hk.has('connected_to'));
+      for (const n of this.nodes) {
+        const hideEp = n.kind === 'endpoint' && hk.has('connected_to');
+        const hideFile = n.kind === 'file' && allFileEdgesHidden;
+        n.vis = (!keep || keep.has(n)) && !hideEp && !hideFile;
+      }
       for (const e of this.edges) e.vis = !hk.has(e.kind) && e.a.vis && e.b.vis;
       this.vn = this.nodes.filter((n) => n.vis);
       this.ve = this.edges.filter((e) => e.vis);
@@ -194,8 +233,18 @@
       this.alpha = Math.max(this.alpha, 0.5);
       this._emit();
     }
-    setKindHidden(kind, hidden) { hidden ? this.hiddenKinds.add(kind) : this.hiddenKinds.delete(kind); this.applyFilters(); }
+
+    setKindHidden(kind, hidden) {
+      if (kind === 'file_ops') {
+        for (const fk of FILE_EDGES) hidden ? this.hiddenKinds.add(fk) : this.hiddenKinds.delete(fk);
+      } else {
+        hidden ? this.hiddenKinds.add(kind) : this.hiddenKinds.delete(kind);
+      }
+      this.applyFilters();
+    }
+
     setThreatFocus(on) { this.focusThreats = !!on; this.applyFilters(); this.fit(true); }
+    setLabelsVisible(on) { this.showLabels = !!on; this._emit(); }
 
     setQuery(q) {
       this.query = (q || '').trim().toLowerCase();
@@ -220,7 +269,14 @@
       }
       if (this.onSelect) this.onSelect(n || null);
     }
-    neighbors(n) { return n.adj.filter((e) => e.vis).map((e) => ({ node: e.a === n ? e.b : e.a, kind: e.kind, dir: e.a === n ? 'out' : 'in' })); }
+
+    neighbors(n) {
+      return n.adj.filter((e) => e.vis).map((e) => ({
+        node: e.a === n ? e.b : e.a,
+        kind: e.kind,
+        dir: e.a === n ? 'out' : 'in',
+      }));
+    }
 
     focusEntities(ids) {
       const set = new Set();
@@ -295,7 +351,9 @@
         const p = e.a, q = e.b;
         const dx = q.x - p.x, dy = q.y - p.y, dz = flat ? 0 : q.z - p.z;
         const d = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
-        const f = (d - REST[e.kind]) * K_SPRING[e.kind] * a;
+        const rest = REST[e.kind] || 90;
+        const ks = K_SPRING[e.kind] || 0.02;
+        const f = (d - rest) * ks * a;
         const fx = (dx / d) * f, fy = (dy / d) * f, fz = (dz / d) * f;
         p.vx += fx; p.vy += fy; p.vz += fz; q.vx -= fx; q.vy -= fy; q.vz -= fz;
       }
@@ -352,7 +410,7 @@
             const x = this.mode === 'tree' ? n.tx : n.x, y = this.mode === 'tree' ? n.ty : n.y;
             minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y);
           }
-          if (this.mode === 'tree') maxX += 120; // room for endpoint labels
+          if (this.mode === 'tree') maxX += 120;
           const bw = Math.max(maxX - minX, 60), bh = Math.max(maxY - minY, 60);
           zoom = Math.min((this.W * 0.86) / bw, (this.H * 0.8) / bh);
           if (this.mode === 'tree' && !subset) zoom = Math.max(zoom, Math.min(1, (this.W * 0.9) / bw));
@@ -427,54 +485,78 @@
         const on = (sel && (e.a === sel || e.b === sel)) || (hov && (e.a === hov || e.b === hov)) ||
           (this.focusSet && this.focusSet.has(e.a) && this.focusSet.has(e.b)) || (this.queryActive && (e.a.match || e.b.match));
         if (on) { hot.push(e); continue; }
-        const base = e.kind === 'parent_of' ? 0.5 : e.kind === 'connected_to' ? 0.5 : 0.34;
+        const base = e.kind === 'parent_of' ? 0.52 : e.kind === 'connected_to' ? 0.52 : FILE_EDGES.has(e.kind) ? 0.44 : 0.36;
         const a = base * fade((e.a.sf + e.b.sf) / 2) * (dimOn ? 0.12 : 1) * (tree && e.kind === 'handle_to' ? 0.45 : 1);
         this._edge(ctx, e, a, 1, false, time, tree);
       }
-      for (const e of hot) this._edge(ctx, e, 0.95, 2, true, time, tree);
+      for (const e of hot) this._edge(ctx, e, 0.96, 2.1, true, time, tree);
 
       /* nodes */
       const order = persp ? N.slice().sort((p, q) => q.sz - p.sz) : N.slice().sort((p, q) => (p.sev ? 1 : 0) - (q.sev ? 1 : 0));
       for (const n of order) {
         const em = !dimOn || emphN(n);
         const al = (em ? 1 : 0.16) * fade(n.sf);
-        const color = n.sev ? col[n.sev] : n.kind === 'endpoint' ? col.end : !n.parent ? col.root : col.proc;
+        const color = n.sev ? col[n.sev] : n.kind === 'endpoint' ? col.end : n.kind === 'file' ? col.file : !n.parent ? col.root : col.proc;
         const rad = n.sr;
         if (em) {
-          ctx.globalAlpha = al * (n.sev ? 0.9 : 0.5);
-          const gs = rad * (n.sev ? 6.5 : 4.6);
+          ctx.globalAlpha = al * (n.sev ? 0.85 : 0.45);
+          const gs = rad * (n.sev ? 6.4 : 4.4);
           ctx.drawImage(this._sprite(color), n.sx - gs / 2, n.sy - gs / 2, gs, gs);
         }
         ctx.globalAlpha = al;
         ctx.fillStyle = color;
         ctx.beginPath();
-        if (n.kind === 'endpoint') { ctx.moveTo(n.sx, n.sy - rad * 1.25); ctx.lineTo(n.sx + rad * 1.25, n.sy); ctx.lineTo(n.sx, n.sy + rad * 1.25); ctx.lineTo(n.sx - rad * 1.25, n.sy); ctx.closePath(); }
-        else ctx.arc(n.sx, n.sy, rad, 0, TAU);
+        if (n.kind === 'endpoint') {
+          ctx.moveTo(n.sx, n.sy - rad * 1.25); ctx.lineTo(n.sx + rad * 1.25, n.sy);
+          ctx.lineTo(n.sx, n.sy + rad * 1.25); ctx.lineTo(n.sx - rad * 1.25, n.sy); ctx.closePath();
+        } else if (n.kind === 'file') {
+          const s = rad * 1.8;
+          ctx.roundRect(n.sx - s / 2, n.sy - s / 2, s, s, 2.5);
+        } else {
+          ctx.arc(n.sx, n.sy, rad, 0, TAU);
+        }
         ctx.fill();
         ctx.lineWidth = 1.5; ctx.strokeStyle = col.bg; ctx.stroke();
-        if (!n.parent && n.kind === 'process' && !n.sev) { ctx.strokeStyle = col.proc; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(n.sx, n.sy, rad + 3, 0, TAU); ctx.stroke(); }
+        if (!n.parent && n.kind === 'process' && !n.sev) {
+          ctx.strokeStyle = col.proc; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.arc(n.sx, n.sy, rad + 3, 0, TAU); ctx.stroke();
+        }
         if (n.sev && em) {
-          ctx.strokeStyle = color; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(n.sx, n.sy, rad + 4, 0, TAU); ctx.stroke();
+          ctx.strokeStyle = color; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.arc(n.sx, n.sy, rad + 4, 0, TAU); ctx.stroke();
           if (!this.reduce && n.sev !== 'low') {
             const p = (time * 0.8 + n.phase) % 1;
             ctx.globalAlpha = al * (1 - p) * 0.6; ctx.lineWidth = 1.4;
             ctx.beginPath(); ctx.arc(n.sx, n.sy, rad + 5 + p * 14, 0, TAU); ctx.stroke();
           }
         }
-        if (this.queryActive && n.match) { ctx.globalAlpha = 1; ctx.strokeStyle = col.accent; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(n.sx, n.sy, rad + 6, 0, TAU); ctx.stroke(); }
-        if (n === sel || n === hov) { ctx.globalAlpha = 1; ctx.strokeStyle = col.label; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(n.sx, n.sy, rad + (n === sel ? 7 : 5), 0, TAU); ctx.stroke(); }
+        if (this.queryActive && n.match) {
+          ctx.globalAlpha = 1; ctx.strokeStyle = col.accent; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(n.sx, n.sy, rad + 6, 0, TAU); ctx.stroke();
+        }
+        if (n === sel || n === hov) {
+          ctx.globalAlpha = 1; ctx.strokeStyle = col.label; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(n.sx, n.sy, rad + (n === sel ? 7 : 5), 0, TAU); ctx.stroke();
+        }
       }
       ctx.globalAlpha = 1;
-      if (this.opts.labels) this._labels(ctx, order, dimOn, emphN);
+      if (this.showLabels) this._labels(ctx, order, dimOn);
     }
 
     _edge(ctx, e, alpha, width, animate, time, tree) {
       const a = e.a, b = e.b;
-      const color = e.kind === 'parent_of' ? this.col.parent : e.kind === 'connected_to' ? this.col.conn : this.col.handle;
+      const color = e.kind === 'parent_of' ? this.col.parent
+        : e.kind === 'connected_to' ? this.col.conn
+        : FILE_EDGES.has(e.kind) ? this.col.fileEdge
+        : this.col.handle;
       ctx.globalAlpha = alpha; ctx.strokeStyle = color; ctx.fillStyle = color;
       ctx.lineWidth = width * (this.mode === '3d' ? clamp((a.sf + b.sf) / 2, 0.6, 1.5) : 1);
       const dashed = e.kind === 'handle_to';
-      if (dashed) ctx.setLineDash([5, 5]); else if (animate) ctx.setLineDash([8, 6]); else ctx.setLineDash([]);
+      const dotted = FILE_EDGES.has(e.kind);
+      if (dashed) ctx.setLineDash([5, 5]);
+      else if (dotted) ctx.setLineDash([3, 4]);
+      else if (animate) ctx.setLineDash([8, 6]);
+      else ctx.setLineDash([]);
       if (animate && !this.reduce) ctx.lineDashOffset = -time * 22; else ctx.lineDashOffset = 0;
       ctx.beginPath();
       let ex = b.sx, ey = b.sy, ang;
@@ -488,23 +570,26 @@
       }
       ctx.stroke();
       ctx.setLineDash([]);
-      if (e.kind !== 'handle_to' && (alpha > 0.2) && b.sr > 2.5) {
-        const s = 3.5 + width * 1.6;
+      if (e.kind !== 'handle_to' && alpha > 0.2 && b.sr > 2.5) {
+        const s = 3.4 + width * 1.5;
         ctx.beginPath();
-        ctx.moveTo(ex, ey); ctx.lineTo(ex - Math.cos(ang - 0.45) * s * 1.5, ey - Math.sin(ang - 0.45) * s * 1.5);
-        ctx.lineTo(ex - Math.cos(ang + 0.45) * s * 1.5, ey - Math.sin(ang + 0.45) * s * 1.5); ctx.closePath(); ctx.fill();
+        ctx.moveTo(ex, ey);
+        ctx.lineTo(ex - Math.cos(ang - 0.45) * s * 1.5, ey - Math.sin(ang - 0.45) * s * 1.5);
+        ctx.lineTo(ex - Math.cos(ang + 0.45) * s * 1.5, ey - Math.sin(ang + 0.45) * s * 1.5);
+        ctx.closePath(); ctx.fill();
       }
       ctx.globalAlpha = 1;
     }
 
-    _labels(ctx, order, dimOn, emphN) {
+    _labels(ctx, order, dimOn) {
       const W = this.W, H = this.H;
       const cand = [];
       const bigZoom = this.cam.zoom > (this.mode === 'tree' ? 0.55 : 1.9);
       for (const n of order) {
         if (n.sx < -40 || n.sx > W + 40 || n.sy < -20 || n.sy > H + 20) continue;
         let pr = 0;
-        if (n === this.selected) pr = 100; else if (n === this.hover) pr = 95;
+        if (n === this.selected) pr = 100;
+        else if (n === this.hover) pr = 95;
         else if (this.queryActive && n.match) pr = 80;
         else if (this.selSet && this.selSet.has(n)) pr = 70;
         else if (this.focusSet && this.focusSet.has(n)) pr = 70;
@@ -519,7 +604,7 @@
       let drawn = 0;
       for (const [pr, n] of cand) {
         if (drawn > 110) break;
-        let txt = n.label; if (txt.length > 26) txt = txt.slice(0, 25) + '…';
+        let txt = n.label; if (txt.length > 28) txt = txt.slice(0, 27) + '…';
         const w = ctx.measureText(txt).width, x = n.sx + n.sr + 7, y = n.sy;
         const box = [x - 3, y - 8, x + w + 3, y + 8];
         if (pr < 90 && boxes.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1])) continue;
@@ -541,7 +626,6 @@
     }
 
     _emit() { if (this.onChange) this.onChange(this); }
-
     _local(ev) { const r = this.cv.getBoundingClientRect(); return [ev.clientX - r.left, ev.clientY - r.top]; }
 
     _bind() {
