@@ -1,0 +1,30 @@
+description: RX region backed by legitimate module - not a transition
+artifacts:
+  process:
+    - pid: 3312
+      ppid: 484
+      name: "rundll32.exe"
+      image_path: "C:\\Windows\\System32\\rundll32.exe"
+      create_time: "2026-01-01T12:00:00Z"
+  memory_region:
+    - owner_pid: 3312
+      start_addr: 4100000000
+      end_addr: 4101000000
+      protection: "PAGE_EXECUTE_READ"
+      is_private: true
+      mapped_file: ""
+  malfind_hit:
+    - owner_pid: 3312
+      start_vpn: 4100000000
+      end_vpn: 4101000000
+      protection: "PAGE_EXECUTE_READ"
+      note: "Possible shellcode"
+      private_memory: true
+  loaded_module:
+    - owner_pid: 3312
+      base_addr: 4099500000
+      size: 2000000
+      module_name: "legit.dll"
+      path: "C:\\Windows\\System32\\legit.dll"
+expect:
+  any_hits: false

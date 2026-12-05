@@ -1,0 +1,13 @@
+description: Injection only - APC thread hijack with no persistence mechanism
+artifacts:
+  process:
+    - {pid: 4, ppid: 0, name: System, create_time: "2026-01-01T00:00:00Z", eprocess_addr: 4096}
+    - {pid: 484, ppid: 4, name: services.exe, create_time: "2026-01-01T10:00:00Z", eprocess_addr: 8192}
+    - {pid: 2056, ppid: 484, name: dllhost.exe, create_time: "2026-01-01T10:30:00Z", eprocess_addr: 16384,
+       cmdline: "dllhost.exe /Processid:{...}", image_path: "C:\\Windows\\System32\\dllhost.exe"}
+  handle:
+    - {owner_pid: 2056, handle_type: Thread, target_pid: 3092, target_name: "lsass.exe TID 3092", granted_access: 2097151}
+  suspicious_thread:
+    - {owner_pid: 2056, tid: 3092, start_address: 140737488355328, start_path: "", protection: "PAGE_EXECUTE_READWRITE", note: "APC routine"}
+expect:
+  findings: []

@@ -1,0 +1,23 @@
+description: Legitimate JIT compilation - V8/SpiderMonkey creates RX memory with module backing
+artifacts:
+  process:
+    - pid: 5600
+      ppid: 1234
+      name: "chrome.exe"
+      image_path: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+      create_time: "2026-01-01T12:00:00Z"
+  memory_region:
+    - owner_pid: 5600
+      start_addr: 3221225472
+      end_addr: 3221325472
+      protection: "PAGE_EXECUTE_READ"
+      is_private: true
+      mapped_file: ""
+  loaded_module:
+    - owner_pid: 5600
+      base_addr: 3221225472
+      size: 100000
+      module_name: "v8_jit_code"
+      path: "[JIT]"
+expect:
+  any_hits: false

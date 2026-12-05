@@ -1,0 +1,38 @@
+id: memory.shared_executable_section
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [memory_region, loaded_module]
+signal:
+  weight: 2.0
+  group: injection_artifacts
+  baseline_artifact: memory_region
+  confidence: 0.72
+  description: >
+    Detection of shared (non-private) executable memory sections not backed by
+    known modules (T1055.002, T1055.013). Process doppelgänging, process ghosting,
+    and section-based injection create executable section objects shared between
+    processes. Legitimate shared executable sections exist (system DLLs) but are
+    tracked in loaded_module. Sections with RX/RWX permissions, no module entry,
+    and mapped to a file/section are suspicious.
+  status: experimental
+  rationale: >
+    Section-based injection (T1055.002 Portable Executable Injection) and process
+    doppelgänging/ghosting (T1055.013) use section objects to map executable
+    content. The section is shared (is_private=false) but may not appear in
+    loaded_module if mapped manually via NtMapViewOfSection. This signal detects
+    non-private executable regions without a corresponding loaded_module entry.
+    Legitimate cases: some anti-virus/EDR shared memory, but rare.
+  references:
+    - "MITRE ATT&CK T1055.002 (Portable Executable Injection) https://attack.mitre.org/techniques/T1055/002/"
+    - "MITRE ATT&CK T1055.013 (Process Doppelgänging) https://attack.mitre.org/techniques/T1055/013/"
+    - "https://github.com/volatilityfoundation/volatility3/blob/master/volatility3/framework/plugins/windows/vadinfo.py"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1055.002
+    attack_version: "20.0"
+  - technique: T1055.013
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_shared_exec.yaml, cases/positive_shared_section_lsass.yaml]
+  negative: [cases/negative_system_dll.yaml, cases/negative_private_section.yaml]

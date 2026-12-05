@@ -1,0 +1,11 @@
+description: Legitimate admin activity - scheduled task only, no injection
+artifacts:
+  process:
+    - {pid: 4, ppid: 0, name: System, create_time: "2026-01-01T00:00:00Z", eprocess_addr: 4096}
+    - {pid: 484, ppid: 4, name: services.exe, create_time: "2026-01-01T10:00:00Z", eprocess_addr: 8192}
+    - {pid: 1044, ppid: 484, name: chrome.exe, create_time: "2026-01-01T10:30:00Z", eprocess_addr: 12288,
+       cmdline: "chrome.exe", image_path: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"}
+  scheduled_task:
+    - {owner_pid: 1044, task_name: "ChromeUpdater", task_path: "\\Google\\ChromeUpdater", command: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe --update", author: "SYSTEM", enabled: true}
+expect:
+  findings: []

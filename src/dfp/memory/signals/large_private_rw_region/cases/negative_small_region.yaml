@@ -1,0 +1,17 @@
+description: Small private RW region below threshold - normal heap block
+artifacts:
+  process:
+    - pid: 3312
+      ppid: 484
+      name: "dllhost.exe"
+      image_path: "C:\\Windows\\System32\\dllhost.exe"
+      create_time: "2026-01-01T12:00:00Z"
+  memory_region:
+    - owner_pid: 3312
+      start_addr: 4100000000
+      end_addr: 4104194304
+      protection: "PAGE_READWRITE"
+      is_private: true
+      mapped_file: ""
+expect:
+  any_hits: false

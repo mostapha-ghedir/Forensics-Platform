@@ -1,0 +1,36 @@
+id: memory.rw_rx_transition
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [memory_region, malfind_hit, scan_hit]
+signal:
+  weight: 2.3
+  group: injection_artifacts
+  baseline_artifact: memory_region
+  confidence: 0.82
+  description: >
+    Detection of memory regions exhibiting RW->RX permission transition pattern
+    (T1055.001, T1055.012). Attackers allocate RW memory, write shellcode, then
+    change to RX via VirtualProtect/NtProtectVirtualMemory. This signal detects
+    private executable regions with correlated malfind/scan hits and no module backing,
+    which is the post-transition state of this technique.
+  status: experimental
+  rationale: >
+    The RW->RX pattern is a hallmark of shellcode staging: allocate RW, write payload,
+    flip to RX, execute. Vol3 malfind/scan_hit on private RX regions without module
+    backing captures the post-transition state. Legitimate JIT also creates RX memory
+    but typically has module backing or identifiable patterns. Correlating with YARA
+    hits increases fidelity.
+  references:
+    - "MITRE ATT&CK T1055.001 (Dynamic-link Library Injection) https://attack.mitre.org/techniques/T1055/001/"
+    - "MITRE ATT&CK T1055.012 (Process Hollowing) https://attack.mitre.org/techniques/T1055/012/"
+    - "https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualprotect"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1055.001
+    attack_version: "20.0"
+  - technique: T1055.012
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_rw_rx.yaml, cases/positive_rw_rx_rundll.yaml]
+  negative: [cases/negative_jit.yaml, cases/negative_module_backed.yaml]

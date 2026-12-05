@@ -1,0 +1,36 @@
+id: memory.large_private_rw_region
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [memory_region]
+signal:
+  weight: 1.8
+  group: injection_artifacts
+  baseline_artifact: memory_region
+  confidence: 0.65
+  description: >
+    Detection of unusually large private read-write memory regions (T1055, T1486).
+    Heap spraying and ransomware encryption often allocate large contiguous RW regions
+    for shellcode staging or file encryption buffers. Legitimate large allocations
+    exist (video buffers, large data processing) but are rarer in typical processes.
+  status: experimental
+  rationale: >
+    Heap spraying allocates many large RW regions to increase exploit reliability.
+    Ransomware allocates large buffers for encryption. This signal flags private
+    RW regions exceeding a size threshold (default 16MB) as suspicious. Combined
+    with other signals (RWX, unbacked, malfind) this increases confidence.
+    Threshold is tunable; 16MB balances false positives from large legitimate
+    allocations (browser renderers, video, scientific computing).
+  references:
+    - "MITRE ATT&CK T1055 (Process Injection) https://attack.mitre.org/techniques/T1055/"
+    - "MITRE ATT&CK T1486 (Data Encrypted for Impact) https://attack.mitre.org/techniques/T1486/"
+    - "https://www.blackhat.com/docs/us-14/materials/us-14-Sotirov-Heaping-Bits-Heap-Spraying-wp.pdf"
+  weight_basis: "expert_guess"
+attack:
+  - technique: T1055
+    attack_version: "20.0"
+  - technique: T1486
+    attack_version: "20.0"
+tests:
+  positive: [cases/positive_large_rw.yaml, cases/positive_large_rw_ransomware.yaml]
+  negative: [cases/negative_normal_heap.yaml, cases/negative_small_region.yaml]

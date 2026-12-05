@@ -1,0 +1,86 @@
+title: Injection + Persistence chain — code injection with survival mechanisms
+description: >
+  A process exhibits both code injection behavior (APC injection, thread hijacking,
+  unbacked memory, RWX regions) AND persistence mechanisms (service creation,
+  scheduled task, registry run key, WMI subscription). This combination strongly
+  indicates an established foothold with survival capability. Deep inspection
+  (malfind, hollowprocesses, suspicious_threads, registry, services, tasks)
+  can confirm the full attack chain.
+prior: -1.5
+synergy: 2.5
+roles:
+  injection_apc:
+    signal: memory.apc_injection
+    required: true
+  injection_thread_hijack:
+    signal: memory.thread_hijack_handle
+    required: false
+  injection_unbacked:
+    signal: memory.unbacked_memory_region
+    required: false
+  injection_rwx:
+    signal: memory.rwx_private_region
+    required: false
+  injection_rw_rx:
+    signal: memory.rw_rx_transition
+    required: false
+  injection_large_rw:
+    signal: memory.large_private_rw_region
+    required: false
+  injection_shared_section:
+    signal: memory.shared_executable_section
+    required: false
+  persistence_service:
+    signal: memory.scheduled_task_persistence
+    required: true
+  persistence_task:
+    signal: memory.scheduled_task_malicious
+    required: false
+  persistence_registry:
+    signal: memory.registry_persistence
+    required: false
+  persistence_wmi:
+    signal: memory.wmi_cmdline_execution
+    required: false
+relations:
+  - {kind: same_entity, roles: [injection_apc, persistence_service]}
+  - {kind: same_entity, roles: [injection_apc, persistence_task]}
+  - {kind: same_entity, roles: [injection_apc, persistence_registry]}
+  - {kind: same_entity, roles: [injection_apc, persistence_wmi]}
+  - {kind: same_entity, roles: [injection_thread_hijack, persistence_service]}
+  - {kind: same_entity, roles: [injection_thread_hijack, persistence_task]}
+  - {kind: same_entity, roles: [injection_thread_hijack, persistence_registry]}
+  - {kind: same_entity, roles: [injection_thread_hijack, persistence_wmi]}
+  - {kind: same_entity, roles: [injection_unbacked, persistence_service]}
+  - {kind: same_entity, roles: [injection_unbacked, persistence_task]}
+  - {kind: same_entity, roles: [injection_unbacked, persistence_registry]}
+  - {kind: same_entity, roles: [injection_unbacked, persistence_wmi]}
+  - {kind: same_entity, roles: [injection_rwx, persistence_service]}
+  - {kind: same_entity, roles: [injection_rwx, persistence_task]}
+  - {kind: same_entity, roles: [injection_rwx, persistence_registry]}
+  - {kind: same_entity, roles: [injection_rwx, persistence_wmi]}
+  - {kind: same_entity, roles: [injection_rw_rx, persistence_service]}
+  - {kind: same_entity, roles: [injection_rw_rx, persistence_task]}
+  - {kind: same_entity, roles: [injection_rw_rx, persistence_registry]}
+  - {kind: same_entity, roles: [injection_rw_rx, persistence_wmi]}
+  - {kind: same_entity, roles: [injection_large_rw, persistence_service]}
+  - {kind: same_entity, roles: [injection_large_rw, persistence_task]}
+  - {kind: same_entity, roles: [injection_large_rw, persistence_registry]}
+  - {kind: same_entity, roles: [injection_large_rw, persistence_wmi]}
+  - {kind: same_entity, roles: [injection_shared_section, persistence_service]}
+  - {kind: same_entity, roles: [injection_shared_section, persistence_task]}
+  - {kind: same_entity, roles: [injection_shared_section, persistence_registry]}
+  - {kind: same_entity, roles: [injection_shared_section, persistence_wmi]}
+benign_explanations:
+  - Legitimate software may use injection-like techniques (debuggers, profilers, JIT).
+  - Admin activity may create services/tasks/registry keys for legitimate purposes.
+  - Some EDR/AV products create suspicious-looking memory patterns.
+verify:
+  - {artifact: malfind_hit, params: {}}
+  - {artifact: hollow_process, params: {}}
+  - {artifact: suspicious_thread, params: {}}
+  - {artifact: scan_hit, params: {}}
+  - {artifact: registry_key, params: {}}
+  - {artifact: scheduled_task, params: {}}
+  - {artifact: service, params: {}}
+  - {artifact: wmi_subscription, params: {}}

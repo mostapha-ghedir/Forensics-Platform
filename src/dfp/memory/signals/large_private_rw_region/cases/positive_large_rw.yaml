@@ -1,0 +1,17 @@
+description: Large private RW region - heap spray allocation
+artifacts:
+  process:
+    - pid: 5600
+      ppid: 1234
+      name: "iexplore.exe"
+      image_path: "C:\\Program Files\\Internet Explorer\\iexplore.exe"
+      create_time: "2026-01-01T12:00:00Z"
+  memory_region:
+    - owner_pid: 5600
+      start_addr: 3221225472
+      end_addr: 3355443200
+      protection: "PAGE_READWRITE"
+      is_private: true
+      mapped_file: ""
+expect:
+  pids: [5600]

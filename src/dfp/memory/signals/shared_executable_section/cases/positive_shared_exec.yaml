@@ -1,0 +1,18 @@
+description: Shared executable section - process doppelgänging TxF section
+artifacts:
+  process:
+    - pid: 5600
+      ppid: 1234
+      name: "svchost.exe"
+      image_path: "C:\\Windows\\System32\\svchost.exe"
+      create_time: "2026-01-01T12:00:00Z"
+  memory_region:
+    - owner_pid: 5600
+      start_addr: 3221225472
+      end_addr: 3221325472
+      protection: "PAGE_EXECUTE_READ"
+      is_private: false
+      mapped_file: "\\Device\\HarddiskVolume2\\Windows\\Temp\\malicious.tmp"
+  loaded_module: []
+expect:
+  pids: [5600]

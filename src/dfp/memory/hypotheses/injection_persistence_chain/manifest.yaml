@@ -1,0 +1,27 @@
+id: memory.injection_persistence_chain
+kind: hypothesis
+version: 0.1.0
+attack:
+  - {technique: T1055, attack_version: "20.0"}
+  - {technique: T1505.003, attack_version: "20.0"}
+  - {technique: T1543.003, attack_version: "20.0"}
+  - {technique: T1053.005, attack_version: "20.0"}
+  - {technique: T1547.001, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_chain.yaml, cases/positive_chain_dllhost.yaml]
+  negative: [cases/negative_partial.yaml, cases/negative_injection_only.yaml]
+hypothesis:
+  description: >
+    A process exhibits both code injection behavior (APC injection, thread hijacking,
+    unbacked memory, RWX regions) AND persistence mechanisms (service creation,
+    scheduled task, registry run key, WMI subscription). This combination strongly
+    indicates an established foothold with survival capability. Deep inspection
+    (malfind, hollowprocesses, suspicious_threads, registry, services, tasks)
+    can confirm the full attack chain.
+  status: draft
+  rationale: >
+    Injection alone may be transient (reflective DLL, execute-assembly). Persistence
+    alone may be legitimate admin activity. The combination of both in the same
+    process tree is a strong indicator of a complete intrusion with survival
+    capability. This hypothesis triggers when injection signals AND persistence
+    signals correlate on the same or related entities.

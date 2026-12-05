@@ -1,0 +1,19 @@
+description: Injection + persistence chain - process with APC injection and scheduled task
+artifacts:
+  process:
+    - {pid: 4, ppid: 0, name: System, create_time: "2026-01-01T00:00:00Z", eprocess_addr: 4096}
+    - {pid: 484, ppid: 4, name: services.exe, create_time: "2026-01-01T10:00:00Z", eprocess_addr: 8192}
+    - {pid: 1044, ppid: 484, name: svchost.exe, create_time: "2026-01-01T10:30:00Z", eprocess_addr: 12288,
+       cmdline: "svchost.exe -k netsvcs", image_path: "C:\\Windows\\System32\\svchost.exe"}
+  handle:
+    - {owner_pid: 1044, handle_type: Thread, target_pid: 2056, target_name: "lsass.exe TID 2056", granted_access: 2097151}
+  suspicious_thread:
+    - {owner_pid: 1044, tid: 2056, start_address: 140737488355328, start_path: "", protection: "PAGE_EXECUTE_READWRITE", note: "APC routine"}
+  memory_region:
+    - {owner_pid: 1044, start_addr: 3221225472, end_addr: 3221325472, protection: "PAGE_EXECUTE_READ", is_private: true, mapped_file: ""}
+  scheduled_task:
+    - {owner_pid: 1044, task_name: "WindowsUpdateCheck", task_path: "\\WindowsUpdateCheck", command: "powershell.exe -enc ...", author: "SYSTEM", enabled: true}
+  registry_key:
+    - {owner_pid: 1044, key_path: "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run", value_name: "UpdateAgent", value_data: "C:\\Windows\\Temp\\malware.exe", key_type: "Run"}
+expect:
+  findings: [memory.injection_persistence_chain]

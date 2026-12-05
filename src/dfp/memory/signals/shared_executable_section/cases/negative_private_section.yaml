@@ -1,0 +1,18 @@
+description: Private executable section - not shared, excluded
+artifacts:
+  process:
+    - pid: 3312
+      ppid: 484
+      name: "lsass.exe"
+      image_path: "C:\\Windows\\System32\\lsass.exe"
+      create_time: "2026-01-01T12:00:00Z"
+  memory_region:
+    - owner_pid: 3312
+      start_addr: 4100000000
+      end_addr: 4101000000
+      protection: "PAGE_EXECUTE_READ"
+      is_private: true
+      mapped_file: "\\Device\\HarddiskVolume2\\Windows\\Temp\\staging.bin"
+  loaded_module: []
+expect:
+  any_hits: false
