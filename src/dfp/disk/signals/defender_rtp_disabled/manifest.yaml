@@ -1,0 +1,28 @@
+id: disk.defender_rtp_disabled
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - registry_value
+signal:
+  weight: 2.5
+  group: disk_defense_evasion
+  level: 1
+  confidence: 0.75
+  description: Windows Defender real-time protection or behavior monitoring disabled through policy/registry
+    values (DisableRealtimeMonitoring, DisableBehaviorMonitoring, DisableAntiSpyware set non-zero).
+  status: experimental
+  rationale: These values are the documented AV-off switches; enterprise tamper protection normally prevents
+    setting them from user context.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1562.001 https://attack.mitre.org/techniques/T1562/001/
+attack:
+- technique: T1562.001
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

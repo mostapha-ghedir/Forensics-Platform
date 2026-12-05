@@ -1,0 +1,15 @@
+id: disk.spray_with_lockout
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: Failed logons across many accounts (required), optionally with the lockout event that stopped
+    the spray.
+  status: draft
+attack:
+- technique: T1110.003
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

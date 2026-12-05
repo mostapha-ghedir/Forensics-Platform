@@ -1,0 +1,16 @@
+title: System clock changed
+description: 'Event 4616: the system time was changed — everything timestamped afterwards inherits a skewed
+  clock; timeline reconstruction must flag it.'
+prior: -1.0
+synergy: 1.0
+roles:
+  clock:
+    signal: disk.system_time_changed
+    required: true
+relations: []
+benign_explanations:
+- NTP resyncs produce small corrections; large old/new deltas are the suspicious ones
+verify:
+- artifact: event_record
+  params: {}
+cold_start: true

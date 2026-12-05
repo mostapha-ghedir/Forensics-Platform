@@ -1,0 +1,11 @@
+description: Credential-dumping command typed (positive)
+artifacts:
+  command_history:
+  - source_path: \Users\alice\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_history.txt
+    kind: psreadline
+    command: mimikatz.exe sekurlsa::logonpasswords
+    command_time: null
+    sequence: 0
+expect:
+  findings:
+  - disk.typed_credential_dump

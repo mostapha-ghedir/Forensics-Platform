@@ -1,0 +1,27 @@
+id: disk.recycle_sensitive_artifact
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - recycle_item
+signal:
+  weight: 2.0
+  group: disk_credential_access
+  confidence: 0.75
+  baseline_artifact: recycle_item
+  description: 'A Recycle Bin $I record for a credential dump artifact (lsass dumps, SAM/NTDS copies):
+    the dumper''s output was deleted through the shell, keeping its metadata.'
+  status: experimental
+  rationale: Credential dumpers write next to the user's files; deleting the dump via Explorer moves it
+    to the Recycle Bin where the $I metadata (original path, size, deletion time) survives (T1003).
+  references:
+  - MITRE ATT&CK T1003 https://attack.mitre.org/techniques/T1003/
+  weight_basis: expert_guess
+attack:
+- technique: T1003.001
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_case.yaml
+  negative:
+  - cases/negative_case.yaml

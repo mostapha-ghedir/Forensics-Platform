@@ -2,6 +2,18 @@
 **Digital Forensics Platform** | Version: v0.1 "stable skeleton" | Date: 2026-12-03
 **Schema Version:** 0.6.0 | **Platform State:** Ready for real-image validation (pending ≥10 independent images)
 
+> **Addendum 2026-12-05 (disk pack v0.6.0, schema v0.12.0):** the counts in this
+> review reflect the v0.1 skeleton as reviewed on 2026-12-03 and are kept for the
+> record. Current state: 35 disk extractor modules (35 disk artifact types),
+> 162 disk + 137 memory + 7 fusion signals, 65 disk + 49 memory hypotheses,
+> 578 disk + 387 memory YAML cases, 31 disk baseline rules; full suite
+> 681 passed / 4 skipped (pre-existing dependency skips); ruff clean;
+> 3/3 import contracts kept. The disk-breadth gap is addressed in the interim
+> (see `CHANGELOG.md` 0.5.x–0.6.0 and `docs/adr/ADR-0038..0043`); the
+> memory-side items in "Known Issues / Future Work" below are unchanged by
+> that work. Weight calibration remains gated on the ≥10 independently
+> labelled real-images invariant.
+
 ---
 
 ## 1. Architecture Overview

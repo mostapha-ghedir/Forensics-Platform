@@ -1,0 +1,28 @@
+id: disk.search_index_orphan
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - search_entry
+signal:
+  weight: 1.5
+  group: disk_recovery
+  level: 1
+  confidence: 0.5
+  description: A Windows Search index entry (crawled file URI) with no live file_record row at that path
+    — the index remembers deleted files.
+  status: experimental
+  rationale: The search index is a historical census; orphan entries are deletion evidence independent
+    of $MFT and USN wrap.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1070.004 https://attack.mitre.org/techniques/T1070/004/
+attack:
+- technique: T1070.004
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

@@ -1,0 +1,30 @@
+id: disk.usn_truncate_overwrite
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - usn_record
+signal:
+  weight: 2.0
+  group: disk_impact
+  level: 1
+  confidence: 0.55
+  description: USN records show a file truncated then re-extended (DATA_TRUNCATE followed by DATA_EXTEND
+    on the same name) — in-place rewrite typical of encryptors and wipers rather than normal appends.
+  status: experimental
+  rationale: The journal captures the intermediate truncate; editors extend, they do not truncate-then-extend
+    large files.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1486 https://attack.mitre.org/techniques/T1486/
+attack:
+- technique: T1486
+  attack_version: '20.0'
+- technique: T1561
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

@@ -1,0 +1,25 @@
+title: Removable drive used for staging
+description: Dialog/MRU paths reference a removable drive letter (required), optionally corroborated by
+  recent device attachment evidence.
+prior: -0.5
+synergy: 1.0
+roles:
+  mru:
+    signal: disk.mru_removable_path
+    required: true
+  device:
+    signal: disk.device_recent_usb
+    required: false
+relations:
+- kind: same_entity
+  roles:
+  - mru
+  - device
+benign_explanations:
+- Ordinary file-copy workflows write to USB drives
+verify:
+- artifact: mru_entry
+  params: {}
+- artifact: device_mount
+  params: {}
+cold_start: true

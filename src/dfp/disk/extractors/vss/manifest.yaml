@@ -1,0 +1,10 @@
+id: disk.vss
+kind: extractor
+version: 0.2.0
+entrypoint: dfp.disk.extractors.vss:DiskVss
+tier: deep
+applies_to: [disk]
+provides:
+  artifacts: [vss_snapshot,file_record,registry_value,service_entry,bam_entry,event_record]
+requires:
+  artifacts: [disk_partition,file_record]

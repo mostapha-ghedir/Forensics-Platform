@@ -1,0 +1,17 @@
+description: negative case
+artifacts:
+  registry_value:
+  - hive: SOFTWARE
+    key_path: \SOFTWARE\Microsoft\Windows NT\CurrentVersion\Windows
+    value_name: AppInit_DLLs
+    value_type: REG_SZ
+    value_data: C:\Users\Public\hook.dll
+    last_write: '2026-11-20T10:00:00Z'
+  - hive: SOFTWARE
+    key_path: \SOFTWARE\Microsoft\Windows NT\CurrentVersion\Windows
+    value_name: LoadAppInit_DLLs
+    value_type: REG_SZ
+    value_data: '0'
+    last_write: '2026-11-20T10:00:00Z'
+expect:
+  any_hits: false

@@ -1,0 +1,13 @@
+description: free space holds carved content
+artifacts:
+  carve_hit:
+  - file_type: zip
+    offset: 8388608
+    size: 512
+    sha256: '0000000000000000000000000000000000000000000000000000000000000000'
+    content_path: /tmp/x.zip
+    source_region: unallocated
+    validated: true
+    source_ref: img:offset:8388608
+expect:
+  any_hits: false

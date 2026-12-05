@@ -1,0 +1,10 @@
+id: disk.srum
+kind: extractor
+version: 0.3.0
+entrypoint: dfp.disk.extractors.srum:DiskSrum
+tier: deep
+applies_to: [disk]
+provides:
+  artifacts: [srum_entry]
+requires:
+  artifacts: [file_record]

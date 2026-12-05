@@ -1,0 +1,28 @@
+id: disk.usn_rename_before_delete
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - usn_record
+signal:
+  weight: 2.0
+  group: disk_anti_forensics
+  level: 1
+  confidence: 0.55
+  description: The same file name shows RENAME_NEW_NAME followed shortly by FILE_DELETE — rename-then-delete
+    sequences (moving artifacts away before removal, hiding the final location).
+  status: experimental
+  rationale: USN records the intermediate rename most filesystem views miss; the ordered pair is deliberate
+    cleanup.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1070.004 https://attack.mitre.org/techniques/T1070/004/
+attack:
+- technique: T1070.004
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

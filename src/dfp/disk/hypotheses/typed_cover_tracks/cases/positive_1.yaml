@@ -1,0 +1,11 @@
+description: Evidence-destruction commands typed (positive)
+artifacts:
+  command_history:
+  - source_path: \Users\alice\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_history.txt
+    kind: psreadline
+    command: vssadmin delete shadows /all /quiet
+    command_time: null
+    sequence: 0
+expect:
+  findings:
+  - disk.typed_cover_tracks

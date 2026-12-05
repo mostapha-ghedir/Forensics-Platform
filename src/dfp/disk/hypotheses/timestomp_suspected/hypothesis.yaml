@@ -1,0 +1,22 @@
+title: Timestomping (SI vs FN creation mismatch)
+description: 'SI and FN creation times diverge by years on a staged executable: SetFileTime manipulation.'
+prior: -1.5
+synergy: 1.0
+roles:
+  mismatch:
+    signal: disk.si_fn_time_mismatch
+    required: true
+  staged:
+    signal: disk.executable_in_user_dir
+    required: false
+relations:
+- kind: same_entity
+  roles:
+  - mismatch
+  - staged
+benign_explanations:
+- Files moved between volumes can show small SI/FN drift (minutes, not years)
+verify:
+- artifact: file_record
+  params: {}
+cold_start: true

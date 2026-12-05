@@ -1,0 +1,15 @@
+id: disk.ps_logging_off
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: Script-block or module logging explicitly disabled while attackers favor the interpreter
+    — shrinking the audit trail where it matters most.
+  status: draft
+attack:
+- technique: T1562.002
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

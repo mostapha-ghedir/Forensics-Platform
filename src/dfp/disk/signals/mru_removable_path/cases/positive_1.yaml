@@ -1,0 +1,9 @@
+description: positive case
+artifacts:
+  mru_entry:
+  - kind: opensave
+    path: E:\loot.zip
+    ordinal: 0
+    extension: zip
+expect:
+  any_hits: true

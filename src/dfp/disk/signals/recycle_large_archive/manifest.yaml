@@ -1,0 +1,28 @@
+id: disk.recycle_large_archive
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - recycle_item
+signal:
+  weight: 1.5
+  group: disk_indicator_removal
+  level: 1
+  confidence: 0.5
+  description: A large archive (> 50 MB) was recycled — collection artifacts removed through the bin stay
+    recoverable, with deletion time and original path.
+  status: experimental
+  rationale: Bin-removal of bulk data preserves the evidence the operator thought they destroyed; $I keeps
+    path, size and time.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1070.004 https://attack.mitre.org/techniques/T1070/004/
+attack:
+- technique: T1070.004
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

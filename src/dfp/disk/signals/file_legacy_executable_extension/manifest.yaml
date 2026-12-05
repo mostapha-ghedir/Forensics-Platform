@@ -1,0 +1,28 @@
+id: disk.file_legacy_executable_extension
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - file_record
+signal:
+  weight: 1.5
+  group: disk_masquerading
+  level: 1
+  confidence: 0.6
+  description: Files with legacy auto-executable extensions (.pif, .scr, .com, .cpl) in user-writable
+    paths — extension types users can't assess by looking.
+  status: experimental
+  rationale: These extensions execute like binaries but display as harmless system files; staging them
+    in user space is delivery behavior.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1036 https://attack.mitre.org/techniques/T1036/
+attack:
+- technique: T1036
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

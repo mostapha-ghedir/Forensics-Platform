@@ -1,0 +1,10 @@
+id: disk.bitlocker_unlock
+kind: extractor
+version: 0.2.0
+entrypoint: dfp.disk.extractors.bitlocker_unlock:DiskBitlockerUnlock
+tier: deep
+applies_to: [disk]
+provides:
+  artifacts: [file_record, bitlocker_state]
+requires:
+  artifacts: [bitlocker_state, disk_partition]

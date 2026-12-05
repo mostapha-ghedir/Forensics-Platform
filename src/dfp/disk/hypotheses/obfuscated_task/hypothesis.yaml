@@ -1,0 +1,16 @@
+title: Scheduled task runs obfuscated commands
+description: A scheduled task action invokes encoded PowerShell or a download cradle — persistence launching
+  hidden content on a schedule.
+prior: -1.5
+synergy: 1.0
+roles:
+  task:
+    signal: disk.task_encoded_command
+    required: true
+relations: []
+benign_explanations:
+- Deployment tools occasionally encode arguments; the task author and command location say which
+verify:
+- artifact: task_entry
+  params: {}
+cold_start: true

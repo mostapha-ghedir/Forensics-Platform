@@ -1,0 +1,28 @@
+id: disk.wmi_subscription_present
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - wmi_subscription
+signal:
+  weight: 3.0
+  group: disk_wmi
+  level: 1
+  confidence: 0.85
+  description: 'A WMI event subscription (filter + binding + consumer) recovered from the CIM repository
+    — presence alone is high-signal: these are almost always installed by tooling, not by ordinary software.'
+  status: experimental
+  rationale: The repository survives binary deletion; the filter query and the consumer command say what
+    event triggers what code.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1546.003 https://attack.mitre.org/techniques/T1546/003/
+attack:
+- technique: T1546.003
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

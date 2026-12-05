@@ -1,0 +1,15 @@
+id: disk.defender_disabled
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: Defender's real-time or behavior monitoring was switched off through the registry — the
+    prerequisite for everything that follows.
+  status: draft
+attack:
+- technique: T1562.001
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

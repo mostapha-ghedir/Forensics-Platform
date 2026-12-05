@@ -1,0 +1,16 @@
+description: negative case
+artifacts:
+  ntfs_log_record:
+  - lsn: 11
+    record_type: rcrd_client
+    page_number: 3
+    client_id: 1
+    transaction_id: 1
+    redo_op: CreateAttribute
+    undo_op: DeallocateFileRecordSegment
+    mft_ref: 121
+    name: new.txt
+    timestamp: '2026-12-01T11:00:00Z'
+    data_len: 64
+expect:
+  any_hits: false

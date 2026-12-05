@@ -1,0 +1,15 @@
+id: disk.password_spray
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: Failed network logons for many distinct accounts in minutes — one password tried against
+    many users (the spray signature, not a single-account burst).
+  status: draft
+attack:
+- technique: T1110.003
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

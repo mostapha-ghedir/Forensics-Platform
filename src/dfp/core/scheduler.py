@@ -45,6 +45,11 @@ class Scheduler:
         self.registry = registry
         self.store = ArtifactStore(case.artifacts_dir)
         self.timeout = timeout
+        # artifact types currently being produced further up the call stack:
+        # a provider of X that requires Y, whose provider requires X, must
+        # not recurse forever (e.g. bitlocker_unlock provides file_record and
+        # requires bitlocker_state, whose providers include bitlocker_unlock)
+        self._resolving: set[str] = set()
         self.memory_limit_mb = memory_limit_mb
 
     def _keys(self, entry: PluginEntry, evidence: EvidenceRecord, params: dict[str, Any]):
@@ -61,10 +66,15 @@ class Scheduler:
         )
 
     def _read_artifact(self, evidence: EvidenceRecord, artifact_type: str) -> pa.Table | None:
+        """Read every registered table of one artifact type (several extractors
+        may provide the same type, e.g. file_record from tsk_files + mft)."""
         paths = self.catalog.artifact_paths(evidence.cache_key).get(artifact_type) or []
         if not paths:
             return None
-        return pq.read_table(paths[0])
+        tables = [pq.read_table(p) for p in paths]
+        if len(tables) == 1:
+            return tables[0]
+        return pa.concat_tables(tables, promote_options="default")
 
     def _resolve_artifacts(
         self, entry: PluginEntry, evidence: EvidenceRecord
@@ -173,12 +183,20 @@ class Scheduler:
         """Targeted (deep) extraction requested by the reasoner."""
         params = params or {}
         total = EnsureReport()
-        for entry in self.registry.extractors_for(artifact_type, evidence.kind):
-            # Idempotent even when called as a dependency resolver: reuse cached artifacts.
-            if self.is_cached(entry, evidence, params):
-                total.cache_hits.append(entry.manifest.id)
-                continue
-            _merge(total, self.ensure_extractor(entry, evidence, params))
+        # cycle guard: this artifact is already being produced further up the
+        # stack; producing it here would recurse (see self._resolving note)
+        if artifact_type in self._resolving:
+            return total
+        self._resolving.add(artifact_type)
+        try:
+            for entry in self.registry.extractors_for(artifact_type, evidence.kind):
+                # Idempotent even when called as a dependency resolver: reuse cached artifacts.
+                if self.is_cached(entry, evidence, params):
+                    total.cache_hits.append(entry.manifest.id)
+                    continue
+                _merge(total, self.ensure_extractor(entry, evidence, params))
+        finally:
+            self._resolving.discard(artifact_type)
         return total
 
 

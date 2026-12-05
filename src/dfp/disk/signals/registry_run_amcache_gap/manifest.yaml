@@ -1,0 +1,28 @@
+id: disk.registry_run_amcache_gap
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - amcache_entry
+signal:
+  weight: 1.5
+  group: disk_anti_forensics
+  level: 1
+  confidence: 0.45
+  description: An amcache file entry whose path is no longer present in the filesystem listing — the file
+    was indexed and later removed (deletion evidence from the inventory side).
+  status: experimental
+  rationale: Amcache's inventory is a point-in-time census; entries without a live file_record row are
+    deletions the USN journal may have wrapped past.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1070.004 https://attack.mitre.org/techniques/T1070/004/
+attack:
+- technique: T1070.004
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

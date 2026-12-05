@@ -1,0 +1,15 @@
+id: disk.startup_folder_persistence
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: A recently created file inside a Start Menu Startup folder — registry-free autostart persistence
+    only the filesystem shows.
+  status: draft
+attack:
+- technique: T1547.001
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

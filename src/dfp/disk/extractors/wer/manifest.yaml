@@ -1,0 +1,10 @@
+id: disk.wer
+kind: extractor
+version: 0.1.0
+entrypoint: dfp.disk.extractors.wer:DiskWer
+tier: deep
+applies_to: [disk]
+provides:
+  artifacts: [wer_report]
+requires:
+  artifacts: [file_record]

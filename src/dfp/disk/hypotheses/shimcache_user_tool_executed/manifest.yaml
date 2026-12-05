@@ -1,0 +1,15 @@
+id: disk.shimcache_user_tool_executed
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: One ShimCache row is both a user-path binary and execution-flagged — the SYSTEM hive's
+    own record that this user-path tool ran.
+  status: draft
+attack:
+- technique: T1547
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

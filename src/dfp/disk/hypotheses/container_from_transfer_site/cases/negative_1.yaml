@@ -1,0 +1,15 @@
+description: Container payload from a transfer site (negative)
+artifacts:
+  browser_history:
+  - browser: chrome
+    profile: Default
+    source_path: \Users\alice\AppData\Local\chrome\User Data\Default\History
+    entry_kind: download
+    url: https://www.microsoft.com/download
+    title: t
+    visit_time: null
+    target_path: C:\Users\alice\Downloads\ms.iso
+    danger_type: null
+    search_term: null
+expect:
+  findings: []

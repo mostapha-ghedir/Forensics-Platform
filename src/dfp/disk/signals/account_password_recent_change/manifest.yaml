@@ -1,0 +1,28 @@
+id: disk.account_password_recent_change
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - sam_account
+signal:
+  weight: 1.5
+  group: disk_accounts
+  level: 1
+  confidence: 0.5
+  description: A password change on an existing builtin/administrative account (recent password_last_set
+    far newer than the account's history) — access consolidation rather than creation.
+  status: experimental
+  rationale: Administrator-style accounts with a password set long after the image's install window indicate
+    takeover, not provisioning.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1098 https://attack.mitre.org/techniques/T1098/
+attack:
+- technique: T1098
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

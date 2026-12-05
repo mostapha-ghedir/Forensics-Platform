@@ -1,0 +1,23 @@
+title: Dropped beacon burst from a non-system program
+description: Firewall rows show a drop burst to one endpoint attributed to a user-path program — retrying
+  beacon from staged tooling, denied and still trying.
+prior: -1.5
+synergy: 1.5
+roles:
+  burst:
+    signal: disk.fw_drop_burst
+    required: true
+  program:
+    signal: disk.fw_out_unknown_program
+    required: true
+relations:
+- kind: same_entity
+  roles:
+  - burst
+  - program
+benign_explanations:
+- Misconfigured update servers retry like beacons; the program identity and endpoint ownership decide
+verify:
+- artifact: fw_event
+  params: {}
+cold_start: true

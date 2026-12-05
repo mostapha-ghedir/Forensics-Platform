@@ -1,0 +1,30 @@
+id: disk.task_high_privilege
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - task_entry
+signal:
+  weight: 1.5
+  group: disk_task
+  level: 1
+  confidence: 0.6
+  description: A task configured RunLevel HighestAvailable launching from outside Windows/Program Files
+    — elevated execution of non-admin-installed code on a schedule.
+  status: experimental
+  rationale: HighestAvailable plus a non-standard path is the privilege half of task persistence; administrators
+    install elevated tasks under system paths.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1053.005 https://attack.mitre.org/techniques/T1053/005/
+attack:
+- technique: T1053.005
+  attack_version: '20.0'
+- technique: T1548
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

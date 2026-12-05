@@ -1,0 +1,23 @@
+title: Temp-staged archive remembered by the index
+description: One search-index row is both an archive and a Temp path — staged data collection the index
+  remembered after cleanup.
+prior: -1.0
+synergy: 1.0
+roles:
+  archive:
+    signal: disk.search_index_archive
+    required: true
+  temp:
+    signal: disk.search_temp_indexed
+    required: true
+relations:
+- kind: same_entity
+  roles:
+  - archive
+  - temp
+benign_explanations:
+- Users do stage archives in Temp for burning/sharing
+verify:
+- artifact: search_entry
+  params: {}
+cold_start: true

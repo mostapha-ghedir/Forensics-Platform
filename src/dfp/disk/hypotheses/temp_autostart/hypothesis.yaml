@@ -1,0 +1,16 @@
+title: Autostart staged in Temp
+description: An autorun command runs from a Temp directory — persistence pointed at the most disposable
+  location, where cleanup is one reboot away.
+prior: -1.0
+synergy: 1.0
+roles:
+  temp:
+    signal: disk.run_key_temp_staged
+    required: true
+relations: []
+benign_explanations:
+- Nothing legitimate autostarts from Temp
+verify:
+- artifact: registry_value
+  params: {}
+cold_start: true

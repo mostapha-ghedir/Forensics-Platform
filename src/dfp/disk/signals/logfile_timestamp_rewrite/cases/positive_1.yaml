@@ -1,0 +1,16 @@
+description: positive case
+artifacts:
+  ntfs_log_record:
+  - lsn: 10
+    record_type: rcrd_client
+    page_number: 3
+    client_id: 1
+    transaction_id: 1
+    redo_op: UpdateFileName
+    undo_op: Noop
+    mft_ref: 120
+    name: tool.exe
+    timestamp: '2026-12-01T11:00:00Z'
+    data_len: 64
+expect:
+  any_hits: true

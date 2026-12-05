@@ -1,0 +1,21 @@
+description: Run key into Users Public plus fresh service install
+artifacts:
+  registry_value:
+  - hive: SOFTWARE
+    key_path: \SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+    value_name: Updater
+    value_type: REG_SZ
+    value_data: C:\Users\Public\update.exe
+    last_write: '2026-12-01T11:00:00Z'
+  event_record:
+  - channel: System
+    provider: Service Control Manager
+    record_id: 2
+    event_id: 7045
+    time: '2026-12-01T10:45:00Z'
+    computer: WIN-TEST
+    level: 0
+    detail: '{}'
+expect:
+  findings:
+  - disk.persistence_installed

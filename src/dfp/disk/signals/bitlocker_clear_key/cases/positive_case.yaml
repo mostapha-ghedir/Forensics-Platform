@@ -1,0 +1,11 @@
+description: the encrypted partition was unlocked via its clear key
+artifacts:
+  bitlocker_state:
+  - partition_slot: 1
+    encrypted: false
+    signature: FVE
+    protector: clear_key
+    note: 'FVEK recovered from the FVE metadata clear key (VMK chain, AES-256-XTS)'
+    source_ref: bitlocker:unlock@part1
+expect:
+  any_hits: true

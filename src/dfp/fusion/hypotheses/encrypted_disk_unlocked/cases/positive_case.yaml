@@ -1,0 +1,11 @@
+description: volume unlocked via the memory-extracted FVEK
+artifacts:
+  bitlocker_state:
+  - partition_slot: 2
+    encrypted: false
+    signature: -FVE-FS-
+    protector: supplied_fvek
+    note: unlocked with fvek_hex (fusion handoff)
+expect:
+  findings:
+  - fusion.encrypted_disk_unlocked

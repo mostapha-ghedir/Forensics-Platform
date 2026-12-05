@@ -1,0 +1,23 @@
+title: Tool binary executed for the first time recently
+description: 'The same prefetch row shows a known tool name AND a first-run within the window: freshly
+  delivered tooling, executed once.'
+prior: -1.5
+synergy: 1.5
+roles:
+  tool:
+    signal: disk.prefetch_tool_binary
+    required: true
+  first:
+    signal: disk.prefetch_first_run_recent
+    required: true
+relations:
+- kind: same_entity
+  roles:
+  - tool
+  - first
+benign_explanations:
+- Authorized tool deployments look identical; the incident window decides
+verify:
+- artifact: prefetch_entry
+  params: {}
+cold_start: true

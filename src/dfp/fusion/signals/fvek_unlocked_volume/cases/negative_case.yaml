@@ -1,0 +1,10 @@
+description: volume still encrypted (no key available)
+artifacts:
+  bitlocker_state:
+  - partition_slot: 3
+    encrypted: true
+    signature: -FVE-FS-
+    protector: null
+    note: 'locked: no recovery password supplied'
+expect:
+  any_hits: false

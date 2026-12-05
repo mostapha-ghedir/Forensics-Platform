@@ -1,0 +1,15 @@
+id: disk.archive_then_usb
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: The timeline shows archive writes followed by removable-device activity — data staged onto
+    USB media (exfiltration to removable storage).
+  status: draft
+attack:
+- technique: T1052.001
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

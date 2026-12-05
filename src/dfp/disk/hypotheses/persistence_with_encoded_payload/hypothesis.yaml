@@ -1,0 +1,23 @@
+title: User-path autostart with encoded command
+description: A Run value points into user space (required), and the same value carries an encoded/hidden
+  command (optional corroboration on the same row).
+prior: -1.0
+synergy: 1.5
+roles:
+  path:
+    signal: disk.run_key_user_profile
+    required: true
+  encoded:
+    signal: disk.run_key_encoded_command
+    required: false
+relations:
+- kind: same_entity
+  roles:
+  - path
+  - encoded
+benign_explanations:
+- Per-user app installs legitimately register Run entries
+verify:
+- artifact: registry_value
+  params: {}
+cold_start: true

@@ -1,0 +1,28 @@
+id: disk.ifeo_silent_process_exit
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - registry_value
+signal:
+  weight: 2.0
+  group: disk_persistence
+  level: 1
+  confidence: 0.7
+  description: IFEO SilentProcessExit monitoring values (MonitorProcess / ReportingMode) configured to
+    spawn a command when a process exits — the lesser-known IFEO persistence variant.
+  status: experimental
+  rationale: These values exist only under the SilentProcessExit subkey and launch attacker-chosen binaries
+    on process exit.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1546.012 https://attack.mitre.org/techniques/T1546/012/
+attack:
+- technique: T1546.012
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

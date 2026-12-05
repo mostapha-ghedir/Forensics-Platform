@@ -1,0 +1,14 @@
+description: negative case
+artifacts:
+  device_mount:
+  - source: usbstor
+    kind: usb_storage
+    device_id: Disk&Ven_USB&Prod_Storage
+    serial: SER1234&0
+    friendly_name: USB Mass Storage Device
+    mount_point: null
+    first_seen: '2020-01-01T10:00:00Z'
+    last_seen: '2020-01-01T10:00:00Z'
+    user_sid: null
+expect:
+  any_hits: false

@@ -1,0 +1,12 @@
+description: 'clean host: browser prefetch only'
+artifacts:
+  prefetch_entry:
+  - filename: CHROME.EXE
+    source_path: \Windows\Prefetch\CHROME.EXE-1234ABCD.pf
+    version: 30
+    run_count: 42
+    last_run_time: '2026-11-15T09:00:00Z'
+    volume_serial: A1B2C3D4
+    source_ref: prefetch:CHROME.EXE
+expect:
+  findings: []

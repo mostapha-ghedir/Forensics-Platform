@@ -1,0 +1,20 @@
+id: fusion.credential_dumping
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: 'Memory shows a handle into lsass while the disk holds the dump artifact: the paired evidence
+    of LSASS credential dumping.'
+  status: experimental
+  rationale: 'Memory shows a handle into lsass while the disk holds the dump artifact: the paired evidence
+    of LSASS credential dumping.'
+  references:
+  - MITRE ATT&CK T1003.001 https://attack.mitre.org/techniques/T1003/001/
+  weight_basis: expert_guess
+attack:
+- technique: T1003.001
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_case.yaml
+  negative:
+  - cases/negative_case.yaml

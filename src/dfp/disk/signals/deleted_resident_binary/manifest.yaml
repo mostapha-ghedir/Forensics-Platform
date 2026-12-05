@@ -1,0 +1,25 @@
+id: disk.deleted_resident_binary
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [carve_hit]
+signal:
+  weight: 1.5
+  group: disk_indicator_removal
+  confidence: 0.6
+  description: >
+    Executable content recovered from an unallocated MFT record or carved
+    out of unallocated space: deleted tooling. Structure-validated (MZ
+    header / signature + end marker).
+  status: experimental
+  rationale: >
+    Recovering deleted executables shows what ran before cleanup
+    (T1070.004); sha256 ties the content to hash sets.
+  references:
+    - "MITRE ATT&CK T1070.004 https://attack.mitre.org/techniques/T1070/004/"
+  weight_basis: expert_guess
+attack:
+  - {technique: T1070.004, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_mft_resident.yaml]
+  negative: [cases/negative_carved_photo.yaml]

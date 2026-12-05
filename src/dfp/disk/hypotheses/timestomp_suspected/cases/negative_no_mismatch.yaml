@@ -1,0 +1,17 @@
+description: consistent timestamps
+artifacts:
+  file_record:
+  - path: \Windows\System32\svchost.exe
+    name: svchost.exe
+    extension: exe
+    size: 40960
+    is_deleted: false
+    is_dir: false
+    meta_addr: 23
+    volume_offset: 1048576
+    si_crtime: '2026-06-01T09:00:00Z'
+    si_mtime: '2026-06-01T09:00:00Z'
+    fn_crtime: '2026-06-01T09:00:00Z'
+    fn_mtime: '2026-06-01T09:00:00Z'
+expect:
+  findings: []

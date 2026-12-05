@@ -1,0 +1,23 @@
+title: RDP enabled on the host
+description: The registry shows RDP enabled (required) — optionally accompanied by saved client destinations
+  or after-hours logons.
+prior: -0.5
+synergy: 1.0
+roles:
+  rdp:
+    signal: disk.rdp_enabled_registry
+    required: true
+  saved:
+    signal: disk.rdp_saved_host
+    required: false
+relations:
+- kind: same_entity
+  roles:
+  - rdp
+  - saved
+benign_explanations:
+- Remote administration legitimately enables RDP
+verify:
+- artifact: registry_value
+  params: {}
+cold_start: true

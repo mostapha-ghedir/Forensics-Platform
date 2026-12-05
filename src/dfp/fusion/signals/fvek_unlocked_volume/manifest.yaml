@@ -1,0 +1,27 @@
+id: fusion.fvek_unlocked_volume
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [bitlocker_state]
+signal:
+  weight: 1.0
+  group: fusion_unlock
+  confidence: 0.5
+  description: >
+    A BitLocker-encrypted volume was unlocked with an FVEK supplied by the paired memory
+    image (the memory+disk handoff): previously invisible evidence is now readable.
+  status: experimental
+  rationale: >
+    The disk pack cannot open an encrypted volume without its key; a supplied_fvek
+    unlock means the key came from the paired memory evidence — a capability no
+    single-source tool has. Weight stays low: it is corroboration, not an attack by
+    itself.
+  references:
+    - "MITRE ATT&CK T1486 https://attack.mitre.org/techniques/T1486/"
+    - "BitLocker FVEK from memory https://github.com/google/rekall/releases (vol3 bitlocker lineage)"
+  weight_basis: expert_guess
+attack:
+  - {technique: T1486, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_case.yaml]
+  negative: [cases/negative_case.yaml]

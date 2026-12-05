@@ -1,0 +1,15 @@
+id: disk.delivered_then_executed
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: The unified timeline shows a browser download followed within the hour by an execution
+    event of the same file name — the delivered-then-run chain rebuilt from independent artifacts.
+  status: draft
+attack:
+- technique: T1204.002
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

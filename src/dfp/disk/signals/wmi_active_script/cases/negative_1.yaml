@@ -1,0 +1,13 @@
+description: negative case
+artifacts:
+  wmi_subscription:
+  - source_path: \Windows\System32\wbem\Repository\OBJECTS.DATA
+    namespace: root\subscription
+    filter_name: f1
+    filter_query: SELECT * FROM __InstanceModificationEvent
+    consumer_name: c1
+    consumer_kind: commandline
+    command: cmd /c x.exe
+    script: null
+expect:
+  any_hits: false

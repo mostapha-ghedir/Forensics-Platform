@@ -1,0 +1,583 @@
+version: '1.0'
+description: Disk-side benign behaviors for Windows systems
+metadata:
+  os: Windows
+  created_by: dfp team
+rules:
+- id: baseline.disk_installer_appdata
+  status: experimental
+  source:
+  - https://learn.microsoft.com/en-us/windows/deployment/do-not-move-windows-apps (per-user app install
+    locations)
+  artifact: file_record
+  description: Per-user installed application in AppData\Local (installers)
+  match:
+    path_contains:
+    - \AppData\Local\Google\
+    - \AppData\Local\Microsoft\Edge\
+    - \AppData\Local\Programs\
+    - \AppData\Local\Google\Chrome\
+    extension: exe
+  benign_explanation: 'Browsers and per-user apps legitimately install executables under AppData\Local\Programs
+    (Chrome, Edge, VS Code user installs).
+
+    '
+  confidence: 0.8
+  rationale: Per-user application installers are documented by Microsoft
+  reviewed_by: dfp team
+- id: baseline.disk_softwaredistribution
+  status: experimental
+  source:
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/software-distribution-folder
+    (WU cache)
+  artifact: file_record
+  description: Windows Update cache files
+  match:
+    path_contains:
+    - \Windows\SoftwareDistribution\Download\
+  benign_explanation: Windows Update staging area legitimately contains executables
+  confidence: 0.9
+  rationale: SoftwareDistribution is the documented Windows Update cache
+  reviewed_by: dfp team
+- id: baseline.disk_run_key_vendor
+  status: experimental
+  source:
+  - https://learn.microsoft.com/en-us/windows/win32/setup/run-and-runonce-registry-keys (Run key documentation)
+  artifact: registry_value
+  description: Known vendor Run entries (OneDrive, Teams, SecurityHealth)
+  match:
+    key_path_contains:
+    - CurrentVersion\Run
+    value_name:
+    - OneDrive
+    - OneDrive.exe
+    - SecurityHealth
+    - MicrosoftEdgeAutoLaunch
+    - Microsoft Teams
+    - com.squirrel.teams.teams
+  benign_explanation: 'Vendor-documented autostart entries signed and installed under Program Files /
+    Windows.
+
+    '
+  confidence: 0.85
+  rationale: Run key values for mainstream vendor updaters are standard
+  reviewed_by: dfp team
+- id: baseline.disk_program_files_run
+  status: experimental
+  source:
+  - https://attack.mitre.org/techniques/T1547/001/ (T1547.001 analysis)
+  artifact: registry_value
+  description: Run entry whose target lives under Program Files or Windows
+  match:
+    value_data_contains:
+    - \Program Files\
+    - \Windows\
+    key_path_contains:
+    - CurrentVersion\Run
+  benign_explanation: Autostart target requires elevation to replace (system-owned path)
+  confidence: 0.7
+  rationale: Writable-path analysis is the documented discriminator for Run entries
+  reviewed_by: dfp team
+- id: baseline.disk_sccm_service_install
+  status: experimental
+  source:
+  - https://learn.microsoft.com/en-us/previous-versions/system-center/configuration-manager-2003/cc180334
+    (fsp client install)
+  artifact: event_record
+  description: SCCM / enterprise agent service installs (7045)
+  match:
+    provider:
+    - SCCM Agent Setup
+    - MsiInstaller
+    - Windows Installer
+    event_id: 7045
+  benign_explanation: Enterprise software deployment installs services routinely
+  confidence: 0.6
+  rationale: Software-center deployments emit 7045 from known providers
+  reviewed_by: dfp team
+- id: baseline.disk_prefetch_vendor
+  status: experimental
+  source:
+  - https://forensics.wiki/prefetch/ (prefetch records every executable run; standard system binaries
+    appear on every host)
+  artifact: prefetch_entry
+  description: Standard system/browser binaries seen in prefetch
+  match:
+    filename:
+    - CHROME.EXE
+    - MSEDGE.EXE
+    - FIREFOX.EXE
+    - SVCHOST.EXE
+    - EXPLORER.EXE
+    - RUNONCE.EXE
+    - MRT.EXE
+    - RUNDLL32.EXE
+    - CMD.EXE
+    - POWERSHELL.EXE
+    - WERMGR.EXE
+    - SEARCHINDEXER.EXE
+  benign_explanation: These executables run routinely on every Windows host
+  confidence: 0.9
+  rationale: Prefetch entries for OS and browser binaries are universal
+  reviewed_by: dfp team
+- id: baseline.disk_task_windows_path
+  status: experimental
+  source:
+  - https://learn.microsoft.com/en-us/windows/win32/taskschd/task-scheduler (stock tasks run signed binaries
+    from Windows paths)
+  artifact: task_entry
+  description: Task action launching a binary under Windows or Program Files
+  match:
+    command_contains:
+    - \Windows\
+    - \Program Files\
+  benign_explanation: Windows and enterprise tasks launch signed binaries from system paths
+  confidence: 0.85
+  rationale: Writable-path analysis is the documented discriminator for task persistence
+  reviewed_by: dfp team
+- id: baseline.disk_recent_office_lnk
+  status: experimental
+  source:
+  - https://learn.microsoft.com/en-us/windows/win32/shell/desktop (shortcuts and Recent items)
+  artifact: lnk_entry
+  description: Standard application shortcuts in Recent/Desktop (Program Files targets)
+  match:
+    target_path_contains:
+    - \Program Files\Microsoft Office\
+    - \Program Files\Mozilla Firefox\
+    - \Program Files\Google\Chrome\Application\
+    - \Program Files\Windows NT\Accessories\
+  benign_explanation: 'Shortcuts to installed applications under Program Files are the normal contents
+    of Recent items, the Desktop and the Start menu.
+
+    '
+  confidence: 0.85
+  rationale: Recent items legitimately reference signed applications installed system-wide
+  reviewed_by: dfp team
+- id: baseline.disk_jumplist_documents
+  status: experimental
+  source:
+  - https://learn.microsoft.com/en-us/windows/win32/shell/taskbar-jumplists (jump lists)
+  artifact: jumplist_entry
+  description: Jump-list destinations pointing at user documents
+  match:
+    target_path_contains:
+    - \Documents\
+    - \Pictures\
+  benign_explanation: 'Per-application jump lists track the user''s own documents (Recent destinations
+    under Documents/Pictures).
+
+    '
+  confidence: 0.8
+  rationale: Document jump-list entries are ordinary user activity
+  reviewed_by: dfp team
+- id: baseline.disk_shimcache_system32
+  status: experimental
+  source:
+  - https://forensics.wiki/appcompatcache/ (AppCompatCache documents OS binaries routinely cached)
+  artifact: registry_value
+  description: Executed operating-system binaries in the ShimCache
+  match:
+    value_name_contains:
+    - \Windows\System32\
+    - \Windows\SysWOW64\
+    - \Windows\WinSxS\
+  benign_explanation: 'Windows routinely app compatibility-caches and executes its own binaries from the
+    component store and System32.
+
+    '
+  confidence: 0.9
+  rationale: OS binaries are the dominant legitimate population of the AppCompatCache
+  reviewed_by: dfp team
+- id: baseline.disk_userassist_vendor
+  status: experimental
+  source:
+  - https://forensics.wiki/userassist/ (UserAssist records shell-launched applications)
+  artifact: registry_value
+  description: Vendor applications launched from the shell (UserAssist)
+  match:
+    value_name_contains:
+    - \Program Files\
+    - \Windows\explorer.exe
+    - \Program Files (x86)\
+  benign_explanation: 'The user launched installed vendor applications (browsers, office suites) from
+    Explorer; run counts are usually > 1.
+
+    '
+  confidence: 0.85
+  rationale: Program Files launches are the normal UserAssist population
+  reviewed_by: dfp team
+- id: baseline.disk_sysinternals_psexec_admin
+  status: experimental
+  source:
+  - https://learn.microsoft.com/en-us/sysinternals/downloads/psexec (documented admin tooling)
+  artifact: file_record
+  description: Sysinternals PsExec legitimately used by administrators
+  match:
+    name_contains:
+    - psexec.exe
+    - PsExec64.exe
+  benign_explanation: 'PsExec is documented Microsoft admin tooling; deleted Sysinternals copies are routine
+    after remote-management work. Review alongside other evidence before escalating.
+
+    '
+  confidence: 0.6
+  rationale: PsExec is dual-use tooling with a large legitimate user base
+  reviewed_by: dfp team
+- id: baseline.disk_ifeo_debugger_wer
+  status: experimental
+  source:
+  - https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/debugger-installation-and-remote-debugging
+    (Debugger installs)
+  artifact: registry_value
+  description: IFEO Debugger values pointing at debugging tools
+  match:
+    value_data_contains:
+    - \Windows Kits\10\Debuggers\
+    - \Program Files (x86)\Windows Kits\
+    - windbg.exe
+  benign_explanation: 'A developer/administrator machine legitimately configures IFEO Debuggers for WER
+    debugging; the path identifies the tool.
+
+    '
+  confidence: 0.75
+  rationale: WER/WinDbg IFEO debuggers are the documented developer setup
+  reviewed_by: dfp team
+- id: baseline.disk_wer_browser_crash
+  status: experimental
+  source:
+  - https://learn.microsoft.com/en-us/windows/win32/wer/wer-overview
+  artifact: wer_report
+  description: Crash reports of browsers and vendor applications
+  match:
+    app_path_contains:
+    - \Program Files\
+    - AppData\Local\Google\
+    - AppData\Local\Microsoft\Edge\
+    app_name:
+    - chrome.exe
+    - msedge.exe
+    - firefox.exe
+    - outlook.exe
+    - excel.exe
+    - winword.exe
+  benign_explanation: Vendor applications crash routinely; their WER reports are normal telemetry, not
+    attacker execution.
+  confidence: 0.8
+  rationale: Program Files/browser paths are vendor-installed binaries
+  reviewed_by: dfp team
+- id: baseline.disk_setupapi_install
+  status: experimental
+  source:
+  - https://learn.microsoft.com/en-us/windows-hardware/drivers/install/setupapi-log
+  artifact: device_mount
+  description: Device installation events from setupapi (any hardware, not just USB)
+  match:
+    source: setupapi
+  benign_explanation: Every device driver install lands in setupapi logs (printers, docks, NICs); an install
+    event alone is hardware management.
+  confidence: 0.8
+  rationale: setupapi.dev.log records all PnP installs by design
+  reviewed_by: dfp team
+- id: baseline.disk_firewall_multicast
+  status: experimental
+  source:
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-firewall/windows-firewall-log
+  artifact: fw_event
+  description: Dropped broadcast/multicast/mDNS noise
+  match:
+    remote_ip_contains:
+    - '224.'
+    - '239.'
+    - '255.'
+    - '238.'
+    - 10.255.
+    - 192.168.
+    action: DROP
+  benign_explanation: Link-local discovery (mDNS/SSDP/NetBIOS) traffic is dropped by default profiles
+    in bulk; bursts of it are network noise.
+  confidence: 0.7
+  rationale: Multicast/broadcast drops are documented default behavior
+  reviewed_by: dfp team
+- id: baseline.disk_sync_client
+  status: experimental
+  source:
+  - https://support.microsoft.com/en-us/office/onedrive-sync-app
+  artifact: sync_trace
+  description: Enterprise cloud-sync clients (OneDrive etc.) active on user folders
+  match:
+    client:
+    - onedrive
+    - dropbox
+    - gdrive
+    - box
+  benign_explanation: Cloud-sync clients legitimately synchronize user folders; presence and activity
+    are normal on managed endpoints.
+  confidence: 0.8
+  rationale: Corporate sync is standard software, not exfiltration
+  reviewed_by: dfp team
+- id: baseline.disk_muicache_peruser_app
+  status: experimental
+  source:
+  - https://learn.microsoft.com/en-us/windows/win32/shell/muicache
+  artifact: registry_value
+  description: MUICache entries for per-user vendor applications
+  match:
+    key_path_contains:
+    - MuiCache
+    value_name_contains:
+    - .FriendlyAppName
+  benign_explanation: Per-user installs (Chrome, VS Code) register friendly names in MUICache on execution;
+    that is the cache's purpose.
+  confidence: 0.8
+  rationale: MUICache documents the shell's display-name cache
+  reviewed_by: dfp team
+- id: baseline.disk_shimcache_peruser_software
+  status: experimental
+  source:
+  - https://learn.microsoft.com/en-us/windows/win32/devnotes/shim-cache
+  artifact: registry_value
+  description: ShimCache entries for known per-user install locations
+  match:
+    key_path_contains:
+    - AppCompatCache
+    value_name_contains:
+    - \AppData\Local\Programs\
+    - \AppData\Local\Google\Chrome\
+    - \AppData\Local\Microsoft\Edge\
+    - \AppData\Local\Slack\
+    - \AppData\Local\Discord\
+  benign_explanation: Per-user applications appear in the shim cache when run; vendor install locations
+    are expected contents.
+  confidence: 0.7
+  rationale: AppCompatCache lists executed binaries; vendor paths are benign
+  reviewed_by: dfp team
+- id: baseline.disk_bits_windows_update
+  status: experimental
+  source:
+  - https://learn.microsoft.com/en-us/windows/win32/bits/about-bits
+  artifact: bits_job
+  description: BITS jobs from Windows Update and store services
+  match:
+    remote_url_contains:
+    - .microsoft.com
+    - .windowsupdate.com
+    - .delivery.mp.microsoft.com
+    - sls.update.microsoft.com
+    local_path_contains:
+    - \Windows\SoftwareDistribution\
+    - \ProgramData\Microsoft\Windows\
+  benign_explanation: Windows Update, store delivery and Defender signature jobs are the system's own
+    BITS traffic.
+  confidence: 0.9
+  rationale: BITS is the documented update transport
+  reviewed_by: dfp team
+- id: baseline.disk_search_index_roaming
+  status: experimental
+  source:
+  - https://learn.microsoft.com/en-us/windows/win32/search/-search-indexing-process-overview
+  artifact: search_entry
+  description: Search index rows for ordinary user documents
+  match:
+    path_contains:
+    - \Users\
+    - \Documents\
+    - \Desktop\
+    - \Pictures\
+  benign_explanation: The index crawls user profiles by design; indexed documents are the index's normal
+    content.
+  confidence: 0.8
+  rationale: Windows Search documents its per-profile crawl scope
+  reviewed_by: dfp team
+- id: baseline.disk_rdp_admin_saved_host
+  status: experimental
+  source:
+  - https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/clients/remote-desktop-clients
+  artifact: registry_value
+  description: Saved RDP destinations for admin workstation ranges
+  match:
+    key_path_contains:
+    - Terminal Server Client\Servers\
+    value_name_contains:
+    - '10.'
+    - 192.168.
+    - '172.'
+  benign_explanation: Administrators save internal RDP destinations; internal-range hosts are the expected
+    shape.
+  confidence: 0.6
+  rationale: mstsc persists destinations for reuse by design
+  reviewed_by: dfp team
+- id: baseline.disk_srum_system_app
+  status: experimental
+  source:
+  - https://learn.microsoft.com/en-us/windows/win32/srum/system-resource-usage-monitor
+  artifact: srum_entry
+  description: SRUM usage rows for system service binaries
+  match:
+    app_id_contains:
+    - \Windows\System32\
+    - \Program Files\
+  benign_explanation: System and Program Files binaries dominate SRUM usage tables on any healthy machine.
+  confidence: 0.85
+  rationale: SRUM tracks all apps; system binaries are the bulk
+  reviewed_by: dfp team
+- id: baseline.disk_prefetch_system_tool
+  status: experimental
+  source:
+  - https://learn.microsoft.com/en-us/windows/win32/procthread/prefetcher
+  artifact: prefetch_entry
+  description: Administrative tools run from system paths
+  match:
+    filename:
+    - CMD.EXE
+    - POWERSHELL.EXE
+    - REG.EXE
+    - NSLOOKUP.EXE
+    - PING.EXE
+    - NETSTAT.EXE
+    - TASKMGR.EXE
+    - WERMGR.EXE
+    - DFM.EXE
+    - CLEANMGR.EXE
+    - DEFRAG.EXE
+  benign_explanation: Built-in administrative executables run as part of normal system and administration
+    activity.
+  confidence: 0.75
+  rationale: System tools in system locations are baseline execution
+  reviewed_by: dfp team
+- id: baseline.disk_command_history_admin
+  status: experimental
+  source:
+  - https://learn.microsoft.com/en-us/powershell/module/psreadline/about/psreadline
+  artifact: command_history
+  description: Routine administrative PowerShell commands
+  match:
+    command_contains:
+    - Get-
+    - Set-ExecutionPolicy
+    - Get-Service
+    - Get-Process
+    - Get-EventLog
+    - Get-WinEvent
+    - Test-Connection
+    - Get-ChildItem
+    - net start
+    - net stop
+    - gpupdate
+    - whoami
+  benign_explanation: Query and status commands dominate legitimate PowerShell history; none of them stage,
+    dump or destroy.
+  confidence: 0.7
+  rationale: Read-only admin cmdlets are benign by construction
+  reviewed_by: dfp team
+- id: baseline.disk_browser_vendor_download
+  status: experimental
+  source:
+  - https://learn.microsoft.com/en-us/microsoft-edge/deploy/microsoft-edge-channels
+  artifact: browser_history
+  description: Downloads from vendor/software sites
+  match:
+    url_contains:
+    - microsoft.com
+    - office.com
+    - adobe.com
+    - google.com
+    - mozilla.org
+    - chromium.org
+    entry_kind: download
+  benign_explanation: Software downloads from vendor domains are normal user behavior.
+  confidence: 0.85
+  rationale: Vendor domains are the canonical software sources
+  reviewed_by: dfp team
+- id: baseline.disk_recycle_user_document
+  status: experimental
+  source:
+  - https://learn.microsoft.com/en-us/windows/win32/shell/recycle-bin
+  artifact: recycle_item
+  description: Ordinary documents and media sent to the Recycle Bin
+  match:
+    original_path_contains:
+    - .docx
+    - .xlsx
+    - .pptx
+    - .pdf
+    - .txt
+    - .jpg
+    - .png
+    - .mp4
+    - .csv
+    - .zip
+  benign_explanation: Users delete documents through the bin constantly; that is what the bin is for.
+  confidence: 0.85
+  rationale: Recycling documents is ordinary user behavior
+  reviewed_by: dfp team
+- id: baseline.disk_amcache_installer_entry
+  status: experimental
+  source:
+  - https://learn.microsoft.com/en-us/windows/deployment/amcache
+  artifact: amcache_entry
+  description: Amcache inventory rows for installed software locations
+  match:
+    path_contains:
+    - \Program Files\
+    - \Program Files (x86)\
+    - \Windows\WinSxS\
+    - \Windows\System32\
+  benign_explanation: The application inventory records installed software; system/Program Files entries
+    are its core content.
+  confidence: 0.85
+  rationale: Amcache inventories installs by design
+  reviewed_by: dfp team
+- id: baseline.disk_device_known_usb
+  status: experimental
+  source:
+  - https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/
+  artifact: device_mount
+  description: USBSTOR enumeration of storage seen long before the window
+  match:
+    source: usbstor
+    kind: usb_storage
+  benign_explanation: Personal/company USB sticks enumerate on attach; old first-seen dates mark routine
+    devices.
+  confidence: 0.6
+  rationale: USB enumeration is the bus's normal behavior
+  reviewed_by: dfp team
+- id: baseline.disk_putty_admin_session
+  status: experimental
+  source:
+  - https://the.earth.li/~sgtatham/putty/docs/Chapter4.html
+  artifact: registry_value
+  description: PuTTY sessions to internal management ranges
+  match:
+    key_path_contains:
+    - SimonTatham
+    value_name_contains:
+    - '10.'
+    - 192.168.
+    - '172.'
+  benign_explanation: Administrators save SSH sessions to internal jump hosts; internal ranges are expected.
+  confidence: 0.6
+  rationale: Saved sessions are PuTTY's documented feature
+  reviewed_by: dfp team
+- id: baseline.disk_mru_document_open
+  status: experimental
+  source:
+  - https://learn.microsoft.com/en-us/windows/win32/shell/recent-documents
+  artifact: mru_entry
+  description: RecentDocs entries for user documents
+  match:
+    kind: recentdocs
+    extension:
+    - docx
+    - xlsx
+    - pptx
+    - pdf
+    - txt
+    - jpg
+    - png
+    - csv
+    - mp4
+  benign_explanation: RecentDocs is the shell's document history; ordinary document types are its content.
+  confidence: 0.85
+  rationale: RecentDocs documents user file opens
+  reviewed_by: dfp team

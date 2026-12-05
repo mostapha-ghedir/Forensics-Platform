@@ -1,0 +1,15 @@
+id: disk.clear_before_exit
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: The timeline places a log-clear event shortly before the session's last activity — clearing
+    as the exit move, sequencing the cover-up.
+  status: draft
+attack:
+- technique: T1070.001
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

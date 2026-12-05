@@ -1,0 +1,10 @@
+description: lsass handle but no dump on disk
+artifacts:
+  handle:
+  - owner_pid: 4
+    handle_type: Process
+    target_name: \Device\HarddiskVolume3\Windows\System32\lsass.exe
+    granted_access: 2035711
+    source_ref: handle:4:2
+expect:
+  any_hits: false

@@ -1,0 +1,55 @@
+description: deletion burst in the journal
+artifacts:
+  usn_record:
+  - mft_ref: 100
+    parent_mft_ref: 5
+    usn: 10
+    timestamp: '2026-12-02T11:30:00Z'
+    reason: '0x00000200'
+    reason_names: FILE_DELETE|CLOSE
+    file_attributes: ARCHIVE
+    name: invoice.pdf.exe
+    volume_offset: 1048576
+    source_ref: usn:10@1048576
+  - mft_ref: 100
+    parent_mft_ref: 5
+    usn: 11
+    timestamp: '2026-12-02T11:30:20Z'
+    reason: '0x00000200'
+    reason_names: FILE_DELETE|CLOSE
+    file_attributes: ARCHIVE
+    name: mimikatz.exe
+    volume_offset: 1048576
+    source_ref: usn:11@1048576
+  - mft_ref: 100
+    parent_mft_ref: 5
+    usn: 12
+    timestamp: '2026-12-02T11:30:40Z'
+    reason: '0x00000200'
+    reason_names: FILE_DELETE|CLOSE
+    file_attributes: ARCHIVE
+    name: vssadmin.exe
+    volume_offset: 1048576
+    source_ref: usn:12@1048576
+  - mft_ref: 100
+    parent_mft_ref: 5
+    usn: 13
+    timestamp: '2026-12-02T11:30:55Z'
+    reason: '0x00000200'
+    reason_names: FILE_DELETE|CLOSE
+    file_attributes: ARCHIVE
+    name: lsass.dmp
+    volume_offset: 1048576
+    source_ref: usn:13@1048576
+  - mft_ref: 100
+    parent_mft_ref: 5
+    usn: 14
+    timestamp: '2026-12-02T11:31:10Z'
+    reason: '0x00000200'
+    reason_names: FILE_DELETE|CLOSE
+    file_attributes: ARCHIVE
+    name: sharp.exe
+    volume_offset: 1048576
+    source_ref: usn:14@1048576
+expect:
+  any_hits: true

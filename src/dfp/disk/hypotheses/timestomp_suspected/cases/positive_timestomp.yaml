@@ -1,0 +1,19 @@
+description: 'timestomped executable staged in Users Public (same file: mismatch +
+  staged)'
+artifacts:
+  file_record:
+  - path: \Users\Public\update.exe
+    name: update.exe
+    extension: exe
+    size: 51200
+    is_deleted: false
+    is_dir: false
+    meta_addr: 31
+    volume_offset: 1048576
+    si_crtime: '2020-01-01T00:00:00Z'
+    si_mtime: '2020-01-01T00:00:00Z'
+    fn_crtime: '2026-11-30T23:00:00Z'
+    fn_mtime: '2026-11-30T23:00:00Z'
+expect:
+  findings:
+  - disk.timestomp_suspected

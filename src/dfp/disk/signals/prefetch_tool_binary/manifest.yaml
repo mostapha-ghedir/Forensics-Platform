@@ -1,0 +1,29 @@
+id: disk.prefetch_tool_binary
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - prefetch_entry
+signal:
+  weight: 2.0
+  group: disk_execution
+  level: 1
+  confidence: 0.65
+  description: Prefetch proves a forensic/attack tool executable ran (by binary name, with run count and
+    times) — complements the existing path-based prefetch signal with a name-anchored one for tools staged
+    anywhere.
+  status: experimental
+  rationale: Prefetch is created only on execution; tool names are distinct evidence regardless of staging
+    location.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1003 https://attack.mitre.org/techniques/T1003/
+attack:
+- technique: T1003
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

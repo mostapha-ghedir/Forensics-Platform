@@ -1,0 +1,15 @@
+id: disk.persistence_installed
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Autostart persistence installed via a Run key pointing into a
+    user-writable directory, optionally combined with a newly installed
+    service: reboot-surviving foothold.
+  status: draft
+attack:
+  - {technique: T1547.001, attack_version: "20.0"}
+  - {technique: T1543.003, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_persistence.yaml]
+  negative: [cases/negative_benign_run.yaml]

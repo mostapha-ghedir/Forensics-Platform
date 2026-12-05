@@ -1,0 +1,23 @@
+title: Password spray tripped lockouts
+description: Failed logons across many accounts (required), optionally with the lockout event that stopped
+  the spray.
+prior: -1.0
+synergy: 1.0
+roles:
+  spray:
+    signal: disk.logon_failure_spray
+    required: true
+  lockout:
+    signal: disk.account_lockout_event
+    required: false
+relations:
+- kind: same_entity
+  roles:
+  - spray
+  - lockout
+benign_explanations:
+- Credential storms against published services look identical; the source addresses decide
+verify:
+- artifact: event_record
+  params: {}
+cold_start: true

@@ -1,0 +1,28 @@
+id: disk.powershell_logging_off
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - registry_value
+signal:
+  weight: 1.5
+  group: disk_defense_evasion
+  level: 1
+  confidence: 0.5
+  description: PowerShell script-block logging or module logging explicitly disabled in policy while transcripting
+    stays off — reduces the audit trail for the most abused interpreter.
+  status: experimental
+  rationale: Defense-in-depth deployments set these to 1; an explicit 0 (or disabled state) is a logging
+    weakening event.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1562.002 https://attack.mitre.org/techniques/T1562/002/
+attack:
+- technique: T1562.002
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

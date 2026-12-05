@@ -1,0 +1,10 @@
+description: volume unlocked via supplied FVEK
+artifacts:
+  bitlocker_state:
+  - partition_slot: 2
+    encrypted: false
+    signature: -FVE-FS-
+    protector: supplied_fvek
+    note: unlocked with fvek_hex (fusion handoff)
+expect:
+  any_hits: true

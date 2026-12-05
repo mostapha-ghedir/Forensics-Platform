@@ -1,0 +1,28 @@
+id: disk.carve_fragment_only
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - carve_hit
+signal:
+  weight: 1.0
+  group: disk_recovery_limits
+  level: 1
+  confidence: 0.4
+  description: Carved files whose recovery status is fragment/partial — honest recovery-limit markers
+    (partially overwritten, chain-cut).
+  status: experimental
+  rationale: Marking incomplete recovery explicitly prevents overclaiming; these rows bound what reconstruction
+    is possible.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1070.004 https://attack.mitre.org/techniques/T1070/004/
+attack:
+- technique: T1070.004
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

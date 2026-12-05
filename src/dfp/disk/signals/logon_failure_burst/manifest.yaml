@@ -1,0 +1,25 @@
+id: disk.logon_failure_burst
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [event_record]
+signal:
+  weight: 1.5
+  group: disk_credential_access
+  confidence: 0.55
+  description: >
+    Five or more failed logons (4625) within a 15-minute window: password
+    guessing / password spraying (also possible: a stuck service account,
+    which the baseline pack does not suppress - analysts must correlate).
+  status: experimental
+  rationale: >
+    T1110 describes brute-force attempts observable as 4625 bursts; the
+    window aggregate avoids single-failure noise.
+  references:
+    - "MITRE ATT&CK T1110 https://attack.mitre.org/techniques/T1110/"
+  weight_basis: expert_guess
+attack:
+  - {technique: T1110, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_burst.yaml]
+  negative: [cases/negative_single_failure.yaml]

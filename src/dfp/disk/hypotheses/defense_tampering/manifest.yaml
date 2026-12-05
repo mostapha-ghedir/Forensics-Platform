@@ -1,0 +1,14 @@
+id: disk.defense_tampering
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Windows Defender exclusions combined with a cleared Security log:
+    deliberate disabling of visibility before or during an intrusion.
+  status: draft
+attack:
+  - {technique: T1562.001, attack_version: "20.0"}
+  - {technique: T1070.001, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_tampering.yaml]
+  negative: [cases/negative_log_clear_only.yaml]

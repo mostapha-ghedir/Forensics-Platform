@@ -1,0 +1,405 @@
+description: positive case
+artifacts:
+  usn_record:
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:00:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f0.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:00:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f1.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:00:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f2.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:00:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f3.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:00:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f4.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:00:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f5.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:00:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f6.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:00:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f7.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:00:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f8.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:00:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f9.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:01:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f10.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:01:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f11.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:01:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f12.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:01:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f13.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:01:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f14.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:01:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f15.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:01:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f16.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:01:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f17.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:01:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f18.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:01:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f19.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:02:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f20.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:02:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f21.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:02:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f22.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:02:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f23.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:02:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f24.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:02:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f25.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:02:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f26.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:02:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f27.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:02:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f28.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:02:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f29.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:03:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f30.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:03:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f31.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:03:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f32.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:03:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f33.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:03:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f34.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:03:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f35.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:03:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f36.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:03:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f37.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:03:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f38.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:03:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f39.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:04:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f40.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:04:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f41.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:04:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f42.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:04:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f43.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:04:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f44.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:04:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f45.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:04:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f46.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:04:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f47.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:04:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f48.dat
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:04:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: f49.dat
+expect:
+  any_hits: true

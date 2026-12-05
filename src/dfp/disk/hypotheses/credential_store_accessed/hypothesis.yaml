@@ -1,0 +1,17 @@
+title: Credential stores read
+description: Object-access audits show reads of ntds.dit / SAM / SECURITY / lsass dumps — direct credential-material
+  collection, observed at the file level.
+prior: -1.5
+synergy: 1.0
+roles:
+  read:
+    signal: disk.sensitive_file_access_event
+    required: true
+relations: []
+benign_explanations:
+- Domain controllers' backup jobs read ntds.dit on schedule; the process in the event detail identifies
+  them
+verify:
+- artifact: event_record
+  params: {}
+cold_start: true

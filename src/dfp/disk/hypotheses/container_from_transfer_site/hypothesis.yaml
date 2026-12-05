@@ -1,0 +1,23 @@
+title: Container payload from a transfer site
+description: One download row is both a suspicious container/shortcut type and from a one-click transfer
+  service — the full delivery pattern in one URL.
+prior: -1.5
+synergy: 1.5
+roles:
+  container:
+    signal: disk.browser_script_host_download
+    required: true
+  channel:
+    signal: disk.browser_transfer_site_download
+    required: true
+relations:
+- kind: same_entity
+  roles:
+  - container
+  - channel
+benign_explanations:
+- Users share ISOs via transfer services legitimately
+verify:
+- artifact: browser_history
+  params: {}
+cold_start: true

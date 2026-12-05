@@ -1,0 +1,27 @@
+id: fusion.handle_deleted_file
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - handle
+  - file_record
+signal:
+  weight: 1.5
+  group: fusion_divergence
+  confidence: 0.6
+  description: 'A live process holds an open handle to a file that the disk listing shows as deleted:
+    in-memory activity pointing at anti-forensic deletion on disk.'
+  status: experimental
+  rationale: Handles from the memory image resolve to native device paths; matching them against deleted
+    file records connects the running process to the removed file (T1070.004).
+  references:
+  - MITRE ATT&CK T1070.004 https://attack.mitre.org/techniques/T1070/004/
+  weight_basis: expert_guess
+attack:
+- technique: T1070.004
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_case.yaml
+  negative:
+  - cases/negative_case.yaml

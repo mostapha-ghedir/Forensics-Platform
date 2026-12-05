@@ -1,0 +1,11 @@
+description: negative case
+artifacts:
+  search_entry:
+  - source_path: \ProgramData\Microsoft\Search\Data\Applications\Windows\Windows.edb
+    table_name: SystemIndex_0A
+    url: file:///C:/Users/alice/doc.txt
+    path: C:\Users\alice\doc.txt
+    work_id: 10
+    crawl_time: '2026-11-01T09:00:00Z'
+expect:
+  any_hits: false

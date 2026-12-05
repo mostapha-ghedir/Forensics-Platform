@@ -1,0 +1,17 @@
+id: disk.obfuscated_task
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: A scheduled task action invokes encoded PowerShell or a download cradle — persistence launching
+    hidden content on a schedule.
+  status: draft
+attack:
+- technique: T1053.005
+  attack_version: '20.0'
+- technique: T1027
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

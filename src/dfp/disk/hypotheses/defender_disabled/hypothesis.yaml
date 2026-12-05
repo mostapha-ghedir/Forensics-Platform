@@ -1,0 +1,16 @@
+title: Defender real-time protection disabled
+description: Defender's real-time or behavior monitoring was switched off through the registry — the prerequisite
+  for everything that follows.
+prior: -1.5
+synergy: 1.0
+roles:
+  rtp:
+    signal: disk.defender_rtp_disabled
+    required: true
+relations: []
+benign_explanations:
+- Enterprise images occasionally set these centrally; a tamper-protection alert should corroborate
+verify:
+- artifact: registry_value
+  params: {}
+cold_start: true

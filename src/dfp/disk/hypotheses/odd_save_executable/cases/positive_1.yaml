@@ -1,0 +1,16 @@
+description: Executable downloaded outside Downloads (positive)
+artifacts:
+  browser_history:
+  - browser: chrome
+    profile: Default
+    source_path: \Users\alice\AppData\Local\chrome\User Data\Default\History
+    entry_kind: download
+    url: http://x/p.exe
+    title: t
+    visit_time: null
+    target_path: C:\Users\alice\AppData\Local\Temp\p.exe
+    danger_type: null
+    search_term: null
+expect:
+  findings:
+  - disk.odd_save_executable

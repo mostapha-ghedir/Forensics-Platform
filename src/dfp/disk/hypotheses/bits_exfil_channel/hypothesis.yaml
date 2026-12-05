@@ -1,0 +1,16 @@
+title: BITS used to move data out
+description: A BITS job whose local file is an archive sent to a remote destination — the exfiltration
+  mirror of payload delivery.
+prior: -1.5
+synergy: 1.0
+roles:
+  bits:
+    signal: disk.bits_exfil_upload
+    required: true
+relations: []
+benign_explanations:
+- Backup software legitimately uploads archives; destination and job owner decide
+verify:
+- artifact: bits_job
+  params: {}
+cold_start: true

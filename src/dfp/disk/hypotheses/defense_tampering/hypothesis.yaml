@@ -1,0 +1,25 @@
+title: Defender exclusion added (defense tampering)
+description: 'Windows Defender exclusion path present: classic pre-deployment defensive tampering.'
+prior: -0.5
+synergy: 1.0
+roles:
+  exclusion:
+    signal: disk.defender_exclusion
+    required: true
+  snapshot_diverged:
+    signal: disk.snapshot_divergence
+    required: false
+relations:
+- kind: same_entity
+  roles:
+  - exclusion
+  - snapshot_diverged
+benign_explanations: []
+verify:
+- artifact: registry_value
+  params: {}
+- artifact: event_record
+  params: {}
+- artifact: vss_snapshot
+  params: {}
+cold_start: true

@@ -1,0 +1,29 @@
+id: disk.userassist_tool
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [registry_value]
+signal:
+  weight: 1.5
+  group: disk_execution
+  confidence: 0.6
+  baseline_artifact: registry_value
+  description: >
+    UserAssist record shows the user launched known forensic/attack tooling (mimikatz,
+    rclone, SharpHound, ...): shell-level execution evidence with run counts and times.
+  status: experimental
+  rationale: >
+    UserAssist Count values decode to the launched application name with run count and
+    last execution time; attack tooling names here are direct execution evidence
+    (T1003/T1567.002 tooling).
+  references:
+    - "MITRE ATT&CK T1003 https://attack.mitre.org/techniques/T1003/"
+    - "MITRE ATT&CK T1567.002 https://attack.mitre.org/techniques/T1567/002/"
+    - "UserAssist https://forensics.wiki/userassist/"
+  weight_basis: expert_guess
+attack:
+  - {technique: T1003, attack_version: "20.0"}
+  - {technique: T1567.002, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_case.yaml]
+  negative: [cases/negative_case.yaml]

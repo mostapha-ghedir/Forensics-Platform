@@ -1,0 +1,14 @@
+id: disk.timestomp_suspected
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    $STANDARD_INFORMATION and $FILE_NAME creation times disagree by days
+    on the same file, optionally on a staged executable: timestamps were
+    manipulated to hide the file's real age.
+  status: draft
+attack:
+  - {technique: T1099, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_timestomp.yaml]
+  negative: [cases/negative_no_mismatch.yaml]

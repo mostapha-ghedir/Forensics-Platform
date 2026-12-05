@@ -1,0 +1,30 @@
+id: disk.wmi_active_script
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - wmi_subscription
+signal:
+  weight: 3.0
+  group: disk_wmi
+  level: 1
+  confidence: 0.85
+  description: An ActiveScriptEventConsumer (VBScript/JScript) WMI consumer with inline ScriptText — arbitrary
+    interpreted code with no on-disk binary at all (fileless persistence).
+  status: experimental
+  rationale: Script consumers execute text stored inside the repository itself; there is no binary to
+    hash, which is exactly why they are chosen.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1546.003 https://attack.mitre.org/techniques/T1546/003/
+attack:
+- technique: T1546.003
+  attack_version: '20.0'
+- technique: T1059.007
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

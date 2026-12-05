@@ -1,0 +1,14 @@
+description: clean system files only
+artifacts:
+  file_record:
+  - path: \Windows\System32\svchost.exe
+    name: svchost.exe
+    extension: exe
+    size: 40960
+    is_deleted: false
+    is_dir: false
+    mtime: '2025-06-01T09:00:00Z'
+    meta_addr: 53
+    volume_offset: 1048576
+expect:
+  findings: []

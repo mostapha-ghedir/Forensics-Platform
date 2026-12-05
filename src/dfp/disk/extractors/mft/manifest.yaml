@@ -1,0 +1,10 @@
+id: disk.mft
+kind: extractor
+version: 0.3.0
+entrypoint: dfp.disk.extractors.mft:DiskMft
+tier: deep
+applies_to: [disk]
+provides:
+  artifacts: [file_record,carve_hit,ntfs_log_record,ntfs_security]
+requires:
+  artifacts: [file_record]

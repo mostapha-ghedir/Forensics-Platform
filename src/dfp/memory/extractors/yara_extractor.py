@@ -72,9 +72,7 @@ class YaraExtractor:
                 with open(index_file) as f:
                     index = yaml.safe_load(f)
                 rule_files = [
-                    str(path / r["file"])
-                    for r in index.get("rules", [])
-                    if r.get("enabled", True)
+                    str(path / r["file"]) for r in index.get("rules", []) if r.get("enabled", True)
                 ]
             else:
                 rule_files = [str(f) for f in path.glob("*.yar")]

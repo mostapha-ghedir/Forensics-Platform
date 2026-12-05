@@ -1,0 +1,28 @@
+id: disk.ads_zone_identifier
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - file_record
+signal:
+  weight: 1.5
+  group: disk_initial_access
+  level: 1
+  confidence: 0.6
+  description: A Zone.Identifier alternate data stream on a file — the mark-of-the-web proves the file
+    arrived from the internet (browser/mail) rather than being locally created.
+  status: experimental
+  rationale: MOTW survives the file's life; it separates delivered files from locally generated ones for
+    any path.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1204.002 https://attack.mitre.org/techniques/T1204/002/
+attack:
+- technique: T1204.002
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

@@ -1,0 +1,18 @@
+description: positive case
+artifacts:
+  file_record:
+  - path: \Users\alice\loot.zip
+    name: loot.zip
+    extension: zip
+    size: 314572800
+    is_dir: false
+    is_deleted: false
+    meta_addr: 100
+    volume_offset: 1048576
+    ads_name: null
+    mtime: '2026-12-01T09:00:00Z'
+    crtime: '2026-12-01T09:00:00Z'
+    si_crtime: '2026-12-01T09:00:00Z'
+    si_mtime: '2026-12-01T09:00:00Z'
+expect:
+  any_hits: true

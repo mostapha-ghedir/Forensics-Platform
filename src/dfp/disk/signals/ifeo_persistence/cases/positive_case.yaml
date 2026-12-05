@@ -1,0 +1,11 @@
+description: sethc.exe debugger hijack
+artifacts:
+  registry_value:
+  - hive: SOFTWARE
+    key_path: \SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\sethc.exe
+    value_name: Debugger
+    value_type: REG_SZ
+    value_data: C:\Users\Public\update.exe
+    last_write: '2026-11-30T23:30:00Z'
+expect:
+  any_hits: true

@@ -1,0 +1,27 @@
+id: disk.defender_exclusion
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [registry_value]
+signal:
+  weight: 2.0
+  group: disk_defense_evasion
+  baseline_artifact: registry_value
+  confidence: 0.7
+  description: >
+    Windows Defender exclusion path added: classic pre-ransomware /
+    pre-malware defensive tampering. The Exclusions key should be empty on
+    a default system.
+  status: experimental
+  rationale: >
+    Adding Defender exclusions (T1562.001) is a documented pre-curser of
+    ransomware deployment; the key is absent/empty on clean installs.
+  references:
+    - "MITRE ATT&CK T1562.001 https://attack.mitre.org/techniques/T1562/001/"
+    - "https://learn.microsoft.com/en-us/defender-endpoint/configure-exclusions (exclusion key location)"
+  weight_basis: expert_guess
+attack:
+  - {technique: T1562.001, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_exclusion.yaml]
+  negative: [cases/negative_run_key_only.yaml]

@@ -1,0 +1,27 @@
+id: disk.timeline_logoff_after_clear
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - timeline_event
+signal:
+  weight: 2.0
+  group: disk_anti_forensics
+  level: 1
+  confidence: 0.6
+  description: 'Correlation: a log-clear event (1102/104) shortly before the session ends (logoff 4634
+    or last activity) — clearing then leaving, the classic cover-up exit.'
+  status: experimental
+  rationale: Clearing as the LAST act of a session is sequencing evidence the single cleared event cannot
+    show.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1070.001 https://attack.mitre.org/techniques/T1070/001/
+attack:
+- technique: T1070.001
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

@@ -1,0 +1,11 @@
+description: negative case
+artifacts:
+  reparse_point:
+  - volume_offset: 1048576
+    mft_ref: 50
+    path: \Users\alice\docs
+    tag: '0xa0000003'
+    tag_name: MOUNT_POINT
+    target_path: \??\C:\Users\alice\docs2
+expect:
+  any_hits: false

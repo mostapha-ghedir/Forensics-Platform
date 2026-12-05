@@ -1,0 +1,10 @@
+description: positive case
+artifacts:
+  recycle_item:
+  - original_path: C:\Users\alice\tool.exe
+    file_size: 1000000
+    deleted_time: '2026-12-01T11:00:00Z'
+    version: 2
+    source_path: \$Recycle.Bin\S-1-5-21-1-2-3-1001\$I123
+expect:
+  any_hits: true

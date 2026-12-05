@@ -1,0 +1,15 @@
+id: disk.beacon_from_unknown_program
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: Firewall rows show a drop burst to one endpoint attributed to a user-path program — retrying
+    beacon from staged tooling, denied and still trying.
+  status: draft
+attack:
+- technique: T1071
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

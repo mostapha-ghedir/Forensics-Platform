@@ -1,0 +1,21 @@
+description: every running binary exists on disk
+artifacts:
+  process:
+  - pid: 1234
+    ppid: 500
+    name: payload.exe
+    create_time: '2026-12-01T10:30:00Z'
+    eprocess_addr: 8192
+    image_path: C:\Users\user\AppData\Local\Temp\payload.exe
+  file_record:
+  - path: \Users\user\AppData\Local\Temp\payload.exe
+    name: payload.exe
+    extension: exe
+    size: 51200
+    is_deleted: false
+    is_dir: false
+    mtime: '2026-12-01T10:30:00Z'
+    meta_addr: 149
+    volume_offset: 1048576
+expect:
+  pids: []

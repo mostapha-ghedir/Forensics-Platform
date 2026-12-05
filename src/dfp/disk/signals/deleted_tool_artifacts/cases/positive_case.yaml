@@ -1,0 +1,14 @@
+description: deleted rclone.exe entry
+artifacts:
+  file_record:
+  - path: \ProgramData\svc\rclone.exe
+    name: rclone.exe
+    extension: exe
+    size: 8192
+    is_deleted: true
+    is_dir: false
+    meta_addr: 8214
+    volume_offset: 1048576
+    mtime: '2026-12-02T11:29:00Z'
+expect:
+  any_hits: true

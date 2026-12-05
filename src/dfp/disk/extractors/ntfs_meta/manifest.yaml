@@ -1,0 +1,13 @@
+id: disk.ntfs_meta
+kind: extractor
+version: 0.1.0
+entrypoint: dfp.disk.extractors.ntfs_meta:DiskNtfsMeta
+tier: deep
+applies_to: [disk]
+provides:
+  artifacts:
+  - reparse_point
+  - ntfs_object_id
+requires:
+  artifacts:
+  - file_record

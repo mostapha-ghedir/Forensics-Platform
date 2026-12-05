@@ -1,0 +1,18 @@
+title: Archive staged then removable media attached
+description: The timeline shows archive writes followed by removable-device activity — data staged onto
+  USB media (exfiltration to removable storage).
+prior: -1.0
+synergy: 1.0
+roles:
+  chain:
+    signal: disk.timeline_usb_then_archive
+    required: true
+relations: []
+benign_explanations:
+- Users legitimately copy archives to backup USB drives; the archive name/scope and device serial decide
+verify:
+- artifact: timeline_event
+  params: {}
+- artifact: device_mount
+  params: {}
+cold_start: true

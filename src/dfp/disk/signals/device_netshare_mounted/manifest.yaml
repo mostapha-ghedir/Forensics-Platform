@@ -1,0 +1,28 @@
+id: disk.device_netshare_mounted
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - device_mount
+signal:
+  weight: 1.5
+  group: disk_lateral
+  level: 1
+  confidence: 0.55
+  description: Per-user MountPoints2 rows for network shares (##server#share) — SMB destinations the shell
+    actually navigated, per user.
+  status: experimental
+  rationale: Share mounts are the interactive half of SMB lateral movement; the row carries the share
+    path and the owning hive.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1021.002 https://attack.mitre.org/techniques/T1021/002/
+attack:
+- technique: T1021.002
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

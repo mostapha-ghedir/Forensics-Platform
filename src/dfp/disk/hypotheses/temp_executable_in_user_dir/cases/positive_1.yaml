@@ -1,0 +1,19 @@
+description: Executable staged in Temp within the profile (positive)
+artifacts:
+  file_record:
+  - path: \Users\alice\AppData\Local\Temp\tool.exe
+    name: tool.exe
+    extension: exe
+    size: 200000
+    is_dir: false
+    is_deleted: false
+    meta_addr: 100
+    volume_offset: 1048576
+    ads_name: null
+    mtime: '2026-12-01T09:00:00Z'
+    crtime: '2026-12-01T09:00:00Z'
+    si_crtime: '2026-12-01T09:00:00Z'
+    si_mtime: '2026-12-01T09:00:00Z'
+expect:
+  findings:
+  - disk.temp_executable_in_user_dir

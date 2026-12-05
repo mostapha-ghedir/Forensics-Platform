@@ -1,0 +1,20 @@
+id: fusion.anti_forensics_execution
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: 'A running process''s binary was deleted after the process started (USN journal) and the
+    binary is deleted on the disk listing: live execution with concurrent anti-forensic removal.'
+  status: experimental
+  rationale: 'A running process''s binary was deleted after the process started (USN journal) and the
+    binary is deleted on the disk listing: live execution with concurrent anti-forensic removal.'
+  references:
+  - MITRE ATT&CK T1070.004 https://attack.mitre.org/techniques/T1070/004/
+  weight_basis: expert_guess
+attack:
+- technique: T1070.004
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_case.yaml
+  negative:
+  - cases/negative_case.yaml

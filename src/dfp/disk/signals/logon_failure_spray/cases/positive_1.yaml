@@ -1,0 +1,45 @@
+description: positive case
+artifacts:
+  event_record:
+  - channel: Security
+    provider: Microsoft-Windows-Security-Auditing
+    record_id: 1
+    event_id: 4625
+    time: '2026-12-01T12:00:10Z'
+    computer: WIN10
+    level: 0
+    detail: '{"TargetUserName": "user1", "LogonType": "3"}'
+  - channel: Security
+    provider: Microsoft-Windows-Security-Auditing
+    record_id: 2
+    event_id: 4625
+    time: '2026-12-01T12:00:20Z'
+    computer: WIN10
+    level: 0
+    detail: '{"TargetUserName": "user2", "LogonType": "3"}'
+  - channel: Security
+    provider: Microsoft-Windows-Security-Auditing
+    record_id: 3
+    event_id: 4625
+    time: '2026-12-01T12:00:30Z'
+    computer: WIN10
+    level: 0
+    detail: '{"TargetUserName": "user3", "LogonType": "3"}'
+  - channel: Security
+    provider: Microsoft-Windows-Security-Auditing
+    record_id: 4
+    event_id: 4625
+    time: '2026-12-01T12:00:40Z'
+    computer: WIN10
+    level: 0
+    detail: '{"TargetUserName": "user4", "LogonType": "3"}'
+  - channel: Security
+    provider: Microsoft-Windows-Security-Auditing
+    record_id: 5
+    event_id: 4625
+    time: '2026-12-01T12:00:50Z'
+    computer: WIN10
+    level: 0
+    detail: '{"TargetUserName": "user5", "LogonType": "3"}'
+expect:
+  any_hits: true

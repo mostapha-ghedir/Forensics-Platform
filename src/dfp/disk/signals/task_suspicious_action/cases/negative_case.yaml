@@ -1,0 +1,13 @@
+description: stock Windows maintenance task
+artifacts:
+  task_entry:
+  - name: \Windows\System32\Tasks\Microsoft\Windows\ChkDSK\Proxy
+    source_path: \Windows\System32\Tasks\Microsoft\Windows\ChkDSK\Proxy
+    action_type: exec
+    command: '%windir%\system32\chkdsk.exe'
+    arguments: null
+    author: Author
+    run_level: LeastPrivilege
+    source_ref: task:\Windows\System32\Tasks\Microsoft\Windows\ChkDSK\Proxy
+expect:
+  any_hits: false

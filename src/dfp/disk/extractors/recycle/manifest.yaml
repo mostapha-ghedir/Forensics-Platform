@@ -1,0 +1,10 @@
+id: disk.recycle
+kind: extractor
+version: 0.1.0
+entrypoint: dfp.disk.extractors.recycle:DiskRecycle
+tier: deep
+applies_to: [disk]
+provides:
+  artifacts: [recycle_item]
+requires:
+  artifacts: [file_record]

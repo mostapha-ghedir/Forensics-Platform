@@ -1,0 +1,15 @@
+id: disk.executed_then_deleted_chain
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: The timeline reconstructs a program_run followed by deletion evidence of the same name
+    — the anti-forensic half of the run-and-delete chain.
+  status: draft
+attack:
+- technique: T1070.004
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

@@ -1,0 +1,15 @@
+id: fusion.running_deleted_binary
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Fusion finding: at least one process from the memory image runs a
+    binary that the disk shows as deleted (or absent) - execution
+    followed by anti-forensic cleanup. This cross-evidence asymmetry is
+    invisible to memory-only and disk-only tools.
+  status: draft
+attack:
+  - {technique: T1070.004, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_fusion.yaml]
+  negative: [cases/negative_clean.yaml]

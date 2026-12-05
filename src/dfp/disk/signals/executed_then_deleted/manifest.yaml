@@ -1,0 +1,30 @@
+id: disk.executed_then_deleted
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [prefetch_entry, usn_record]
+signal:
+  weight: 2.5
+  group: disk_anti_forensics
+  confidence: 0.7
+  description: >
+    An executable with PREFETCH evidence (Windows recorded that it ran,
+    with run count and times) whose name also appears in USN FILE_DELETE
+    records — the program ran and was then removed. Prefetch only exists
+    for executed binaries, so the pair is real execution + removal
+    evidence, the classic run-and-delete pattern of droppers and tools.
+    Benign explanations exist (installers/self-updaters deleting old
+    versions — the same name would reappear in newer prefetch entries).
+  status: experimental
+  rationale: >
+    Prefetch is created only on execution; USN FILE_DELETE survives the
+    deletion. Cross-artifact correlation: neither artifact alone says
+    "executed then deleted".
+  weight_basis: expert_guess
+  references:
+    - "MITRE ATT&CK T1070.004 https://attack.mitre.org/techniques/T1070/004/"
+attack:
+  - {technique: T1070.004, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_deleted_tool.yaml]
+  negative: [cases/negative_live_binary.yaml]

@@ -1,0 +1,28 @@
+id: disk.fw_lateral_scan
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - fw_event
+signal:
+  weight: 2.0
+  group: disk_lateral
+  level: 1
+  confidence: 0.6
+  description: 'Outbound connections to many distinct remote ports/hosts (scanning: >= 15 distinct ports
+    in 5 minutes) — internal discovery from this host.'
+  status: experimental
+  rationale: Connection spread to many ports is the scan signature; the log carries the local program
+    that did it.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1046 https://attack.mitre.org/techniques/T1046/
+attack:
+- technique: T1046
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

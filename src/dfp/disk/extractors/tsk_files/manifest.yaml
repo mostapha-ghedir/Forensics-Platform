@@ -1,0 +1,10 @@
+id: disk.tsk_files
+kind: extractor
+version: 0.1.0
+entrypoint: dfp.disk.extractors.tsk_files:TskFiles
+tier: triage
+applies_to: [disk]
+provides:
+  artifacts: [file_record]
+requires:
+  artifacts: [disk_volume]

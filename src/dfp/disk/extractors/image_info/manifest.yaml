@@ -1,0 +1,8 @@
+id: disk.image_info
+kind: extractor
+version: 0.1.0
+entrypoint: dfp.disk.extractors.image_info:DiskImageInfo
+tier: triage
+applies_to: [disk]
+provides:
+  artifacts: [disk_partition, disk_volume, bitlocker_state]

@@ -1,8 +1,16 @@
 """Entity/relation graph, derived from artifacts (rebuildable; never the source of truth).
 
-Nodes: processes, remote endpoints. Edges: parent_of, connected_to, handle_to.
-A process's parent is the latest process with that PID created at or before the child, which
-guards against PID reuse.
+Nodes: processes, remote endpoints, files (disk side). Edges: parent_of,
+connected_to, handle_to, executed_from, read, wrote. A process's parent is the
+latest process with that PID created at or before the child, which guards
+against PID reuse.
+
+The memory+disk fusion edges (ADR-0036, disk-pack plan F.0/F.4):
+  * executed_from: a process's image matches a file on disk (normalization
+    drops drive letters and \\Device\\HarddiskVolumeN prefixes);
+  * read / wrote: a process holds a file handle whose granted access admits
+    FILE_READ_DATA (0x1) or FILE_WRITE_DATA (0x2)/GENERIC_WRITE — direction
+    says what the open handle allowed, not what was actually done.
 """
 
 from __future__ import annotations
@@ -12,6 +20,7 @@ from dataclasses import dataclass
 import duckdb
 import pyarrow as pa
 
+from dfp.core.schema import ARTIFACT_SCHEMAS
 from dfp.core.store import Catalog
 
 _NODES = """
@@ -22,6 +31,10 @@ UNION ALL
 SELECT DISTINCT 'ep:' || remote_addr || ':' || CAST(remote_port AS VARCHAR), 'endpoint',
        remote_addr || ':' || CAST(remote_port AS VARCHAR), NULL
 FROM connection WHERE remote_addr IS NOT NULL AND remote_port IS NOT NULL
+UNION ALL
+SELECT DISTINCT entity_id, 'file', path,
+       json_object('size', size, 'is_deleted', is_deleted) AS props
+FROM file_record WHERE path IS NOT NULL
 """
 
 _EDGES = """
@@ -39,6 +52,29 @@ UNION ALL
 SELECT h.owner_entity_id, t.entity_id, 'handle_to', h.source_ref
 FROM handle h JOIN process t ON t.pid = h.target_pid
 WHERE h.owner_entity_id IS NOT NULL AND h.handle_type = 'Process'
+UNION ALL
+SELECT p.entity_id AS src, f.entity_id AS dst, 'executed_from' AS kind,
+       'exec:' || p.entity_id AS source_ref
+FROM process p JOIN file_record f
+  ON lower(f.path) = lower(
+        CASE WHEN p.image_path LIKE '_:%' THEN substring(p.image_path, 3)
+             ELSE p.image_path END)
+WHERE p.image_path IS NOT NULL AND p.image_path <> ''
+UNION ALL
+SELECT h.owner_entity_id AS src, f.entity_id AS dst, 'read' AS kind, h.source_ref
+FROM handle h JOIN file_record f
+  ON f.path IS NOT NULL
+ AND contains(lower(h.target_name), lower(f.path))
+WHERE h.owner_entity_id IS NOT NULL AND h.handle_type = 'File'
+  AND h.granted_access IS NOT NULL AND h.granted_access & 1 <> 0
+UNION ALL
+SELECT h.owner_entity_id AS src, f.entity_id AS dst, 'wrote' AS kind, h.source_ref
+FROM handle h JOIN file_record f
+  ON f.path IS NOT NULL
+ AND contains(lower(h.target_name), lower(f.path))
+WHERE h.owner_entity_id IS NOT NULL AND h.handle_type = 'File'
+  AND h.granted_access IS NOT NULL
+  AND (h.granted_access & 2 <> 0 OR h.granted_access & 1073741824 <> 0)
 """
 
 
@@ -49,9 +85,15 @@ class GraphTables:
 
 
 def build_graph_tables(tables: dict[str, pa.Table]) -> GraphTables:
+    """Build the graph from whatever artifact tables are present; missing
+    kinds contribute nothing (the caller's dict usually carries every
+    canonical empty table already)."""
     con = duckdb.connect()
-    for name in ("process", "connection", "handle"):
-        con.register(name, tables[name])
+    for name in ("process", "connection", "handle", "file_record"):
+        table = tables.get(name)
+        if table is None:
+            table = pa.Table.from_pylist([], schema=ARTIFACT_SCHEMAS[name]())
+        con.register(name, table)
     return GraphTables(
         nodes=con.sql(_NODES).to_arrow_table(), edges=con.sql(_EDGES).to_arrow_table()
     )

@@ -1,0 +1,28 @@
+id: disk.lsa_runasppl_off
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - registry_value
+signal:
+  weight: 1.5
+  group: disk_defense_evasion
+  level: 1
+  confidence: 0.6
+  description: RunAsPPL (LSASS protected-process mode) explicitly off — removing the barrier against credential
+    dumping from user-mode tools.
+  status: experimental
+  rationale: On a hardened host the value is 1 or absent-with-default-on; an explicit 0 is a configuration
+    weakening that precedes credential access.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1562.001 https://attack.mitre.org/techniques/T1562/001/
+attack:
+- technique: T1562.001
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

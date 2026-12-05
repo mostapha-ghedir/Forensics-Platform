@@ -1,0 +1,23 @@
+title: Executable downloaded outside Downloads
+description: One download row is an executable type AND saved outside the Downloads folder — deliberate
+  placement of runnable content.
+prior: -1.5
+synergy: 1.5
+roles:
+  exe:
+    signal: disk.browser_download_executable
+    required: true
+  place:
+    signal: disk.browser_download_outside_downloads
+    required: true
+relations:
+- kind: same_entity
+  roles:
+  - exe
+  - place
+benign_explanations:
+- Savvy users redirect installs; the source domain and danger_type decide
+verify:
+- artifact: browser_history
+  params: {}
+cold_start: true

@@ -1,0 +1,16 @@
+title: PowerShell logging disabled
+description: Script-block or module logging explicitly disabled while attackers favor the interpreter
+  — shrinking the audit trail where it matters most.
+prior: -0.5
+synergy: 1.0
+roles:
+  pslog:
+    signal: disk.powershell_logging_off
+    required: true
+relations: []
+benign_explanations:
+- Some hardened hosts disable transcripts by policy; script-block logging off is unusual
+verify:
+- artifact: registry_value
+  params: {}
+cold_start: true

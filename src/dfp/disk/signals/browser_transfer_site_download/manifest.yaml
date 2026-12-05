@@ -1,0 +1,28 @@
+id: disk.browser_transfer_site_download
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - browser_history
+signal:
+  weight: 2.0
+  group: disk_initial_access
+  level: 1
+  confidence: 0.6
+  description: Downloads from one-click file-transfer/paste services (transfer.sh style, anonfiles, gofile,
+    paste sites) — the delivery channel of choice for staged payloads.
+  status: experimental
+  rationale: 'Channel reputation rather than content: these hosts serve short- lived files, so the download
+    row itself is the evidence.'
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1105 https://attack.mitre.org/techniques/T1105/
+attack:
+- technique: T1105
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

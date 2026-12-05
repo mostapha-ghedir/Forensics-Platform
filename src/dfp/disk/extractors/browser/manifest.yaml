@@ -1,0 +1,10 @@
+id: disk.browser
+kind: extractor
+version: 0.1.0
+entrypoint: dfp.disk.extractors.browser:DiskBrowser
+tier: deep
+applies_to: [disk]
+provides:
+  artifacts: [browser_history]
+requires:
+  artifacts: [file_record]

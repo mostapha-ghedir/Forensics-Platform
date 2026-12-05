@@ -1,0 +1,13 @@
+description: task launching a user-writable payload
+artifacts:
+  task_entry:
+  - name: \Windows\System32\Tasks\Microsoft\Windows\Wininet\UpdTask
+    source_path: \Windows\System32\Tasks\Microsoft\Windows\Wininet\UpdTask
+    action_type: exec
+    command: C:\Users\Public\update.exe
+    arguments: /keep
+    author: Author
+    run_level: HighestAvailable
+    source_ref: task:\Windows\System32\Tasks\Microsoft\Windows\Wininet\UpdTask
+expect:
+  any_hits: true

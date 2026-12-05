@@ -1,0 +1,21 @@
+description: positive case
+artifacts:
+  event_record:
+  - channel: Security
+    provider: Microsoft-Windows-Security-Auditing
+    record_id: 1
+    event_id: 4720
+    time: '2026-12-01T10:00:00Z'
+    computer: WIN10
+    level: 0
+    detail: '{"TargetUserName": "svc_back"}'
+  - channel: Security
+    provider: Microsoft-Windows-Security-Auditing
+    record_id: 2
+    event_id: 4624
+    time: '2026-12-01T10:30:00Z'
+    computer: WIN10
+    level: 0
+    detail: '{"TargetUserName": "svc_back"}'
+expect:
+  any_hits: true

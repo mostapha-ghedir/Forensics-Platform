@@ -1,0 +1,28 @@
+id: disk.ads_executable_stream
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - file_record
+signal:
+  weight: 2.0
+  group: disk_masquerading
+  level: 1
+  confidence: 0.6
+  description: An alternate data stream whose name carries an executable-type extension — executable content
+    hidden inside an innocuous host file.
+  status: experimental
+  rationale: ADS-named .exe/.dll/.ps1 streams are hidden payloads (or their staging); host-file type says
+    nothing about stream content.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1564.004 https://attack.mitre.org/techniques/T1564/004/
+attack:
+- technique: T1564.004
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

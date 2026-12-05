@@ -1,0 +1,28 @@
+id: disk.com_hijack_user_inproc
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - registry_value
+signal:
+  weight: 2.5
+  group: disk_persistence
+  level: 1
+  confidence: 0.7
+  description: A HKCU CLSID InprocServer32 value (COM object hijack shape) whose server DLL lives in a
+    user-writable path — the per-user COM persistence pattern.
+  status: experimental
+  rationale: HKLM COM registrations live under system paths; HKCU InprocServer32 with user-path DLLs replaces
+    a machine COM object for the user.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1546.002 https://attack.mitre.org/techniques/T1546/002/
+attack:
+- technique: T1546.002
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

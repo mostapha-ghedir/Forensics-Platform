@@ -1,0 +1,23 @@
+description: process running a live binary
+artifacts:
+  process:
+  - pid: 1234
+    ppid: 500
+    name: svchost.exe
+    create_time: '2026-12-01T10:30:00Z'
+    eprocess_addr: 8192
+    image_path: C:\Windows\System32\svchost.exe
+  file_record:
+  - path: \Windows\System32\svchost.exe
+    name: svchost.exe
+    extension: exe
+    size: 1024
+    is_dir: false
+    is_deleted: false
+    meta_addr: null
+    volume_offset: 1048576
+    ads_name: null
+    mtime: null
+    source_ref: file:\Windows\System32\svchost.exe
+expect:
+  findings: []

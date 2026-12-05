@@ -1,0 +1,27 @@
+id: disk.cred_dump_artifact
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - file_record
+signal:
+  weight: 2.0
+  group: disk_credential_access
+  confidence: 0.7
+  baseline_artifact: file_record
+  description: 'A credential dump artifact on disk: lsass dumps, SAM/SYSTEM copies or ntds.dit outside
+    their live hive locations.'
+  status: experimental
+  rationale: Dumping tools (mimikatz-class) write lsass*.dmp or hive copies into user-writable paths;
+    the live hives under System32\config are excluded as normal.
+  references:
+  - MITRE ATT&CK T1003 https://attack.mitre.org/techniques/T1003/
+  weight_basis: expert_guess
+attack:
+- technique: T1003.001
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_case.yaml
+  negative:
+  - cases/negative_case.yaml

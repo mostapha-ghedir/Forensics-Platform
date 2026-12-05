@@ -1,0 +1,16 @@
+title: HKCU COM server hijack
+description: A per-user CLSID InprocServer32 value points at a user-writable DLL — COM persistence that
+  replaces a machine object for that user.
+prior: -1.5
+synergy: 1.0
+roles:
+  com:
+    signal: disk.com_hijack_user_inproc
+    required: true
+relations: []
+benign_explanations:
+- Per-user COM registrations exist for shell extensions; the replaced CLSID and DLL signature say which
+verify:
+- artifact: registry_value
+  params: {}
+cold_start: true

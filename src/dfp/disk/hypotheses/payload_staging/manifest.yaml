@@ -1,0 +1,15 @@
+id: disk.payload_staging
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: >
+    Executables staged in user-writable directories, with masqueraded
+    names and/or known-bad content hashes: an attacker is staging payloads
+    on this system.
+  status: draft
+attack:
+  - {technique: T1105, attack_version: "20.0"}
+  - {technique: T1036, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_staging.yaml]
+  negative: [cases/negative_clean.yaml]

@@ -1,0 +1,12 @@
+description: HKCU COM server hijack (positive)
+artifacts:
+  registry_value:
+  - hive: NTUSER.DAT
+    key_path: \Software\Classes\CLSID\{00000000-1111-2222-3333-444444444444}\InprocServer32
+    value_name: (Default)
+    value_type: REG_SZ
+    value_data: C:\Users\alice\pwn.dll
+    last_write: '2026-11-20T10:00:00Z'
+expect:
+  findings:
+  - disk.com_hijack

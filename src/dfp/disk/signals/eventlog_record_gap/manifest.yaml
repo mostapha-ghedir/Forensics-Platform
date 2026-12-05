@@ -1,0 +1,30 @@
+id: disk.eventlog_record_gap
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [event_record]
+signal:
+  weight: 1.0
+  group: disk_anti_forensics
+  confidence: 0.3
+  description: >
+    A large gap (>100) between consecutive record ids in one event log
+    channel. Gaps have benign explanations (log rotation/wrap-around when the
+    file is recreated and ids restart, archival, chatty channels with many
+    dropped records) — the signal is deliberately LOW confidence and only
+    becomes meaningful corroborated with 1102 log-clear events, USN deletion
+    bursts or snapshot divergence.
+  status: experimental
+  rationale: >
+    Record ids are monotonically increasing per log file; a mid-file
+    discontinuity means records were removed or the log wrapped. Ids that
+    RESTART (smaller than the previous) are rotation, not a gap, and are
+    excluded.
+  weight_basis: expert_guess
+  references:
+    - "MITRE ATT&CK T1070.001 https://attack.mitre.org/techniques/T1070/001/"
+attack:
+  - {technique: T1070.001, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_gap.yaml]
+  negative: [cases/negative_dense_and_rotated.yaml]

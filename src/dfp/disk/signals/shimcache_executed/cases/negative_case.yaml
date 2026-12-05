@@ -1,0 +1,11 @@
+description: executed System32 binary (baselined)
+artifacts:
+  registry_value:
+  - hive: SYSTEM
+    key_path: \ControlSet001\Control\Session Manager\AppCompatCache
+    value_name: C:\Windows\System32\svchost.exe
+    value_type: REG_BINARY(decoded)
+    value_data: executed=True, last_modified=2026-06-01T09:00:00Z
+    last_write: '2026-06-01T09:00:00Z'
+expect:
+  any_hits: false

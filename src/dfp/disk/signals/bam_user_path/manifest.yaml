@@ -1,0 +1,28 @@
+id: disk.bam_user_path
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - bam_entry
+signal:
+  weight: 2.0
+  group: disk_execution
+  level: 1
+  confidence: 0.7
+  description: BAM/DAM records execution of a binary from a user-writable path — background execution
+    evidence that survives deletion of the binary itself.
+  status: experimental
+  rationale: BAM's value names are the executed paths; user paths are not where background system components
+    live.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1547.001 https://attack.mitre.org/techniques/T1547/001/
+attack:
+- technique: T1547.001
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

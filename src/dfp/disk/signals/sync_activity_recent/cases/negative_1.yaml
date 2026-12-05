@@ -1,0 +1,10 @@
+description: negative case
+artifacts:
+  sync_trace:
+  - client: onedrive
+    evidence_path: \Users\alice\OneDrive
+    sync_root: C:\Users\alice\OneDrive
+    account_hint: null
+    last_activity: '2026-01-01T09:00:00Z'
+expect:
+  any_hits: false

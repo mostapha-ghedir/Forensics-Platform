@@ -45,7 +45,9 @@ STAGE_BONUS_CAP = 4.0
 PROCESS_BONUS = 0.4
 PROCESS_BONUS_CAP = 2.0
 NOTE = "Score is an uncalibrated relative ranking, not a probability."
-_PRIVATE = re.compile(r"^(10\.|127\.|192\.168\.|169\.254\.|172\.(1[6-9]|2[0-9]|3[01])\.|::1|fe80|f[cd][0-9a-f]{2}:)")
+_PRIVATE = re.compile(
+    r"^(10\.|127\.|192\.168\.|169\.254\.|172\.(1[6-9]|2[0-9]|3[01])\.|::1|fe80|f[cd][0-9a-f]{2}:)"
+)
 
 
 @dataclass
@@ -101,15 +103,21 @@ def correlate(
 ) -> list[Incident]:
     nodes = {n["entity_id"]: n for n in graph.nodes.to_pylist()}
     edges = graph.edges.to_pylist()
-    procs = {r["entity_id"]: r for r in tables["process"].to_pylist()} if "process" in tables else {}
+    procs = (
+        {r["entity_id"]: r for r in tables["process"].to_pylist()} if "process" in tables else {}
+    )
 
     tactics_of_signal: dict[str, list[str]] = {}
     for e in signal_entries or []:
-        ts = sorted({tactic_of(a.technique) for a in e.manifest.attack} - {"other"}, key=stage_index)
+        ts = sorted(
+            {tactic_of(a.technique) for a in e.manifest.attack} - {"other"}, key=stage_index
+        )
         tactics_of_signal[e.manifest.id] = ts
 
     # ---- which entities are worth gathering -------------------------------------------------
-    real_hits = [h for h in hits if h.level == 1 and not h.baseline_matches and h.weight >= SEED_MIN_WEIGHT]
+    real_hits = [
+        h for h in hits if h.level == 1 and not h.baseline_matches and h.weight >= SEED_MIN_WEIGHT
+    ]
     meta_hits = [h for h in hits if h.level > 1]
     seeds: set[str] = set()
     for f in findings:
@@ -212,7 +220,9 @@ def _build(
     if len(members) < 2 and not fnds:
         return None  # one lone weak process is not an incident
     if not fnds and not mmeta and severity == "low":
-        return None  # two weak clues with no hypothesis and no cross-signal pattern: not worth a story
+        return (
+            None  # two weak clues with no hypothesis and no cross-signal pattern: not worth a story
+        )
 
     # ---- story ---------------------------------------------------------------------------------
     def label(eid: str) -> str:
@@ -229,7 +239,8 @@ def _build(
                     "entity_id": eid,
                     "label": label(eid),
                     "kind": "process_start",
-                    "text": f"{label(eid)} (pid {p['pid']}) started" + (f" · {p['image_path']}" if p.get("image_path") else ""),
+                    "text": f"{label(eid)} (pid {p['pid']}) started"
+                    + (f" · {p['image_path']}" if p.get("image_path") else ""),
                     "parent_pid": p.get("ppid"),
                     "tactic": None,
                     "weight": 0.0,
@@ -283,7 +294,11 @@ def _build(
     times = [e["time"] for e in events if e["time"]]
 
     if len(stages) >= 3:
-        title = "Multi-stage intrusion: " + " → ".join(_pretty(s) for s in stages[:4]) + (" …" if len(stages) > 4 else "")
+        title = (
+            "Multi-stage intrusion: "
+            + " → ".join(_pretty(s) for s in stages[:4])
+            + (" …" if len(stages) > 4 else "")
+        )
     elif fnds:
         title = max(fnds, key=lambda f: f.score).title
     else:

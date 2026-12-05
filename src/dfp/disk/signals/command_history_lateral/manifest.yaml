@@ -1,0 +1,27 @@
+id: disk.command_history_lateral
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - command_history
+signal:
+  weight: 2.0
+  group: disk_lateral
+  level: 1
+  confidence: 0.7
+  description: Saved commands performing remote execution (psexec/wmic /node:/winrs/Invoke-Command -ComputerName/ssh
+    to other hosts) — lateral movement typed at this host.
+  status: experimental
+  rationale: Remote-target flags in typed commands identify the operator host side of lateral movement.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1021 https://attack.mitre.org/techniques/T1021/
+attack:
+- technique: T1021
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

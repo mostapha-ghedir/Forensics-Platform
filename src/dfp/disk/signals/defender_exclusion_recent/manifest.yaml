@@ -1,0 +1,28 @@
+id: disk.defender_exclusion_recent
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - registry_value
+signal:
+  weight: 2.5
+  group: disk_defense_evasion
+  level: 1
+  confidence: 0.7
+  description: A Defender exclusion was ADDED recently (key last-write within 30 days) — fresh exclusions
+    are prep work, old ones are baseline config.
+  status: experimental
+  rationale: Recency separates attacker prep from long-standing enterprise policy; the key timestamp carries
+    it.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1562.001 https://attack.mitre.org/techniques/T1562/001/
+attack:
+- technique: T1562.001
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

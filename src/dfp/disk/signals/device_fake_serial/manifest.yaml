@@ -1,0 +1,28 @@
+id: disk.device_fake_serial
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - device_mount
+signal:
+  weight: 1.5
+  group: disk_staging
+  level: 1
+  confidence: 0.6
+  description: USB devices whose serial ends '&0' (Windows-generated, not vendor stamped) — no unique
+    identity, device tracking must fall back to install times.
+  status: experimental
+  rationale: Fake serials limit attribution; flagging them marks identity weakness rather than an attack
+    on its own.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1036 https://attack.mitre.org/techniques/T1036/
+attack:
+- technique: T1036
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

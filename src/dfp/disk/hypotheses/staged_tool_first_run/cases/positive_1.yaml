@@ -1,0 +1,15 @@
+description: Tool binary executed for the first time recently (positive)
+artifacts:
+  prefetch_entry:
+  - filename: MIMIKATZ.EXE
+    source_path: \Windows\Prefetch\MIMIKATZ.EXE-ABC12301.pf
+    version: 30
+    run_count: 1
+    last_run_time: '2026-12-01T11:00:00Z'
+    volume_serial: A1B2C3D4
+    run_times: '[]'
+    referenced_files: '[]'
+    compressed: false
+expect:
+  findings:
+  - disk.staged_tool_first_run

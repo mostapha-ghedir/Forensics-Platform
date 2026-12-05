@@ -1,0 +1,23 @@
+title: Recent USB device with generated serial
+description: One device row is both recently attached AND carries a Windows-generated serial — fresh removable-media
+  use that cannot be tracked by serial.
+prior: -1.0
+synergy: 1.0
+roles:
+  recent:
+    signal: disk.device_recent_usb
+    required: true
+  serial:
+    signal: disk.device_fake_serial
+    required: true
+relations:
+- kind: same_entity
+  roles:
+  - recent
+  - serial
+benign_explanations:
+- Many cheap devices have no vendor serial; the timing correlation with data movement decides
+verify:
+- artifact: device_mount
+  params: {}
+cold_start: true

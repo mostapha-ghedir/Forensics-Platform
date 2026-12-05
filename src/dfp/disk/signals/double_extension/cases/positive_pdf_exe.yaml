@@ -1,0 +1,14 @@
+description: invoice.pdf.exe deleted dropper
+artifacts:
+  file_record:
+  - path: \Users\user\AppData\Local\Temp\invoice.pdf.exe
+    name: invoice.pdf.exe
+    extension: exe
+    size: 10240
+    is_deleted: true
+    is_dir: false
+    mtime: '2026-12-02T11:30:00Z'
+    meta_addr: 152
+    volume_offset: 1048576
+expect:
+  any_hits: true

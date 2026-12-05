@@ -1,0 +1,28 @@
+id: disk.srum_exfil_volume
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - srum_entry
+signal:
+  weight: 2.0
+  group: disk_exfiltration
+  level: 1
+  confidence: 0.55
+  description: SRUM records an app sending hundreds of megabytes (>= 200 MB in its recorded buckets) —
+    bulk outbound transfer quantified from usage accounting.
+  status: experimental
+  rationale: SRUM's byte counters are the disk-side measure of exfiltration volume, attributed per app
+    id.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1048 https://attack.mitre.org/techniques/T1048/
+attack:
+- technique: T1048
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

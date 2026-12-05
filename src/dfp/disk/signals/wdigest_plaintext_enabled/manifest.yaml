@@ -1,0 +1,30 @@
+id: disk.wdigest_plaintext_enabled
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - registry_value
+signal:
+  weight: 2.0
+  group: disk_credential_access
+  level: 1
+  confidence: 0.75
+  description: WDigest UseLogonCredential=1 (re-enabled on systems where the default is off) — stores
+    logon credentials in plaintext memory, the standard prep step before mimikatz-style extraction.
+  status: experimental
+  rationale: On Win8.1+ the default is 0; re-enabling it has few legitimate reasons and directly enables
+    plaintext credential capture.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1112 https://attack.mitre.org/techniques/T1112/
+attack:
+- technique: T1112
+  attack_version: '20.0'
+- technique: T1003
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

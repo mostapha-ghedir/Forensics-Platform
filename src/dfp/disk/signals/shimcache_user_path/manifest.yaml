@@ -1,0 +1,28 @@
+id: disk.shimcache_user_path
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - registry_value
+signal:
+  weight: 2.0
+  group: disk_execution
+  level: 1
+  confidence: 0.65
+  description: A ShimCache (AppCompatCache) entry whose recorded path (the value name after decoding)
+    is a user-writable binary — execution-adjacent evidence from the SYSTEM hive, independent of prefetch.
+  status: experimental
+  rationale: ShimCache rows list binaries Windows considered executing; user paths separate tooling from
+    software.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1547 https://attack.mitre.org/techniques/T1547/
+attack:
+- technique: T1547
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

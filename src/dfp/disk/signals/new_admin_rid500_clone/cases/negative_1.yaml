@@ -1,0 +1,14 @@
+description: negative case
+artifacts:
+  sam_account:
+  - source_path: \Windows\System32\config\SAM
+    rid: 500
+    name: Administrator
+    account_type: user
+    is_disabled: false
+    is_hidden: false
+    password_last_set: '2026-11-01T10:00:00Z'
+    last_login: '2026-12-01T09:00:00Z'
+    failed_count: 0
+expect:
+  any_hits: false

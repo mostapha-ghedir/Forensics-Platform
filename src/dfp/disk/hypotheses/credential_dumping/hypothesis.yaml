@@ -1,0 +1,47 @@
+title: Credential dumping (disk-side artifacts)
+description: 'A credential dump artifact exists on disk (lsass dump, SAM copy), possibly recycled and
+  paired with dumper tool prefetch: the output side of LSASS/SAM credential dumping.'
+prior: -1.5
+synergy: 1.5
+roles:
+  dump_file:
+    signal: disk.cred_dump_artifact
+    required: true
+  recycled_dump:
+    signal: disk.recycle_sensitive_artifact
+    required: false
+  tool_run:
+    signal: disk.prefetch_forensic_tool
+    required: false
+  tool_shortcut:
+    signal: disk.lnk_suspicious_target
+    required: false
+relations:
+- kind: same_entity
+  roles:
+  - dump_file
+  - recycled_dump
+- kind: same_entity
+  roles:
+  - recycled_dump
+  - tool_run
+- kind: same_entity
+  roles:
+  - tool_run
+  - tool_shortcut
+benign_explanations:
+- Authorized debugging can produce user-mode minidumps (usually not named lsass*.dmp in Temp)
+verify:
+- artifact: string_hit
+  params: {}
+- artifact: recycle_item
+  params: {}
+- artifact: prefetch_entry
+  params: {}
+- artifact: lnk_entry
+  params: {}
+- artifact: srum_entry
+  params: {}
+- artifact: file_record
+  params: {}
+cold_start: true

@@ -1,0 +1,17 @@
+id: disk.bits_large_delivery
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: One BITS job row carries both a user-path executable transfer and hundreds of megabytes
+    — a substantial staged payload.
+  status: draft
+attack:
+- technique: T1197
+  attack_version: '20.0'
+- technique: T1105
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

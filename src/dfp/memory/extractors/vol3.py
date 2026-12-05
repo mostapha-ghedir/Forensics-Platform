@@ -348,7 +348,9 @@ class Vol3Consoles(_Base):
         ids = self._pid_index(self._processes(request))
         rows = mp.map_consoles(self._vol(request, "windows.consoles.Consoles"))
         if rows:
-            yield ExtractionResult("console_history", self._table("console_history", rows, request, ids))
+            yield ExtractionResult(
+                "console_history", self._table("console_history", rows, request, ids)
+            )
 
 
 class Vol3CmdScan(_Base):
@@ -358,4 +360,6 @@ class Vol3CmdScan(_Base):
         ids = self._pid_index(self._processes(request))
         rows = mp.map_cmdscan(self._vol(request, "windows.cmdline.CmdScan"))
         if rows:
-            yield ExtractionResult("console_history", self._table("console_history", rows, request, ids))
+            yield ExtractionResult(
+                "console_history", self._table("console_history", rows, request, ids)
+            )

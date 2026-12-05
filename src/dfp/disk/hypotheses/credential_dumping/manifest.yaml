@@ -1,0 +1,20 @@
+id: disk.credential_dumping
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: 'LSASS dump artifacts on disk, recycled dumps and credential tooling prefetch: credential
+    dumping with output visible on the disk side.'
+  status: experimental
+  rationale: 'LSASS dump artifacts on disk, recycled dumps and credential tooling prefetch: credential
+    dumping with output visible on the disk side.'
+  references:
+  - MITRE ATT&CK T1003 https://attack.mitre.org/techniques/T1003/
+  weight_basis: expert_guess
+attack:
+- technique: T1003.001
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_case.yaml
+  negative:
+  - cases/negative_case.yaml

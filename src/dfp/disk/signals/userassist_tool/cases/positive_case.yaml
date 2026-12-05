@@ -1,0 +1,11 @@
+description: mimikatz.exe run from the shell
+artifacts:
+  registry_value:
+  - hive: NTUSER.DAT
+    key_path: \Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist
+    value_name: C:\Users\user\AppData\Local\Temp\mimikatz.exe
+    value_type: REG_BINARY(decoded)
+    value_data: run_count=1, focus_count=5, focus_time_ms=900, last_executed=2026-12-01T11:40:00Z
+    last_write: '2026-12-01T11:40:00Z'
+expect:
+  any_hits: true

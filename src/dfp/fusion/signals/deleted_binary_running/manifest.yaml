@@ -1,0 +1,26 @@
+id: fusion.deleted_binary_running
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, file_record]
+signal:
+  weight: 2.0
+  group: fusion_divergence
+  confidence: 0.7
+  description: >
+    A process seen in the memory image whose binary is DELETED on disk:
+    the attacker executed a payload and removed it while it was still
+    running. Only memory+disk fusion can see this asymmetry.
+  status: experimental
+  rationale: >
+    Running processes keep deleted binaries alive on Windows; the memory
+    image still lists the process while the disk listing shows the file
+    as deleted (T1070.004).
+  references:
+    - "MITRE ATT&CK T1070.004 https://attack.mitre.org/techniques/T1070/004/"
+  weight_basis: expert_guess
+attack:
+  - {technique: T1070.004, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_deleted_running.yaml]
+  negative: [cases/negative_live_binary.yaml]

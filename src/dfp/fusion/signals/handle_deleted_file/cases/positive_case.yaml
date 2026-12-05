@@ -1,0 +1,22 @@
+description: handle to the deleted dropper
+artifacts:
+  handle:
+  - owner_pid: 1234
+    handle_type: File
+    target_name: \Device\HarddiskVolume3\Users\user\AppData\Local\Temp\payload.exe
+    granted_access: 1179785
+    source_ref: handle:1234:1
+  file_record:
+  - path: \Users\user\AppData\Local\Temp\payload.exe
+    name: payload.exe
+    extension: exe
+    size: 1024
+    is_dir: false
+    is_deleted: true
+    meta_addr: null
+    volume_offset: 1048576
+    ads_name: null
+    mtime: null
+    source_ref: file:\Users\user\AppData\Local\Temp\payload.exe
+expect:
+  any_hits: true

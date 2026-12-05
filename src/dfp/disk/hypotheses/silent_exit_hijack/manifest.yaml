@@ -1,0 +1,15 @@
+id: disk.silent_exit_hijack
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: IFEO SilentProcessExit MonitorProcess values spawn a command when a process exits — the
+    lesser-known IFEO persistence variant.
+  status: draft
+attack:
+- technique: T1546.012
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

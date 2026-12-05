@@ -1,0 +1,15 @@
+id: disk.com_hijack
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: A per-user CLSID InprocServer32 value points at a user-writable DLL — COM persistence that
+    replaces a machine object for that user.
+  status: draft
+attack:
+- technique: T1546.002
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

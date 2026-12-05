@@ -1,0 +1,28 @@
+id: disk.bits_download_exec
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - bits_job
+signal:
+  weight: 2.5
+  group: disk_initial_access
+  level: 1
+  confidence: 0.75
+  description: A BITS job that downloaded content (remote URL, local path) — abuse of the Windows transfer
+    service to fetch payloads quietly, surviving job cancellation in qmgr.db.
+  status: experimental
+  rationale: BITS jobs store source, destination and owner; the database persists independent of the job
+    lifecycle.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1197 https://attack.mitre.org/techniques/T1197/
+attack:
+- technique: T1197
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

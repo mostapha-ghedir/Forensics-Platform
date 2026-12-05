@@ -1,0 +1,25 @@
+id: disk.account_creation
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [event_record]
+signal:
+  weight: 1.5
+  group: disk_accounts
+  confidence: 0.65
+  baseline_artifact: event_record
+  description: >
+    A user account was created (event 4720): combined with a $-suffixed or service-style
+    name it is the classic hidden-account pattern.
+  status: experimental
+  rationale: >
+    4720 records account creation; accounts ending in $ stay hidden from normal user
+    listings — the standard attacker persistence move (T1136.001).
+  references:
+    - "MITRE ATT&CK T1136.001 https://attack.mitre.org/techniques/T1136/001/"
+  weight_basis: expert_guess
+attack:
+  - {technique: T1136.001, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_case.yaml]
+  negative: [cases/negative_case.yaml]

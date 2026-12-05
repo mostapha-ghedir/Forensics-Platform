@@ -1,0 +1,13 @@
+description: negative case
+artifacts:
+  amcache_entry:
+  - entry_format: win10_inventory
+    source_path: \Windows\AppCompat\Programs\Amcache.hve
+    path: C:\Program Files\Vendor\app.exe
+    file_name: app.exe
+    sha1: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    file_size: 100000
+    link_time: '2026-11-01T10:00:00Z'
+    program_id: p1
+expect:
+  any_hits: false

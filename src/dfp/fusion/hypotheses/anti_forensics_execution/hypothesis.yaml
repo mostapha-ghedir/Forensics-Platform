@@ -1,0 +1,24 @@
+title: 'Anti-forensics: deleting while still executing'
+description: 'Memory shows the process running while the disk shows its binary deleted after the process
+  started: indicator removal during live execution (memory+disk fusion only).'
+prior: -1.0
+synergy: 1.5
+roles:
+  deletion:
+    signal: fusion.usn_delete_while_running
+    required: true
+  running_deleted:
+    signal: fusion.deleted_binary_running
+    required: false
+relations:
+- kind: same_entity
+  roles:
+  - deletion
+  - running_deleted
+benign_explanations:
+- Updaters can delete their old binary while a fresh process starts (deletion usually precedes the new
+  process creation)
+verify:
+- artifact: usn_record
+  params: {}
+cold_start: true

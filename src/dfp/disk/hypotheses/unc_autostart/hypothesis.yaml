@@ -1,0 +1,16 @@
+title: Autostart from a network share
+description: An autorun value launches from a UNC share — code that does not even live on this host, combining
+  remote access with persistence.
+prior: -1.5
+synergy: 1.0
+roles:
+  unc:
+    signal: disk.run_key_unc_remote
+    required: true
+relations: []
+benign_explanations:
+- Domain logon scripts come from shares but are set by policy, not Run keys
+verify:
+- artifact: registry_value
+  params: {}
+cold_start: true

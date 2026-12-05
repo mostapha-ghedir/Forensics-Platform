@@ -1,0 +1,28 @@
+id: disk.wmi_timer_filter
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - wmi_subscription
+signal:
+  weight: 2.0
+  group: disk_wmi
+  level: 1
+  confidence: 0.65
+  description: A WMI subscription whose filter query is a recurring timer (WITHIN interval or __TimerInstruction
+    family) — re-execution on a schedule rather than on a system event.
+  status: experimental
+  rationale: 'Timer filters make the subscription a scheduler: the WITHIN clause in the stored query is
+    the interval evidence.'
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1546.003 https://attack.mitre.org/techniques/T1546/003/
+attack:
+- technique: T1546.003
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

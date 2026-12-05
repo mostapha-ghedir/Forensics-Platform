@@ -1,0 +1,17 @@
+id: disk.proxy_autostart
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: An autorun value launches mshta/wscript/rundll32-style interpreters — signed proxies that
+    carry the real payload path past application control.
+  status: draft
+attack:
+- technique: T1218
+  attack_version: '20.0'
+- technique: T1547.001
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

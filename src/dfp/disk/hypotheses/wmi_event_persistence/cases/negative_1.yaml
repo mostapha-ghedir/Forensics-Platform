@@ -1,0 +1,5 @@
+description: WMI event subscription installed (negative)
+artifacts:
+  wmi_subscription: []
+expect:
+  findings: []

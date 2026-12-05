@@ -1,0 +1,18 @@
+title: Downloaded file then executed
+description: The unified timeline shows a browser download followed within the hour by an execution event
+  of the same file name — the delivered-then-run chain rebuilt from independent artifacts.
+prior: -1.5
+synergy: 1.0
+roles:
+  chain:
+    signal: disk.timeline_exec_after_download
+    required: true
+relations: []
+benign_explanations:
+- Ordinary software installs do exactly this; the URL, file type and execution source decide
+verify:
+- artifact: timeline_event
+  params: {}
+- artifact: browser_history
+  params: {}
+cold_start: true

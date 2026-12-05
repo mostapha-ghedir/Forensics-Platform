@@ -1,0 +1,29 @@
+id: disk.lateral_movement_logon
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [event_record]
+signal:
+  weight: 1.5
+  group: disk_lateral
+  confidence: 0.6
+  baseline_artifact: event_record
+  description: >
+    RDP logon from a remote address (4624 LogonType 10) or use of explicit credentials
+    against a remote server (4648): interactive movement between hosts.
+  status: experimental
+  rationale: >
+    LogonType 10 is a RemoteInteractive (RDP) session and 4648 is explicit-credential
+    use; combined with a remote workstation/IP these are the classic lateral-movement
+    signatures (T1021.001, T1078). Local console/session logons (type 2) are excluded.
+  references:
+    - "MITRE ATT&CK T1021.001 https://attack.mitre.org/techniques/T1021/001/"
+    - "MITRE ATT&CK T1078 https://attack.mitre.org/techniques/T1078/"
+    - "4624 LogonType documentation https://www.ultimatewindowssecurity.com/securitylog/encyclopedia/event.aspx?eventid=4624"
+  weight_basis: expert_guess
+attack:
+  - {technique: T1021.001, attack_version: "20.0"}
+  - {technique: T1078, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_case.yaml]
+  negative: [cases/negative_case.yaml]

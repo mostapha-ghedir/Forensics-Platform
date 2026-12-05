@@ -1,0 +1,15 @@
+id: disk.system_time_altered
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: 'Event 4616: the system time was changed — everything timestamped afterwards inherits a
+    skewed clock; timeline reconstruction must flag it.'
+  status: draft
+attack:
+- technique: T1070
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

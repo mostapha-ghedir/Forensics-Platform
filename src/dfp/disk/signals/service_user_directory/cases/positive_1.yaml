@@ -1,0 +1,15 @@
+description: positive case
+artifacts:
+  service_entry:
+  - hive: SYSTEM
+    key_path: \ControlSet001\Services\updater
+    name: updater
+    display_name: updater
+    image_path: C:\Users\Public\svc.exe
+    start_type: 2
+    start_type_name: automatic
+    service_type: own_process
+    description: ''
+    last_write: '2026-11-20T10:00:00Z'
+expect:
+  any_hits: true

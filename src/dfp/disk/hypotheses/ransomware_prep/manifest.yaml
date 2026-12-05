@@ -1,0 +1,20 @@
+id: disk.ransomware_prep
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: 'Shadow-copy deletion tooling ran, VSS deletion events fired and/or a deletion burst hit
+    the journal: the classic pre-encryption preparation.'
+  status: experimental
+  rationale: 'Shadow-copy deletion tooling ran, VSS deletion events fired and/or a deletion burst hit
+    the journal: the classic pre-encryption preparation.'
+  references:
+  - MITRE ATT&CK T1490 https://attack.mitre.org/techniques/T1490/
+  weight_basis: expert_guess
+attack:
+- technique: T1490
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_case.yaml
+  negative:
+  - cases/negative_case.yaml

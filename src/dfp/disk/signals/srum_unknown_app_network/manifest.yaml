@@ -1,0 +1,28 @@
+id: disk.srum_unknown_app_network
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - srum_entry
+signal:
+  weight: 1.5
+  group: disk_command_control
+  level: 1
+  confidence: 0.5
+  description: SRUM NetworkDataUsage rows for app ids that are not system components and not under Program
+    Files — which non-standard binaries moved bytes, with byte counts.
+  status: experimental
+  rationale: SRUM aggregates per-app network volumes hourly; unknown app ids with real traffic are attribution
+    evidence with sizes.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1071 https://attack.mitre.org/techniques/T1071/
+attack:
+- technique: T1071
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

@@ -1,0 +1,17 @@
+id: disk.cred_dump_then_cover_tracks
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: A typed command performs credential dumping (required) and evidence destruction (optional,
+    same command) — dumping then cleaning in one line.
+  status: draft
+attack:
+- technique: T1003
+  attack_version: '20.0'
+- technique: T1070
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

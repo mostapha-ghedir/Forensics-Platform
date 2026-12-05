@@ -1,0 +1,27 @@
+id: disk.mru_tool_path
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - mru_entry
+signal:
+  weight: 1.5
+  group: disk_execution
+  level: 1
+  confidence: 0.55
+  description: An MRU (RecentDocs/OpenSave/typed path) referencing forensic tooling or output files (dumps,
+    .dcc2, hashcat pot files) — the user opened or saved them in a dialog.
+  status: experimental
+  rationale: MRUs record dialog activity for files that may no longer exist; tool/output names are distinctive.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1003 https://attack.mitre.org/techniques/T1003/
+attack:
+- technique: T1003
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

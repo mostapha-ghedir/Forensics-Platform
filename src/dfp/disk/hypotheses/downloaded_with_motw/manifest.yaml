@@ -1,0 +1,15 @@
+id: disk.downloaded_with_motw
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: A Temp-staged executable (required) also carries a Zone.Identifier ADS (optional, same
+    file) — internet-delivered, not locally built.
+  status: draft
+attack:
+- technique: T1204.002
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

@@ -1,0 +1,15 @@
+description: positive case
+artifacts:
+  browser_history:
+  - browser: ie
+    profile: Default
+    source_path: \Users\alice\AppData\Local\ie\User Data\Default\History
+    entry_kind: visit
+    url: http://203.0.113.9/a
+    title: t
+    visit_time: '2026-12-01T10:30:00Z'
+    target_path: null
+    danger_type: null
+    search_term: null
+expect:
+  any_hits: true

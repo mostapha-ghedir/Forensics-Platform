@@ -1,0 +1,28 @@
+description: Recent shortcut for the deleted mimikatz.exe
+artifacts:
+  lnk_entry:
+  - source_path: \Users\user\AppData\Roaming\Microsoft\Windows\Recent\mimikatz.exe.lnk
+    target_path: C:\Users\user\AppData\Local\Temp\mimikatz.exe
+    arguments:
+    working_dir:
+    description: mimikatz
+    icon_location:
+    target_size: 641
+    target_crtime: '2026-12-01T10:00:00Z'
+    target_mtime: '2026-12-01T11:40:00Z'
+    target_atime: '2026-12-01T11:40:00Z'
+    machine_id: win-test
+    source_ref: lnk:\Recent\mimikatz.exe.lnk
+  jumplist_entry:
+  - source_path: \Users\user\AppData\Roaming\Microsoft\Windows\Recent\AutomaticDestinations\a1b2c3d4.automaticDestinations-ms
+    app_id: a1b2c3d4
+    entry_kind: destlist
+    category:
+    target_path: C:\Users\user\Desktop\lsass_20261201.dmp
+    hostname: WIN-TEST
+    entry_number: 1
+    pinned: false
+    last_modified: '2026-12-01T12:30:00Z'
+    source_ref: jumplist:DestList@a1b2c3d4
+expect:
+  any_hits: true

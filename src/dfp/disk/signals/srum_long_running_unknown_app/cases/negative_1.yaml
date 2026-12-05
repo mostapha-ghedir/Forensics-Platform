@@ -1,0 +1,13 @@
+description: negative case
+artifacts:
+  srum_entry:
+  - source_path: \Windows\System32\sru\SRUDB.dat
+    table_name: '{D10CA2FE-6FCF-4F6D-835E-B61E4D2C8A4F}'
+    app_id: C:\Users\Public\tool.exe
+    user_sid: S-1-5-21-1-2-3-1001
+    time: '2026-12-01T11:00:00Z'
+    bytes_sent: 0
+    bytes_received: 0
+    app_duration_ms: 60000
+expect:
+  any_hits: false

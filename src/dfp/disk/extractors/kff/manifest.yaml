@@ -1,0 +1,10 @@
+id: disk.kff
+kind: extractor
+version: 0.2.0
+entrypoint: dfp.disk.extractors.kff:DiskKff
+tier: deep
+applies_to: [disk]
+provides:
+  artifacts: [file_data_hash]
+requires:
+  artifacts: [file_record,carve_hit]

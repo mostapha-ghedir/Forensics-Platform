@@ -1,0 +1,5 @@
+description: negative case
+artifacts:
+  wmi_subscription: []
+expect:
+  any_hits: false

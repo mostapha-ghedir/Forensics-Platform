@@ -1,0 +1,15 @@
+id: disk.firewall_profile_disabled
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: A firewall profile was disabled (EnableFirewall=0) — flattening host shielding before C2
+    or lateral movement.
+  status: draft
+attack:
+- technique: T1562.004
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

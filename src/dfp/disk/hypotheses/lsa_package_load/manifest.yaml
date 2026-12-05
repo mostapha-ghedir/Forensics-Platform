@@ -1,0 +1,15 @@
+id: disk.lsa_package_load
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: An LSA notification/security package outside the known set loads into lsass.exe — code
+    in the credential-rich process, as SYSTEM.
+  status: draft
+attack:
+- technique: T1546
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

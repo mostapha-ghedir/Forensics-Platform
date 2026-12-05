@@ -1,0 +1,10 @@
+id: disk.usnjrnl
+kind: extractor
+version: 0.1.0
+entrypoint: dfp.disk.extractors.usnjrnl:DiskUsnJrnl
+tier: deep
+applies_to: [disk]
+provides:
+  artifacts: [usn_record]
+requires:
+  artifacts: [file_record]

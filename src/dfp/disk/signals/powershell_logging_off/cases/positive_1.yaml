@@ -1,0 +1,11 @@
+description: positive case
+artifacts:
+  registry_value:
+  - hive: SOFTWARE
+    key_path: \SOFTWARE\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging
+    value_name: EnableScriptBlockLogging
+    value_type: REG_SZ
+    value_data: '0'
+    last_write: '2026-11-20T10:00:00Z'
+expect:
+  any_hits: true

@@ -1,0 +1,15 @@
+id: disk.temp_executable_in_user_dir
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: 'One file row triggers both the user-directory and Temp-staging signals: a runnable file
+    sitting in the profile''s Temp area — delivered and placed, not installed.'
+  status: draft
+attack:
+- technique: T1204.002
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

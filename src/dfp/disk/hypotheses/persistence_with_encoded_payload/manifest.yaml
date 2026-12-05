@@ -1,0 +1,15 @@
+id: disk.persistence_with_encoded_payload
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: A Run value points into user space (required), and the same value carries an encoded/hidden
+    command (optional corroboration on the same row).
+  status: draft
+attack:
+- technique: T1547.001
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

@@ -1,0 +1,28 @@
+description: negative case
+artifacts:
+  prefetch_entry:
+  - filename: NOTEPAD.EXE
+    source_path: \Windows\Prefetch\NOTEPAD.EXE-ABC12301.pf
+    version: 30
+    run_count: 1
+    last_run_time: '2026-12-01T11:00:00Z'
+    volume_serial: A1B2C3D4
+    run_times: '[]'
+    referenced_files: '[]'
+    compressed: false
+  file_record:
+  - path: \Windows\System32\notepad.exe
+    name: notepad.exe
+    extension: exe
+    size: 100000
+    is_dir: false
+    is_deleted: false
+    meta_addr: 100
+    volume_offset: 1048576
+    ads_name: null
+    mtime: '2026-12-01T09:00:00Z'
+    crtime: '2026-12-01T09:00:00Z'
+    si_crtime: '2026-12-01T09:00:00Z'
+    si_mtime: '2026-12-01T09:00:00Z'
+expect:
+  any_hits: false

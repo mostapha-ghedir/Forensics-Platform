@@ -1,0 +1,17 @@
+id: disk.hidden_account
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: A local account ending in '$' hides from `net user` listings — deliberate concealment with
+    no administrative use.
+  status: draft
+attack:
+- technique: T1136.001
+  attack_version: '20.0'
+- technique: T1078
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

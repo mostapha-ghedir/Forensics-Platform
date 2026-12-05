@@ -1,0 +1,12 @@
+description: vssadmin ran twice (prefetch)
+artifacts:
+  prefetch_entry:
+  - filename: VSSADMIN.EXE
+    source_path: \Windows\Prefetch\VSSADMIN.EXE-1234ABCD.pf
+    version: 30
+    run_count: 2
+    last_run_time: '2026-12-02T11:20:00Z'
+    volume_serial: A1B2C3D4
+    source_ref: prefetch:VSSADMIN.EXE
+expect:
+  any_hits: true

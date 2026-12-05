@@ -51,6 +51,13 @@ class HypothesisSpec(_Strict):
     relations: list[RelationSpec] = Field(default_factory=list)
     benign_explanations: list[str] = Field(default_factory=list)
     verify: list[VerifySpec] = Field(default_factory=list)
+    # Cold-start verification (ADR-0034): request the verify artifacts even when
+    # NO role has matched yet. The disk pack needs this: its deep extractors
+    # (registry, evtx, MFT, USN, prefetch, ...) produce the very artifacts its
+    # signals read, so without a cold start no signal can ever fire and the
+    # deepening loop has nothing to react to. Memory hypotheses leave this off:
+    # their roles are already observable from triage artifacts.
+    cold_start: bool = False
 
     @model_validator(mode="after")
     def _relations_use_known_roles(self) -> HypothesisSpec:

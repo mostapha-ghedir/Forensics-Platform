@@ -1,0 +1,28 @@
+id: disk.bam_shared_binary_multi_user
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - bam_entry
+signal:
+  weight: 2.0
+  group: disk_lateral
+  level: 1
+  confidence: 0.6
+  description: The same binary path was executed by multiple user SIDs (BAM rows per SID) — one tool run
+    by several accounts, or lateral operators reusing a staged binary.
+  status: experimental
+  rationale: Per-SID execution of the SAME path is user-reuse evidence; legitimate software runs from
+    shared system paths, user-staged paths do not.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1078 https://attack.mitre.org/techniques/T1078/
+attack:
+- technique: T1078
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

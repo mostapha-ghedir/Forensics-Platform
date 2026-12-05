@@ -1,0 +1,12 @@
+description: Defender exclusion of the staging directory
+artifacts:
+  registry_value:
+  - hive: SOFTWARE
+    key_path: \SOFTWARE\Microsoft\Windows Defender\Exclusions\Paths
+    value_name: C:\Users\Public
+    value_type: REG_DWORD
+    value_data: '1'
+    last_write: '2026-12-01T10:30:00Z'
+expect:
+  findings:
+  - disk.defense_tampering

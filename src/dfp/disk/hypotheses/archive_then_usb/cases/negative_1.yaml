@@ -1,0 +1,17 @@
+description: Archive staged then removable media attached (negative)
+artifacts:
+  timeline_event:
+  - time: '2026-12-01T10:00:00Z'
+    source: file_record
+    event_kind: file_created
+    summary: file_created \Users\alice\loot.zip
+    ref_entity_id: x
+    detail: '{}'
+  - time: '2026-12-02T10:00:00Z'
+    source: device_mount
+    event_kind: device_attached
+    summary: 'device_attached: USB Mass Storage'
+    ref_entity_id: y
+    detail: '{}'
+expect:
+  findings: []

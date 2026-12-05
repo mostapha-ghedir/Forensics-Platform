@@ -1,0 +1,22 @@
+description: handle to a live file
+artifacts:
+  handle:
+  - owner_pid: 1234
+    handle_type: File
+    target_name: \Device\HarddiskVolume3\Windows\System32\svchost.exe
+    granted_access: 1179785
+    source_ref: handle:1234:1
+  file_record:
+  - path: \Windows\System32\svchost.exe
+    name: svchost.exe
+    extension: exe
+    size: 1024
+    is_dir: false
+    is_deleted: false
+    meta_addr: null
+    volume_offset: 1048576
+    ads_name: null
+    mtime: null
+    source_ref: file:\Windows\System32\svchost.exe
+expect:
+  any_hits: false

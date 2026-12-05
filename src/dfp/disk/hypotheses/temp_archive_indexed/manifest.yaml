@@ -1,0 +1,17 @@
+id: disk.temp_archive_indexed
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: One search-index row is both an archive and a Temp path — staged data collection the index
+    remembered after cleanup.
+  status: draft
+attack:
+- technique: T1560
+  attack_version: '20.0'
+- technique: T1074.001
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

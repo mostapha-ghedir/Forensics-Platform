@@ -8,7 +8,7 @@ are handled defensively but are UNVERIFIED on real images: confirm in Phase 0.
 from __future__ import annotations
 
 import re
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import Any
 
 _EMPTY = {None, "", "N/A", "-", "Disabled", "None"}
@@ -792,12 +792,13 @@ def map_cmdscan(cmdscan: list[dict]) -> list[dict]:
         timestamp = None
         if ts_raw is not None:
             try:
-                from datetime import datetime, timezone
+                from datetime import datetime
+
                 # Try parsing various timestamp formats
                 ts_str = str(ts_raw).replace("Z", "+00:00")
                 timestamp = datetime.fromisoformat(ts_str)
                 if timestamp.tzinfo is None:
-                    timestamp = timestamp.replace(tzinfo=timezone.utc)
+                    timestamp = timestamp.replace(tzinfo=UTC)
             except Exception:
                 pass
         rows.append(

@@ -1,0 +1,17 @@
+title: WMI event subscription installed
+description: 'A __EventFilter/__FilterToConsumerBinding/consumer triple exists in the CIM repository:
+  code executes on system events, surviving binary deletion and leaving no Run key or service behind.'
+prior: -2.0
+synergy: 1.0
+roles:
+  subscription:
+    signal: disk.wmi_subscription_present
+    required: true
+relations: []
+benign_explanations:
+- Enterprise software rarely installs event subscriptions; verify the consumer command against the software
+  inventory before escalating
+verify:
+- artifact: wmi_subscription
+  params: {}
+cold_start: true

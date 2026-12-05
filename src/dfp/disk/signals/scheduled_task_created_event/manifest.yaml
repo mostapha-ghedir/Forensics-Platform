@@ -1,0 +1,28 @@
+id: disk.scheduled_task_created_event
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - event_record
+signal:
+  weight: 2.0
+  group: disk_task
+  level: 1
+  confidence: 0.7
+  description: Event 4698 (scheduled task created) — task-install evidence from the Security channel,
+    live-preferred across snapshot duplicates.
+  status: experimental
+  rationale: 4698 records task creation with the task name; the registry only keeps current state, so
+    this is the install-time anchor.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1053.005 https://attack.mitre.org/techniques/T1053/005/
+attack:
+- technique: T1053.005
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

@@ -1,0 +1,15 @@
+title: Credential dumping (memory access + disk output)
+description: 'lsass access observed in the memory image plus the dump file observed on disk: both halves
+  of the T1003.001 pattern, only visible together.'
+prior: -1.0
+synergy: 1.0
+roles:
+  pairing:
+    signal: fusion.cred_dump_pairing
+    required: true
+relations: []
+benign_explanations:
+- AV/EDR and debugging tools open lsass handles without dumping (no dump artifact would pair)
+verify:
+- artifact: file_record
+  params: {}

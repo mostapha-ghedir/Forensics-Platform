@@ -1,0 +1,16 @@
+description: positive case
+artifacts:
+  bits_job:
+  - source_path: \Windows\System32\qmgr.db
+    job_id: 11223344-5566-7788-99aa-bbccddeeff00
+    owner_sid: S-1-5-21-1-2-3-1001
+    display_name: job
+    remote_url: http://x/p.exe
+    local_path: C:\Users\Public\tool.exe
+    bytes_total: 1000000
+    bytes_transferred: 1000000
+    created_time: '2026-11-30T10:00:00Z'
+    modified_time: '2026-11-30T10:00:00Z'
+    state: transferred
+expect:
+  any_hits: true

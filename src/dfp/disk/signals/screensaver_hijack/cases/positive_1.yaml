@@ -1,0 +1,11 @@
+description: positive case
+artifacts:
+  registry_value:
+  - hive: NTUSER.DAT
+    key_path: \Control Panel\Desktop
+    value_name: SCRNSAVE.EXE
+    value_type: REG_SZ
+    value_data: C:\Users\alice\AppData\scr.scr
+    last_write: '2026-11-20T10:00:00Z'
+expect:
+  any_hits: true

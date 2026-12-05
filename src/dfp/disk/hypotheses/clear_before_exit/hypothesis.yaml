@@ -1,0 +1,19 @@
+title: Log cleared near end of session
+description: The timeline places a log-clear event shortly before the session's last activity — clearing
+  as the exit move, sequencing the cover-up.
+prior: -1.0
+synergy: 1.0
+roles:
+  chain:
+    signal: disk.timeline_logoff_after_clear
+    required: true
+relations: []
+benign_explanations:
+- Administrators clear logs at maintenance windows; the cleared channel and account in the event detail
+  decide
+verify:
+- artifact: timeline_event
+  params: {}
+- artifact: event_record
+  params: {}
+cold_start: true

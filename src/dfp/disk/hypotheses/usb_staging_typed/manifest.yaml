@@ -1,0 +1,15 @@
+id: disk.usb_staging_typed
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: Dialog/MRU paths reference a removable drive letter (required), optionally corroborated
+    by recent device attachment evidence.
+  status: draft
+attack:
+- technique: T1052.001
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

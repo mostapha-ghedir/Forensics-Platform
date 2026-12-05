@@ -1,0 +1,17 @@
+description: negative case
+artifacts:
+  timeline_event:
+  - time: '2026-12-01T11:00:00Z'
+    source: event_record
+    event_kind: log_cleared
+    summary: 'log_cleared: event 1102 in Security'
+    ref_entity_id: x
+    detail: '{}'
+  - time: '2026-12-01T12:30:00Z'
+    source: event_record
+    event_kind: event
+    summary: 'event: 4624 in Security'
+    ref_entity_id: y
+    detail: '{}'
+expect:
+  any_hits: false

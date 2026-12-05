@@ -1,0 +1,12 @@
+description: carved photo (not a credential container)
+artifacts:
+  carve_hit:
+  - file_type: jpeg
+    offset: 2040320
+    size: 639
+    sha256: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+    content_path: carve/x.jpg
+    source_region: unallocated
+    validated: true
+expect:
+  any_hits: false

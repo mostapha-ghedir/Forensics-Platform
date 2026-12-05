@@ -1,0 +1,29 @@
+id: disk.lnk_target_deleted
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - lnk_entry
+  - file_record
+signal:
+  weight: 2.0
+  group: disk_anti_forensics
+  level: 1
+  confidence: 0.65
+  description: A shortcut whose target path no longer exists in the file listing — the LNK remembers a
+    deleted file (name, size, times) even after removal.
+  status: experimental
+  rationale: LNK metadata outlives the target; pairing with the live census flags deletion with the target's
+    own timestamps preserved.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1070.004 https://attack.mitre.org/techniques/T1070/004/
+attack:
+- technique: T1070.004
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

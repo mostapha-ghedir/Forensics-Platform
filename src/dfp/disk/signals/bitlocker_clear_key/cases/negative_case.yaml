@@ -1,0 +1,17 @@
+description: detected encrypted volume, no unlock (no clear key evidence)
+artifacts:
+  bitlocker_state:
+  - partition_slot: 2
+    encrypted: true
+    signature: FVE
+    protector: detected
+    note: 'BitLocker-encrypted volume: filesystem extractors skipped.'
+    source_ref: part:2:boot
+  - partition_slot: 1
+    encrypted: false
+    signature: FVE
+    protector: supplied_fvek
+    note: 'volume decrypted with the supplied FVEK (memory-image handoff)'
+    source_ref: bitlocker:unlock@part1
+expect:
+  any_hits: false

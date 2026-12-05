@@ -1,0 +1,25 @@
+id: disk.kff_known_bad
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [file_data_hash]
+signal:
+  weight: 2.5
+  group: disk_known_bad
+  confidence: 0.75
+  description: >
+    File hash matches a known-bad entry in the configured hash set (gold
+    build / NSRL-derived IOA list). Content-level identification, not just
+    a suspicious name.
+  status: experimental
+  rationale: >
+    Hash-set hits are the classic KFF workflow (FTK/EnCase); a known-bad
+    hash on disk is direct evidence of tool presence.
+  references:
+    - "NIST NSRL https://www.nist.gov/itl/csd/secure-systems-and-applications/national-software-reference-library-nsrl"
+  weight_basis: expert_guess
+attack:
+  - {technique: T1105, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_known_bad.yaml]
+  negative: [cases/negative_known_clean.yaml]

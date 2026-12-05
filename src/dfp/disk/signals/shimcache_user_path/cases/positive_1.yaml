@@ -1,0 +1,11 @@
+description: positive case
+artifacts:
+  registry_value:
+  - hive: SYSTEM
+    key_path: \ControlSet001\Control\Session Manager\AppCompatCache
+    value_name: C:\Users\Public\tool.exe
+    value_type: REG_BINARY(decoded)
+    value_data: executed=True, last_modified=2026-12-01T10:00:00Z
+    last_write: '2026-11-20T10:00:00Z'
+expect:
+  any_hits: true

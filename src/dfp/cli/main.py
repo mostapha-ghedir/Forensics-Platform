@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 from dfp.core.case import Case, CaseError, CustodyError, EvidenceChanged
-from dfp.core.pipeline import analyze, load_findings
+from dfp.core.pipeline import analyze, analyze_fusion, load_findings
 from dfp.core.plugins import PluginRegistry, discover_packs
 from dfp.core.store import Catalog
 from dfp.reports import render_report
@@ -71,6 +71,25 @@ def _cmd_analyze(args: argparse.Namespace) -> int:
         print(f"  extractor skipped (not configured): {ext}: {why}", file=sys.stderr)
     if res.budget_exhausted:
         print("  note: time/round budget exhausted before verification finished")
+    return 0
+
+
+def _cmd_fusion(args: argparse.Namespace) -> int:
+    case = Case.open(args.case)
+    registry = PluginRegistry.from_packs(discover_packs())
+    res = analyze_fusion(
+        case,
+        args.evidence,
+        registry,
+        budget_seconds=args.budget,
+        extractor_timeout=args.extractor_timeout,
+    )
+    print(
+        f"fusion done: {len(res.signals)} signals, {len(res.findings)} findings "
+        f"(evidence key {res.evidence_key})"
+    )
+    for f in res.findings:
+        print(f"  [{f.severity.upper():<6}] {f.score:>6.2f}  {f.title}  ({f.hypothesis_id})")
     return 0
 
 
@@ -175,6 +194,20 @@ def build_parser() -> argparse.ArgumentParser:
         "--extractor-timeout", type=float, default=300, help="per-extractor timeout (seconds)"
     )
     an.set_defaults(func=_cmd_analyze)
+
+    fu = sub.add_parser("fusion")
+    fu.add_argument("case")
+    fu.add_argument(
+        "--evidence",
+        action="append",
+        required=True,
+        help="evidence reference (fingerprint); repeat for each evidence",
+    )
+    fu.add_argument("--budget", type=float, default=300, help="seconds for fusion analysis")
+    fu.add_argument(
+        "--extractor-timeout", type=float, default=300, help="per-extractor timeout (seconds)"
+    )
+    fu.set_defaults(func=_cmd_fusion)
 
     sv = sub.add_parser("serve")
     sv.add_argument("case")

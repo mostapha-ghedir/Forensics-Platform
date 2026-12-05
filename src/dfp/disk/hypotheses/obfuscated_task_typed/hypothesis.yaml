@@ -1,0 +1,23 @@
+title: Task created via typed obfuscated command
+description: One saved command contains both a persistence action and encoded payload flags — the install
+  instruction for hidden autostart, verbatim.
+prior: -1.5
+synergy: 1.5
+roles:
+  persist:
+    signal: disk.command_history_persistence_cmd
+    required: true
+  encoded:
+    signal: disk.command_history_encoded
+    required: true
+relations:
+- kind: same_entity
+  roles:
+  - persist
+  - encoded
+benign_explanations:
+- Deployment scripts legitimately encode arguments; the task target path decides
+verify:
+- artifact: command_history
+  params: {}
+cold_start: true

@@ -1,0 +1,26 @@
+id: disk.wer_crash_forensic_tool
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - wer_report
+signal:
+  weight: 2.0
+  group: disk_execution
+  level: 1
+  confidence: 0.65
+  description: A WER report names a forensic/attack tool as the crashed or dump-producing application
+    — execution evidence with a timestamp when prefetch and BAM are gone.
+  status: experimental
+  rationale: Crash reports of credential tools are a classic artifact of failed or detected dump attempts.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1003 https://attack.mitre.org/techniques/T1003/
+attack:
+- technique: T1003
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

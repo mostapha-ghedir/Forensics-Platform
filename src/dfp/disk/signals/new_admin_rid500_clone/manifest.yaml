@@ -1,0 +1,28 @@
+id: disk.new_admin_rid500_clone
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - sam_account
+signal:
+  weight: 2.0
+  group: disk_accounts
+  level: 1
+  confidence: 0.6
+  description: A local account with RID >= 1000 (non-builtin) present in the SAM — new accounts outlive
+    event 4720 and are the durable half of account creation.
+  status: experimental
+  rationale: The SAM is the authoritative account list; the RID range separates well-known accounts from
+    created ones.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1136.001 https://attack.mitre.org/techniques/T1136/001/
+attack:
+- technique: T1136.001
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

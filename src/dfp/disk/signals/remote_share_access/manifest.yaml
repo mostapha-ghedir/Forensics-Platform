@@ -1,0 +1,28 @@
+id: disk.remote_share_access
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - event_record
+signal:
+  weight: 2.0
+  group: disk_lateral
+  level: 1
+  confidence: 0.6
+  description: Events 5140/5145 (network share accessed / share file accessed) with a remote source address
+    — SMB-based lateral movement evidence on the destination host.
+  status: experimental
+  rationale: Share access from another host is the read/write half of SMB lateral movement; the detail
+    carries the source address for correlation.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1021.002 https://attack.mitre.org/techniques/T1021/002/
+attack:
+- technique: T1021.002
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

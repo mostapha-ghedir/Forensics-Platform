@@ -1,0 +1,149 @@
+description: positive case
+artifacts:
+  fw_event:
+  - source_path: \Windows\pfirewall.log
+    time: '2026-12-01T12:00:00Z'
+    action: ALLOW
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 10.0.0.0
+    remote_port: 4400
+  - source_path: \Windows\pfirewall.log
+    time: '2026-12-01T12:00:10Z'
+    action: ALLOW
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 10.0.0.1
+    remote_port: 4401
+  - source_path: \Windows\pfirewall.log
+    time: '2026-12-01T12:00:20Z'
+    action: ALLOW
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 10.0.0.2
+    remote_port: 4402
+  - source_path: \Windows\pfirewall.log
+    time: '2026-12-01T12:00:30Z'
+    action: ALLOW
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 10.0.0.3
+    remote_port: 4403
+  - source_path: \Windows\pfirewall.log
+    time: '2026-12-01T12:00:40Z'
+    action: ALLOW
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 10.0.0.4
+    remote_port: 4404
+  - source_path: \Windows\pfirewall.log
+    time: '2026-12-01T12:00:50Z'
+    action: ALLOW
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 10.0.0.5
+    remote_port: 4405
+  - source_path: \Windows\pfirewall.log
+    time: '2026-12-01T12:01:00Z'
+    action: ALLOW
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 10.0.0.6
+    remote_port: 4406
+  - source_path: \Windows\pfirewall.log
+    time: '2026-12-01T12:01:10Z'
+    action: ALLOW
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 10.0.0.7
+    remote_port: 4407
+  - source_path: \Windows\pfirewall.log
+    time: '2026-12-01T12:01:20Z'
+    action: ALLOW
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 10.0.0.8
+    remote_port: 4408
+  - source_path: \Windows\pfirewall.log
+    time: '2026-12-01T12:01:30Z'
+    action: ALLOW
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 10.0.0.9
+    remote_port: 4409
+  - source_path: \Windows\pfirewall.log
+    time: '2026-12-01T12:01:40Z'
+    action: ALLOW
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 10.0.0.0
+    remote_port: 4410
+  - source_path: \Windows\pfirewall.log
+    time: '2026-12-01T12:01:50Z'
+    action: ALLOW
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 10.0.0.1
+    remote_port: 4411
+  - source_path: \Windows\pfirewall.log
+    time: '2026-12-01T12:02:00Z'
+    action: ALLOW
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 10.0.0.2
+    remote_port: 4412
+  - source_path: \Windows\pfirewall.log
+    time: '2026-12-01T12:02:10Z'
+    action: ALLOW
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 10.0.0.3
+    remote_port: 4413
+  - source_path: \Windows\pfirewall.log
+    time: '2026-12-01T12:02:20Z'
+    action: ALLOW
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 10.0.0.4
+    remote_port: 4414
+  - source_path: \Windows\pfirewall.log
+    time: '2026-12-01T12:02:30Z'
+    action: ALLOW
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 10.0.0.5
+    remote_port: 4415
+expect:
+  any_hits: true

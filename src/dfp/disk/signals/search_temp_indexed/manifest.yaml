@@ -1,0 +1,25 @@
+id: disk.search_temp_indexed
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - search_entry
+signal:
+  weight: 1.0
+  group: disk_staging
+  level: 1
+  confidence: 0.45
+  description: The search index crawled files under Temp directories — even throwaway staging content
+    left an index memory.
+  status: draft
+  rationale: Index coverage of Temp is unusual (Windows usually excludes it), so those rows are deliberate
+    placement evidence.
+  weight_basis: expert_guess
+  references: []
+attack: []
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

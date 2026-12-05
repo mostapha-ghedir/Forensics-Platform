@@ -1,0 +1,74 @@
+description: vssadmin prefetch + 821 event + deletion burst
+artifacts:
+  prefetch_entry:
+  - filename: VSSADMIN.EXE
+    source_path: \Windows\Prefetch\VSSADMIN.EXE-1234ABCD.pf
+    version: 30
+    run_count: 2
+    last_run_time: '2026-12-02T11:20:00Z'
+    volume_serial: A1B2C3D4
+    source_ref: prefetch:VSSADMIN.EXE
+  event_record:
+  - channel: System
+    provider: Microsoft-Windows-VolumeShadowCopy
+    record_id: 20
+    event_id: 821
+    time: '2026-12-02T11:22:00Z'
+    computer: WIN-TEST
+    level: 0
+    detail: '{}'
+    source_ref: evtx:#20
+  usn_record:
+  - mft_ref: 100
+    parent_mft_ref: 5
+    usn: 10
+    timestamp: '2026-12-02T11:30:00Z'
+    reason: '0x00000200'
+    reason_names: FILE_DELETE|CLOSE
+    file_attributes: ARCHIVE
+    name: a.exe
+    volume_offset: 1048576
+    source_ref: usn:10@1048576
+  - mft_ref: 100
+    parent_mft_ref: 5
+    usn: 11
+    timestamp: '2026-12-02T11:30:20Z'
+    reason: '0x00000200'
+    reason_names: FILE_DELETE|CLOSE
+    file_attributes: ARCHIVE
+    name: b.exe
+    volume_offset: 1048576
+    source_ref: usn:11@1048576
+  - mft_ref: 100
+    parent_mft_ref: 5
+    usn: 12
+    timestamp: '2026-12-02T11:30:40Z'
+    reason: '0x00000200'
+    reason_names: FILE_DELETE|CLOSE
+    file_attributes: ARCHIVE
+    name: c.exe
+    volume_offset: 1048576
+    source_ref: usn:12@1048576
+  - mft_ref: 100
+    parent_mft_ref: 5
+    usn: 13
+    timestamp: '2026-12-02T11:30:55Z'
+    reason: '0x00000200'
+    reason_names: FILE_DELETE|CLOSE
+    file_attributes: ARCHIVE
+    name: d.exe
+    volume_offset: 1048576
+    source_ref: usn:13@1048576
+  - mft_ref: 100
+    parent_mft_ref: 5
+    usn: 14
+    timestamp: '2026-12-02T11:31:10Z'
+    reason: '0x00000200'
+    reason_names: FILE_DELETE|CLOSE
+    file_attributes: ARCHIVE
+    name: e.exe
+    volume_offset: 1048576
+    source_ref: usn:14@1048576
+expect:
+  findings:
+  - disk.ransomware_prep

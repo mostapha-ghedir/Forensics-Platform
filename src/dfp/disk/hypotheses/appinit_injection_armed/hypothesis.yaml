@@ -1,0 +1,17 @@
+title: AppInit DLL injection armed
+description: 'AppInit_DLLs names a DLL and LoadAppInit_DLLs enables it: nearly every GUI process loads
+  the attacker DLL.'
+prior: -2.0
+synergy: 1.0
+roles:
+  appinit:
+    signal: disk.appinit_load_armed
+    required: true
+relations: []
+benign_explanations:
+- Legacy input-method and accessibility software used this decades ago; the DLL path signature separates
+  them
+verify:
+- artifact: registry_value
+  params: {}
+cold_start: true

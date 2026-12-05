@@ -1,0 +1,28 @@
+id: disk.sysmon_network_event
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - event_record
+signal:
+  weight: 1.5
+  group: disk_command_control
+  level: 1
+  confidence: 0.6
+  description: Sysmon event 3 (network connection) rows survive on disk with process/image + destination
+    — network telemetry even when the Security log is cleared.
+  status: experimental
+  rationale: Sysmon operational channels are often overlooked by attackers clearing Security/System; the
+    rows carry the process-to-destination mapping.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1071 https://attack.mitre.org/techniques/T1071/
+attack:
+- technique: T1071
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

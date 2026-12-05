@@ -1,0 +1,16 @@
+description: lsass dump staged in Temp
+artifacts:
+  file_record:
+  - path: \Users\user\AppData\Local\Temp\lsass.dmp
+    name: lsass.dmp
+    extension: dmp
+    size: 52428800
+    is_dir: false
+    is_deleted: false
+    meta_addr: null
+    volume_offset: 1048576
+    ads_name: null
+    mtime: '2026-12-01T12:05:00Z'
+    source_ref: file:\Users\user\AppData\Local\Temp\lsass.dmp
+expect:
+  any_hits: true

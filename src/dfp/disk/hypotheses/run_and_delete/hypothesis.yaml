@@ -1,0 +1,19 @@
+title: Binary executed then deleted
+description: Prefetch proves execution and the USN journal records the deletion of the same name — the
+  run-and-delete pattern of droppers and one-shot tools.
+prior: -1.5
+synergy: 1.0
+roles:
+  rd:
+    signal: disk.executed_then_deleted
+    required: true
+relations: []
+benign_explanations:
+- Self-updaters delete their old versions; the same name reappearing in newer prefetch entries is the
+  updater signature
+verify:
+- artifact: prefetch_entry
+  params: {}
+- artifact: usn_record
+  params: {}
+cold_start: true

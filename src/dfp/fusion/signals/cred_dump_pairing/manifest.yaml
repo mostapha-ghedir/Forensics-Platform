@@ -1,0 +1,27 @@
+id: fusion.cred_dump_pairing
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - handle
+  - file_record
+signal:
+  weight: 2.0
+  group: fusion_credential_access
+  confidence: 0.7
+  description: 'Memory shows a handle into lsass while the disk holds a credential dump artifact: paired
+    evidence of LSASS credential dumping no single source provides.'
+  status: experimental
+  rationale: 'Memory-side lsass access plus a disk-side dump file is the complete T1003.001 pattern: access
+    observed where it happened, output observed where it landed.'
+  references:
+  - MITRE ATT&CK T1003.001 https://attack.mitre.org/techniques/T1003/001/
+  weight_basis: expert_guess
+attack:
+- technique: T1003.001
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_case.yaml
+  negative:
+  - cases/negative_case.yaml

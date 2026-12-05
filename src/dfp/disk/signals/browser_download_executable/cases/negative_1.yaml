@@ -1,0 +1,15 @@
+description: negative case
+artifacts:
+  browser_history:
+  - browser: chrome
+    profile: Default
+    source_path: \Users\alice\AppData\Local\chrome\User Data\Default\History
+    entry_kind: download
+    url: http://x/doc.pdf
+    title: t
+    visit_time: null
+    target_path: C:\Users\alice\Downloads\doc.pdf
+    danger_type: null
+    search_term: null
+expect:
+  any_hits: false

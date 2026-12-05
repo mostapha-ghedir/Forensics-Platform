@@ -40,7 +40,47 @@ def build_table(
     out: list[dict[str, Any]] = []
     for i, raw in enumerate(rows):
         row = dict(raw)
-        for tf in ("create_time", "timestamp", "last_modified", "last_run_time", "load_time"):
+        for tf in (
+            "create_time",
+            "timestamp",
+            "last_modified",
+            "last_run_time",
+            "load_time",
+            "mtime",
+            "crtime",
+            "atime",
+            "last_write",
+            "time",
+            "deleted_time",
+            "si_crtime",
+            "si_mtime",
+            "fn_crtime",
+            "fn_mtime",
+            "target_crtime",
+            "target_mtime",
+            "target_atime",
+            "creation_time",
+            "visit_time",
+            "last_visit_time",
+            "compile_time",
+            "link_time",
+            "mod_time",
+            # disk pack v0.12.0 (ADR-0043): timestamp columns of the new disk
+            # artifact types — names added, none renamed, so old rows are unchanged
+            "command_time",
+            "event_time",
+            "created_time",
+            "modified_time",
+            "crawl_time",
+            "first_seen",
+            "last_seen",
+            "entry_time",
+            "last_login",
+            "password_last_set",
+            "last_failed_login",
+            "module_timestamp",
+            "last_activity",
+        ):
             if tf in row:
                 row[tf] = parse_time(row[tf])
         if artifact_type == "process" and not row.get("entity_id"):

@@ -43,6 +43,24 @@ STRINGS = {
         "note": "Scores are uncalibrated relative rankings, not probabilities.",
         "version": "version",
         "formula": "Score breakdown",
+        # disk evidence section (ADR-0036, disk-pack plan F.5)
+        "disk": "Disk evidence",
+        "disk.files": "Files (listing incl. deleted)",
+        "disk.deleted": "deleted",
+        "disk.usn": "Deletion journal (USN delete records)",
+        "disk.usn.window": "deletion window",
+        "disk.encryption": "Encryption status (BitLocker)",
+        "disk.encrypted": "encrypted — locked",
+        "disk.unlocked": "unlocked",
+        "disk.kff": "Known-file filtering (KFF)",
+        "disk.kff.known_clean": "known-clean",
+        "disk.kff.known_bad": "known-bad",
+        "disk.kff.unknown": "unknown",
+        "disk.kff.none": "no hash set was configured; everything stayed unknown",
+        "disk.carve": "Carved from unallocated space",
+        "disk.carve.validated": "structure-validated",
+        "disk.carve.none": "nothing carved",
+        "disk.none": "no disk artifacts for this evidence",
     },
     "ar": {
         "title": "تقرير التحليل",
@@ -75,6 +93,24 @@ STRINGS = {
         "note": "الدرجات ترتيب نسبي غير معايَر وليست احتمالات.",
         "version": "الإصدار",
         "formula": "تفصيل الدرجة",
+        # disk evidence section (ADR-0036, disk-pack plan F.5)
+        "disk": "أدلة القرص",
+        "disk.files": "الملفات (القائمة تشمل المحذوفة)",
+        "disk.deleted": "محذوفة",
+        "disk.usn": "سجل الحذف (سجلات حذف USN)",
+        "disk.usn.window": "نطاق الحذف",
+        "disk.encryption": "حالة التشفير (BitLocker)",
+        "disk.encrypted": "مشفّر — مغلق",
+        "disk.unlocked": "مفتوح",
+        "disk.kff": "تصفية الملفات المعروفة (KFF)",
+        "disk.kff.known_clean": "معروف-نظيف",
+        "disk.kff.known_bad": "معروف-خبيث",
+        "disk.kff.unknown": "غير معروف",
+        "disk.kff.none": "لم تُضبط أي مجموعة بصمات؛ كل شيء بقي غير معروف",
+        "disk.carve": "مُستخرج من المساحة غير المخصصة",
+        "disk.carve.validated": "مُتحقق من بنيته",
+        "disk.carve.none": "لا شيء مُستخرج",
+        "disk.none": "لا توجد منتجات قرص لهذا الدليل",
     },
 }
 
@@ -90,6 +126,154 @@ th,td{border:1px solid var(--line);padding:.35rem .6rem;text-align:start;vertica
 .mut{color:var(--mut)}code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
 ul.tree,ul.tree ul{list-style:none;padding-inline-start:1.2rem}
 """
+
+
+def _fmt_time(value) -> str:
+    return value.isoformat(timespec="seconds") if value is not None else "—"
+
+
+def _disk_html(tables: dict, t: dict) -> str:
+    """Disk evidence section (ADR-0036): volumes, deletion summary, encryption
+    status, KFF stats, carve stats. Empty string when there is nothing disk-side."""
+    e = escape
+    has_disk = any(
+        tables.get(k) is not None and tables[k].num_rows
+        for k in (
+            "disk_partition",
+            "disk_volume",
+            "file_record",
+            "event_record",
+            "carve_hit",
+            "bitlocker_state",
+            "usn_record",
+            "file_data_hash",
+            "service_entry",
+            "bam_entry",
+            "amcache_entry",
+            "shellbag_entry",
+            "browser_history",
+            "srum_entry",
+            "ntfs_log_record",
+            "vss_snapshot",
+        )
+    )
+    if not has_disk:
+        return ""
+
+    def rows(kind: str) -> list[dict]:
+        tbl = tables.get(kind)
+        return tbl.to_pylist() if tbl is not None else []
+
+    parts = [f"<h2>{e(t['disk'])}</h2>"]
+    vols = rows("disk_volume")
+    if vols:
+        parts.append(f"<h3>{e(t['disk.files'])}</h3><ul>")
+        for v in vols:
+            files = [
+                r for r in rows("file_record") if r.get("volume_offset") == v.get("offset_byte")
+            ]
+            deleted = [r for r in files if r.get("is_deleted")]
+            parts.append(
+                f"<li><code>{e(v.get('fs_type') or '?')}</code> "
+                f"offset {v.get('offset_byte')}: {len(files)} "
+                f"({len(deleted)} {e(t['disk.deleted'])})</li>"
+            )
+        parts.append("</ul>")
+    usn = [r for r in rows("usn_record") if "FILE_DELETE" in (r.get("reason_names") or "")]
+    if usn:
+        times = sorted(r["timestamp"] for r in usn if r.get("timestamp"))
+        if times:
+            parts.append(
+                f"<h3>{e(t['disk.usn'])}</h3><p>{len(usn)} · "
+                f"{e(t['disk.usn.window'])}: {_fmt_time(times[0])} — {_fmt_time(times[-1])}</p>"
+            )
+    bl = rows("bitlocker_state")
+    if bl:
+        parts.append(f"<h3>{e(t['disk.encryption'])}</h3><ul>")
+        for b in bl:
+            state = t["disk.encrypted"] if b.get("encrypted") else t["disk.unlocked"]
+            parts.append(
+                f"<li>{e(str(b.get('partition_slot')))}: {e(state)}"
+                + (f" ({e(b.get('protector') or '')})" if b.get("protector") else "")
+                + "</li>"
+            )
+        parts.append("</ul>")
+    kff = rows("file_data_hash")
+    if kff:
+        counts: dict[str, int] = {}
+        for r in kff:
+            counts[r.get("kff_status") or "unknown"] = (
+                counts.get(r.get("kff_status") or "unknown", 0) + 1
+            )
+        if set(counts) - {"unknown"}:
+            parts.append(f"<h3>{e(t['disk.kff'])}</h3><p>")
+            parts.append(
+                " · ".join(
+                    f"{counts.get(k, 0)} {e(t['disk.kff.' + k])}"
+                    for k in ("known_clean", "known_bad", "unknown")
+                    if counts.get(k)
+                )
+            )
+            parts.append("</p>")
+        else:
+            parts.append(f"<h3>{e(t['disk.kff'])}</h3><p>{e(t['disk.kff.none'])}</p>")
+    carve = rows("carve_hit")
+    if carve:
+        by_type: dict[str, list] = {}
+        for r in carve:
+            by_type.setdefault(r.get("file_type") or "?", []).append(r)
+        parts.append(f"<h3>{e(t['disk.carve'])}</h3><ul>")
+        for ft, hits in sorted(by_type.items()):
+            validated = sum(1 for h in hits if h.get("validated"))
+            parts.append(
+                f"<li><code>{e(ft)}</code>: {len(hits)} "
+                f"({validated} {e(t['disk.carve.validated'])})</li>"
+            )
+        # recovered deleted content with explicit recovery status (ADR-0038)
+        recovered = [r for r in rows("carve_hit") if r.get("recovery_status")]
+        if recovered:
+            complete = sum(1 for r in recovered if r.get("recovery_status") == "complete")
+            parts.append(
+                f"<li>{len(recovered)} MFT-recovered files "
+                f"({complete} complete, {len(recovered) - complete} partial)</li>"
+            )
+        parts.append("</ul>")
+    # activity & recovery section (ADR-0040/0041): amcache inventory,
+    # shellbags browsing history, browser history, SRUM usage, $LogFile
+    # transactions, VSS historical views
+    activity: list[str] = []
+    amc = rows("amcache_entry")
+    if amc:
+        activity.append(f"<li>Amcache entries: {len(amc)} (application inventory + SHA-1s)</li>")
+    sb = rows("shellbag_entry")
+    if sb:
+        activity.append(f"<li>Shellbags: {len(sb)} folder-access entries</li>")
+    hist = rows("browser_history")
+    if hist:
+        browsers = sorted({(r.get("browser") or "?") for r in hist})
+        activity.append(
+            f"<li>Browser history: {len(hist)} rows ({', '.join(e(b) for b in browsers)})</li>"
+        )
+    srum = rows("srum_entry")
+    if srum:
+        usage = [r for r in srum if r.get("app_id")]
+        activity.append(f"<li>SRUM: {len(usage)} decoded usage rows</li>")
+    logf = rows("ntfs_log_record")
+    if logf:
+        activity.append(f"<li>NTFS $LogFile: {len(logf)} transaction records</li>")
+    snaps = rows("vss_snapshot")
+    if snaps:
+        historical = sum(r.get("historical_files") or 0 for r in snaps)
+        missing = sum(r.get("missing_from_live") or 0 for r in snaps)
+        activity.append(
+            f"<li>VSS snapshots: {len(snaps)} ({historical} files reconstructed, "
+            f"{missing} no longer on the live volume)</li>"
+        )
+    if activity:
+        parts.append("<h3>Activity & historical evidence</h3><ul>")
+        parts.extend(activity)
+        parts.append("</ul>")
+    return "".join(parts)
 
 
 def _tree_html(nodes: list[dict]) -> str:
@@ -168,6 +352,7 @@ def render_report(case: Case, evidence_ref: str, *, lang: str = "en") -> str:
                 f"{e(a['technique'])} (ATT&amp;CK v{e(a['attack_version'])})" for a in f["attack"]
             )
             parts.append(f"<p><b>{e(t['attack'])}:</b> {techniques}</p>")
+    parts.append(_disk_html(tables, t))
     parts.append(f"<h2>{e(t['tree'])}</h2>{_tree_html(tree)}")
     parts.append(
         f"<h2>{e(t['custody'])}</h2><p>{n_entries} {e(t['entries'])} — {e(t['valid'])}</p>"

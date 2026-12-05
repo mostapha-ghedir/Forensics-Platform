@@ -1,0 +1,25 @@
+id: disk.srum_long_running_unknown_app
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - srum_entry
+signal:
+  weight: 1.5
+  group: disk_execution
+  level: 1
+  confidence: 0.5
+  description: SRUM app-usage rows for user-path applications with long total duration — long-lived non-system
+    processes (implants stay resident by design).
+  status: draft
+  rationale: Durations from the usage table quantify residency, which prefetch cannot (it only counts
+    launches).
+  weight_basis: expert_guess
+  references: []
+attack: []
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

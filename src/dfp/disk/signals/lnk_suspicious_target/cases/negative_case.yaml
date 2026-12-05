@@ -1,0 +1,19 @@
+description: only standard application shortcuts and documents
+artifacts:
+  lnk_entry:
+  - source_path: \Users\user\AppData\Roaming\Microsoft\Windows\Recent\report.docx.lnk
+    target_path: C:\Users\user\Documents\report.docx
+    machine_id: win-test
+    source_ref: lnk:\Recent\report.docx.lnk
+  jumplist_entry:
+  - source_path: \Users\user\AppData\Roaming\Microsoft\Windows\Recent\AutomaticDestinations\b2c3d4e5.automaticDestinations-ms
+    app_id: b2c3d4e5
+    entry_kind: destlist
+    target_path: C:\Users\user\Documents\budget.xlsx
+    hostname: WIN-TEST
+    entry_number: 2
+    pinned: false
+    last_modified: '2026-11-20T14:05:00Z'
+    source_ref: jumplist:DestList@b2c3d4e5
+expect:
+  any_hits: false

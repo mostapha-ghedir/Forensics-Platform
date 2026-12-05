@@ -4,9 +4,17 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
+
+# The eval/ harness is intentionally not part of every distribution (it is
+# published separately). Skip these tests when it is absent instead of failing.
+pytest_missing_eval = pytest.mark.skipif(
+    not (ROOT / "eval").is_dir(),
+    reason="eval/ harness not shipped in this distribution",
+)
 
 
 def _setup(tmp_path: Path, truth: dict):
@@ -43,6 +51,7 @@ def _run(corpus, truth_dir, manifest):
         sys.path.remove(str(ROOT / "eval"))
 
 
+@pytest_missing_eval
 def test_self_derived_or_unlabeled_truth_is_skipped_not_scored(tmp_path):
     for kind in ("unlabeled", "regression_only", None):
         truth = {"expect_findings": ["memory.hidden_process_candidate"]}
@@ -55,11 +64,13 @@ def test_self_derived_or_unlabeled_truth_is_skipped_not_scored(tmp_path):
         assert "not 'independent'" in r["skipped"][0]["reason"]
 
 
+@pytest_missing_eval
 def test_independent_truth_must_name_its_labeller_and_source(tmp_path):
     r = _run(*_setup(tmp_path, {"kind": "independent", "expect_findings": []}))
     assert r["items"] == [] and "labelled_by" in r["skipped"][0]["reason"]
 
 
+@pytest_missing_eval
 def test_calibration_refuses_with_too_few_independent_images(tmp_path):
     corpus, truth_dir, manifest = _setup(
         tmp_path, {"kind": "independent", "labelled_by": "a", "source": "b", "expect_findings": []}

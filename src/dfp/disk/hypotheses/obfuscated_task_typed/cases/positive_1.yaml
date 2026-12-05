@@ -1,0 +1,11 @@
+description: Task created via typed obfuscated command (positive)
+artifacts:
+  command_history:
+  - source_path: \Users\alice\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_history.txt
+    kind: psreadline
+    command: schtasks /create /tn up /tr powershell -enc SQBFAFgA /sc minute
+    command_time: null
+    sequence: 0
+expect:
+  findings:
+  - disk.obfuscated_task_typed

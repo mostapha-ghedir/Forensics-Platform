@@ -1,0 +1,28 @@
+id: disk.ifeo_persistence
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [registry_value]
+signal:
+  weight: 2.0
+  group: disk_persistence
+  confidence: 0.7
+  baseline_artifact: registry_value
+  description: >
+    An Image File Execution Options Debugger value: launching the named binary executes
+    the attacker's instead — persistence that also hijacks accessibility binaries.
+  status: experimental
+  rationale: >
+    A Debugger value under Image File Execution Options makes Windows launch the
+    debugger path instead of the target binary; attackers use it for persistence and
+    sticky-key hijacks (T1546.012). Only legitimate IFEO values are GlobalFlag/Debugger
+    set by MS troubleshooting tools, which baselines cover.
+  references:
+    - "MITRE ATT&CK T1546.012 https://attack.mitre.org/techniques/T1546/012/"
+    - "SilentProcessExit https://forensics.wiki/windows_registry/#image-file-execution-options"
+  weight_basis: expert_guess
+attack:
+  - {technique: T1546.012, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_case.yaml]
+  negative: [cases/negative_case.yaml]

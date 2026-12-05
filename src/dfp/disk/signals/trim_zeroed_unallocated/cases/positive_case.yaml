@@ -1,0 +1,13 @@
+description: free space reads as zeros
+artifacts:
+  carve_hit:
+  - file_type: zero_filled_region
+    offset: 8388608
+    size: 2097152
+    sha256: null
+    content_path: null
+    source_region: unallocated
+    validated: true
+    source_ref: img:offset:8388608
+expect:
+  any_hits: true

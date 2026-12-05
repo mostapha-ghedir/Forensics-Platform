@@ -1,0 +1,8 @@
+description: large record id gap mid-log
+artifacts:
+  event_record:
+  - {channel: Security, provider: aud, record_id: 100, event_id: 4624, time: '2026-12-01T10:00:00Z', computer: W, level: 0, detail: '{}'}
+  - {channel: Security, provider: aud, record_id: 101, event_id: 4624, time: '2026-12-01T10:01:00Z', computer: W, level: 0, detail: '{}'}
+  - {channel: Security, provider: aud, record_id: 999, event_id: 4624, time: '2026-12-01T10:02:00Z', computer: W, level: 0, detail: '{}'}
+expect:
+  any_hits: true

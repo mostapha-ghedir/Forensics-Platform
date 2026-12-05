@@ -1,0 +1,16 @@
+title: Service launches a script interpreter
+description: A Windows service whose ImagePath runs PowerShell/cmd with obfuscation flags runs as SYSTEM
+  at boot — interpreter-based service persistence.
+prior: -1.5
+synergy: 1.0
+roles:
+  service:
+    signal: disk.service_powershell
+    required: true
+relations: []
+benign_explanations:
+- Almost nothing legitimate does this; check the service key write time against install logs
+verify:
+- artifact: service_entry
+  params: {}
+cold_start: true

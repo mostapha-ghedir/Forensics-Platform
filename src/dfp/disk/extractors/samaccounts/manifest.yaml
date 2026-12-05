@@ -1,0 +1,10 @@
+id: disk.samaccounts
+kind: extractor
+version: 0.1.0
+entrypoint: dfp.disk.extractors.samaccounts:DiskSamAccounts
+tier: deep
+applies_to: [disk]
+provides:
+  artifacts: [sam_account]
+requires:
+  artifacts: [file_record]

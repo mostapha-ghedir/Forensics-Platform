@@ -1,0 +1,28 @@
+id: disk.file_archive_staging
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - file_record
+signal:
+  weight: 1.5
+  group: disk_staging
+  level: 1
+  confidence: 0.5
+  description: Large archive files (> 100 MB) recently created in user/temp locations — collection staging
+    before movement.
+  status: experimental
+  rationale: Size + location + recency separate staged archives from installers (which land under Program
+    Files or Downloads from vendors).
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1560 https://attack.mitre.org/techniques/T1560/
+attack:
+- technique: T1560
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml
