@@ -1,0 +1,28 @@
+id: disk.fw_rdp_inbound
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - fw_event
+signal:
+  weight: 1.5
+  group: disk_lateral
+  level: 1
+  confidence: 0.55
+  description: Inbound firewall events on RDP (3389) — remote interactive attempts recorded at the network
+    layer, independent of logon events.
+  status: experimental
+  rationale: Inbound 3389 traffic with the log's own timestamps bounds remote access attempts even when
+    the Security log is cleared.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1021.001 https://attack.mitre.org/techniques/T1021/001/
+attack:
+- technique: T1021.001
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

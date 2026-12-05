@@ -1,0 +1,22 @@
+description: process created 10:30, binary deleted 11:30
+artifacts:
+  process:
+  - pid: 1234
+    ppid: 500
+    name: payload.exe
+    create_time: '2026-12-01T10:30:00Z'
+    eprocess_addr: 8192
+    image_path: C:\Users\user\AppData\Local\Temp\payload.exe
+  usn_record:
+  - mft_ref: 100
+    parent_mft_ref: 5
+    usn: 1
+    timestamp: '2026-12-01T11:30:00Z'
+    reason: '0x00000200'
+    reason_names: FILE_DELETE|CLOSE
+    file_attributes: ARCHIVE
+    name: payload.exe
+    volume_offset: 1048576
+    source_ref: usn:1@1048576
+expect:
+  any_hits: true

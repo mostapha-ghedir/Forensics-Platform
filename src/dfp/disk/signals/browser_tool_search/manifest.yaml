@@ -1,0 +1,27 @@
+id: disk.browser_tool_search
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - browser_history
+signal:
+  weight: 1.5
+  group: disk_reconnaissance
+  level: 1
+  confidence: 0.55
+  description: Search terms in browser history for attack tooling or how-to queries (mimikatz, crackmappro,
+    'bypass av', 'enable rdp') — operator preparation at the console.
+  status: experimental
+  rationale: Search terms record intent before tooling lands; useful when the download itself was cleaned.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1595 https://attack.mitre.org/techniques/T1595/
+attack:
+- technique: T1595
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

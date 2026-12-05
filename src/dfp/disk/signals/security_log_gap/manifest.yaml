@@ -1,0 +1,28 @@
+id: disk.security_log_gap
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - event_record
+signal:
+  weight: 1.5
+  group: disk_anti_forensics
+  level: 1
+  confidence: 0.5
+  description: A large forward gap between consecutive Security-channel record ids or timestamps — record
+    ranges that should exist and do not (log truncation or archival-then-delete without a 1102).
+  status: experimental
+  rationale: The record-id sequence is monotonic; a jump says rows were removed even when no clear event
+    was recorded.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1070.001 https://attack.mitre.org/techniques/T1070/001/
+attack:
+- technique: T1070.001
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

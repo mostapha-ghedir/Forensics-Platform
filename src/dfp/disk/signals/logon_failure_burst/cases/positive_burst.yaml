@@ -1,0 +1,53 @@
+description: six failed logons in four minutes
+artifacts:
+  event_record:
+  - channel: Security
+    provider: Microsoft-Windows-Security-Auditing
+    record_id: 4
+    event_id: 4625
+    time: '2026-12-01T11:00:00Z'
+    computer: WIN-TEST
+    level: 0
+    detail: '{}'
+  - channel: Security
+    provider: Microsoft-Windows-Security-Auditing
+    record_id: 5
+    event_id: 4625
+    time: '2026-12-01T11:00:30Z'
+    computer: WIN-TEST
+    level: 0
+    detail: '{}'
+  - channel: Security
+    provider: Microsoft-Windows-Security-Auditing
+    record_id: 6
+    event_id: 4625
+    time: '2026-12-01T11:01:00Z'
+    computer: WIN-TEST
+    level: 0
+    detail: '{}'
+  - channel: Security
+    provider: Microsoft-Windows-Security-Auditing
+    record_id: 7
+    event_id: 4625
+    time: '2026-12-01T11:01:30Z'
+    computer: WIN-TEST
+    level: 0
+    detail: '{}'
+  - channel: Security
+    provider: Microsoft-Windows-Security-Auditing
+    record_id: 8
+    event_id: 4625
+    time: '2026-12-01T11:02:00Z'
+    computer: WIN-TEST
+    level: 0
+    detail: '{}'
+  - channel: Security
+    provider: Microsoft-Windows-Security-Auditing
+    record_id: 9
+    event_id: 4625
+    time: '2026-12-01T11:03:30Z'
+    computer: WIN-TEST
+    level: 0
+    detail: '{}'
+expect:
+  any_hits: true

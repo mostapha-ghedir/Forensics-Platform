@@ -1,0 +1,31 @@
+id: disk.prefetch_forensic_tool
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - prefetch_entry
+signal:
+  weight: 1.5
+  group: disk_execution
+  confidence: 0.65
+  baseline_artifact: prefetch_entry
+  description: 'Windows prefetch records execution of known forensic/attack tooling (vssadmin, mimikatz,
+    psexec, rclone, ...): direct execution evidence the filesystem cannot provide.'
+  status: experimental
+  rationale: Prefetch files prove an executable ran (run count, last run). Seeing vssadmin or credential-dumping
+    tool names in prefetch indicates attack-tool execution (T1490/T1003).
+  references:
+  - MITRE ATT&CK T1490 https://attack.mitre.org/techniques/T1490/
+  - MITRE ATT&CK T1003 https://attack.mitre.org/techniques/T1003/
+  - Prefetch format documentation https://forensics.wiki/prefetch/
+  weight_basis: expert_guess
+attack:
+- technique: T1490
+  attack_version: '20.0'
+- technique: T1003
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_case.yaml
+  negative:
+  - cases/negative_case.yaml

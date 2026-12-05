@@ -1,0 +1,18 @@
+description: Log cleared near end of session (positive)
+artifacts:
+  timeline_event:
+  - time: '2026-12-01T11:00:00Z'
+    source: event_record
+    event_kind: log_cleared
+    summary: 'log_cleared: event 1102 in Security'
+    ref_entity_id: x
+    detail: '{}'
+  - time: '2026-12-01T11:10:00Z'
+    source: event_record
+    event_kind: event
+    summary: 'event: 4634 in Security'
+    ref_entity_id: y
+    detail: '{}'
+expect:
+  findings:
+  - disk.clear_before_exit

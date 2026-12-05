@@ -1,0 +1,12 @@
+id: disk.diskswap
+kind: extractor
+version: 0.1.0
+entrypoint: dfp.disk.extractors.diskswap:DiskSwap
+tier: deep
+applies_to: [disk]
+provides:
+  artifacts:
+  - string_hit
+requires:
+  artifacts:
+  - file_record

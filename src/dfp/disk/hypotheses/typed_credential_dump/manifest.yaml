@@ -1,0 +1,15 @@
+id: disk.typed_credential_dump
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: The shell history preserves an actual mimikatz/procdump/secretsdump invocation — intent
+    and tool in the operator's own text.
+  status: draft
+attack:
+- technique: T1003
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

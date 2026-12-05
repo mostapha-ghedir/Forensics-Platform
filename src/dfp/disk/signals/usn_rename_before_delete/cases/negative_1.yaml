@@ -1,0 +1,21 @@
+description: negative case
+artifacts:
+  usn_record:
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:00:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_CREATE|CLOSE
+    file_attributes: ARCHIVE
+    name: tool.exe
+  - mft_ref: 112
+    parent_mft_ref: 5
+    usn: 5
+    timestamp: '2026-12-01T11:05:00Z'
+    reason: '0x00000100'
+    reason_names: FILE_DELETE|CLOSE
+    file_attributes: ARCHIVE
+    name: doc.txt
+expect:
+  any_hits: false

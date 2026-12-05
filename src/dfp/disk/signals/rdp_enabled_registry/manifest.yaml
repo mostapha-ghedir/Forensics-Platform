@@ -1,0 +1,28 @@
+id: disk.rdp_enabled_registry
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - registry_value
+signal:
+  weight: 1.5
+  group: disk_remote_access
+  level: 1
+  confidence: 0.55
+  description: RDP enabled through fDenyTSConnections=0 — remote interactive logon capability confirmed
+    from the registry (the event log only shows logons, not enablement).
+  status: experimental
+  rationale: Enabling RDP is the durable precondition of RDP-based access; combined with new local accounts
+    it is takeover preparation.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1021.001 https://attack.mitre.org/techniques/T1021/001/
+attack:
+- technique: T1021.001
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

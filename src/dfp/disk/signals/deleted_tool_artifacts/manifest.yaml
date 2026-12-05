@@ -1,0 +1,26 @@
+id: disk.deleted_tool_artifacts
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [file_record]
+signal:
+  weight: 1.5
+  group: disk_deletion
+  confidence: 0.6
+  baseline_artifact: file_record
+  description: >
+    Known forensic/attack tooling appears as DELETED file entries: the attacker used the
+    tools and removed them (indicator removal).
+  status: experimental
+  rationale: >
+    Deleted entries for tooling binaries (mimikatz, rclone, SharpHound, ...) show both
+    the tool use and its cover-up; the name survives in the listing/USN even after the
+    content is gone (T1070.004).
+  references:
+    - "MITRE ATT&CK T1070.004 https://attack.mitre.org/techniques/T1070/004/"
+  weight_basis: expert_guess
+attack:
+  - {technique: T1070.004, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_case.yaml]
+  negative: [cases/negative_case.yaml]

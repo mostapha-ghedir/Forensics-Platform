@@ -4,8 +4,15 @@ Open-source **digital forensics platform for Windows**. It analyses ONE evidence
 (memory image first; disk is a second pack) and explains every conclusion with a traceable
 evidence chain.
 
-**Status: v0.1 — real-image validated.** The full pipeline is implemented and tested on synthetic
-fixtures and on real memory images (MemLabs Labs 0–6, Volatility Challenge).
+**Status: v0.2 — real-image validated (memory). Disk pack v0.6.0 (schema v0.12.0): case-validated** (35
+extractor modules producing 35 artifact types incl. USN journal, MFT deep-dive with $LogFile/$Secure,
+prefetch, recycle bin, tasks, LNK/jump lists, VSS snapshots with divergence, SRUM, registry with
+Amcache/ShimCache/UserAssist decoding, ESE (SRUM/WebCache/BITS/search index), FAT/exFAT deleted-entry
+recovery, WMI subscriptions, SAM accounts, firewall/WER/PSReadLine/shell histories, reparse points,
+pagefile strings, carving incl. free clusters, and BitLocker unlock via clear key, supplied FVEK or
+recovery password; 162 disk signals and 65 disk hypotheses with 578 YAML cases; see
+`docs/adr/ADR-0038..0043`, `docs/agent/STATE.md` and `CHANGELOG.md`). The full pipeline is implemented
+and tested on synthetic fixtures and on real memory images (MemLabs Labs 0–6, Volatility Challenge).
 
 ```
 evidence (read-only, by path)
@@ -31,7 +38,7 @@ That single command:
 
 1. Checks for Python 3.12+
 2. Creates a virtual environment (`venv/`)
-3. Installs dependencies (core, volatility3, dev tools; `yara-python` if C++ build tools are present)
+3. Installs dependencies (core, volatility3, disk parsers, dev tools; `yara-python` if C++ build tools are present)
 4. Runs the self-check (`doctor`)
 5. Runs the test suite
 6. Creates an empty workspace case
@@ -49,12 +56,13 @@ That single command:
 | `--help`, `/?` | Show help |
 
 The launcher is a single self-contained file. If `yara-python` fails to build (no MS C++ Build
-Tools), it falls back gracefully to `.[dev,volatility]` and YARA-based signals report `skipped`.
+Tools), it falls back gracefully to `.[dev,volatility,disk]` and YARA-based signals report `skipped`.
 
 ### Manual setup (any OS)
 
 ```
-pip install -e ".[dev]"
+pip install -e ".[dev]"          # core + test tooling
+pip install -e ".[dev,disk]"     # add the disk pack's parsers (pytsk3, regipy, ...)
 pytest ; ruff check . ; lint-imports
 dfp case init ./cases/x --name x
 dfp serve
@@ -68,13 +76,23 @@ Requires Python >= 3.12.
 
 1. **Evidence ingestion** — Add memory images by path. Evidence is **never** uploaded or copied;
    it is read-only and must live outside the case folder.
-2. **Extraction** — 24+ Volatility 3 extractors run in **isolated processes** (triage + deep tiers).
+2. **Extraction** — 24+ Volatility 3 extractors plus the disk pack: partitions, file listings
+   incl. deleted, registry hives (Amcache/ShimCache/UserAssist/ShellBag decoding), EVTX, MFT
+   deep-dive (data runs, $LogFile, $Secure, ADS, reparse points, object ids), USN journal,
+   prefetch, recycle bin, scheduled tasks, services, unified timeline, shortcuts/jump lists,
+   VSS snapshots with block-level divergence, SRUM, ESE databases (WebCache, BITS, search
+   index), FAT/exFAT deleted-entry recovery, WMI subscriptions, SAM accounts, device/mount
+   history, MRU lists, firewall/WER/PSReadLine and shell histories, cloud-sync inventory,
+   pagefile strings, strings, carving incl. free clusters, known-file filtering, and BitLocker
+   unlock via clear key / supplied FVEK / recovery password — all in **isolated processes**
+   (triage + deep tiers).
    Heavy engines (Volatility 3, MemProcFS, future Rust) stay behind the extractor contract.
 3. **Artifacts** — Immutable Parquet files, each row carrying full provenance
    (`evidence_key`, extractor id + version, `run_id`, source reference).
 4. **Graph** — Entity/relation graph (processes, connections, handles, memory regions).
-5. **Signals** — 100+ declarative SQL signals with ATT&CK mappings, confidence scores, and
-   lifecycle fields. Each ships with >=1 positive and >=1 negative test case.
+5. **Signals** — 300+ declarative SQL signals (162 disk, 137 memory, 7 fusion) with ATT&CK
+   mappings, confidence scores, and lifecycle fields. Each ships with >=1 positive and >=1
+   negative test case.
 6. **Reasoner** — Hypothesis evaluation with evidence accumulation, clustering, and targeted
    verification (only the checks that would change the verdict).
 7. **Findings** — Ranked findings with evidence chains, benign explanations, and ATT&CK techniques.

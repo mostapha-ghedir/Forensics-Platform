@@ -129,7 +129,13 @@ def enrich_with_baselines(
 
     def rows_of(artifact: str, entity_id: str) -> list[dict[str, Any]]:
         if artifact not in grouped:
-            key = "entity_id" if artifact == "process" else "owner_entity_id"
+            # process rows are grouped by their own entity_id; memory-pack
+            # artifacts by their owning process; disk artifacts (no owner
+            # columns) by their own entity_id.
+            has_owner = artifact != "process" and any(
+                f.name == "owner_entity_id" for f in tables[artifact].schema
+            )
+            key = "owner_entity_id" if has_owner else "entity_id"
             index: dict[Any, list[dict[str, Any]]] = {}
             for r in tables[artifact].to_pylist():
                 index.setdefault(r.get(key), []).append(r)
@@ -200,7 +206,10 @@ _HITS_SCHEMA = pa.schema(
         ("grp", pa.string()),
         ("confidence", pa.float64()),
         ("level", pa.int64()),
-        ("benign", pa.int64()),  # >0: a baseline rule explains this hit away; meta-signals ignore it
+        (
+            "benign",
+            pa.int64(),
+        ),  # >0: a baseline rule explains this hit away; meta-signals ignore it
     ]
 )
 _TACTICS_SCHEMA = pa.schema([("signal_id", pa.string()), ("tactic", pa.string())])
@@ -255,9 +264,14 @@ def register_meta_tables(
         pa.Table.from_pylist(
             [
                 {
-                    "signal_id": h.signal_id, "entity_id": h.entity_id, "summary": h.summary,
-                    "weight": float(h.weight), "grp": h.group, "confidence": float(h.confidence),
-                    "level": h.level, "benign": len(h.baseline_matches),
+                    "signal_id": h.signal_id,
+                    "entity_id": h.entity_id,
+                    "summary": h.summary,
+                    "weight": float(h.weight),
+                    "grp": h.group,
+                    "confidence": float(h.confidence),
+                    "level": h.level,
+                    "benign": len(h.baseline_matches),
                 }
                 for h in hits
             ],
@@ -274,9 +288,13 @@ def register_meta_tables(
     _replace_table(
         con,
         "signal_tactics",
-        pa.Table.from_pylist([{"signal_id": s, "tactic": t} for s, t in sorted(pairs)], schema=_TACTICS_SCHEMA),
+        pa.Table.from_pylist(
+            [{"signal_id": s, "tactic": t} for s, t in sorted(pairs)], schema=_TACTICS_SCHEMA
+        ),
     )
-    _replace_table(con, "lineage", pa.Table.from_pylist(lineage_rows(graph), schema=_LINEAGE_SCHEMA))
+    _replace_table(
+        con, "lineage", pa.Table.from_pylist(lineage_rows(graph), schema=_LINEAGE_SCHEMA)
+    )
 
 
 def run_signals(
@@ -301,9 +319,7 @@ def run_signals(
         out: list[SignalHit] = []
         for level in sorted(by_level):
             if level > 1:
-                register_meta_tables(
-                    con, known, graph, tactic_entries or entries, tactic_overrides
-                )
+                register_meta_tables(con, known, graph, tactic_entries or entries, tactic_overrides)
             batch = [hit for e in by_level[level] for hit in run_signal(con, e)]
             if level == 1:
                 batch = enrich_with_baselines(batch, tables, by_level[level])

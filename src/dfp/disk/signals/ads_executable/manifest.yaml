@@ -1,0 +1,27 @@
+id: disk.ads_executable
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [file_record]
+signal:
+  weight: 1.5
+  group: disk_persistence
+  confidence: 0.7
+  baseline_artifact: file_record
+  description: >
+    An executable NTFS alternate data stream behind a benign-looking file name (e.g.
+    readme.txt:hidden.exe): content hidden from every regular file listing.
+  status: experimental
+  rationale: >
+    NTFS alternate data streams hide executable content behind a carrier file; the
+    classic attack pattern launches the stream directly. Zone.Identifier streams are
+    benign metadata and are not executable extensions (T1564.004).
+  references:
+    - "MITRE ATT&CK T1564.004 https://attack.mitre.org/techniques/T1564/004/"
+    - "Alternate Data Streams https://forensics.wiki/alternate_data_streams/"
+  weight_basis: expert_guess
+attack:
+  - {technique: T1564.004, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_case.yaml]
+  negative: [cases/negative_case.yaml]

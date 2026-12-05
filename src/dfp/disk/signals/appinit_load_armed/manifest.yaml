@@ -1,0 +1,27 @@
+id: disk.appinit_load_armed
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - registry_value
+signal:
+  weight: 3.0
+  group: disk_persistence
+  level: 1
+  confidence: 0.8
+  description: AppInit_DLLs names a DLL AND LoadAppInit_DLLs is enabled — the two-value combination that
+    actually arms the injection mechanism (either alone is inert).
+  status: experimental
+  rationale: The mechanism needs both values; the pair is armed persistence, a single value is not.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1546.010 https://attack.mitre.org/techniques/T1546/010/
+attack:
+- technique: T1546.010
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

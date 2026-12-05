@@ -1,0 +1,28 @@
+id: disk.fw_drop_burst
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - fw_event
+signal:
+  weight: 2.0
+  group: disk_command_control
+  level: 1
+  confidence: 0.6
+  description: A burst of outbound firewall DROPs (>= 20 in 10 minutes to one remote endpoint) — beaconing
+    against a blocked or dead C2.
+  status: experimental
+  rationale: Retry cadence to one address is the beacon signature; drops mean the firewall denied it,
+    which malware ignores.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1071 https://attack.mitre.org/techniques/T1071/
+attack:
+- technique: T1071
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

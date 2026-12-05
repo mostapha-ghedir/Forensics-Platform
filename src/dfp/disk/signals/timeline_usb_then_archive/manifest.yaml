@@ -1,0 +1,27 @@
+id: disk.timeline_usb_then_archive
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - timeline_event
+signal:
+  weight: 2.0
+  group: disk_staging
+  level: 1
+  confidence: 0.55
+  description: 'Correlation: archive creation/file events followed by removable device activity (device
+    attached / folder_accessed on a removable drive) — data staged onto USB media.'
+  status: experimental
+  rationale: Timeline order (archive written, then device seen) is the exfil- to-removable pattern from
+    independent artifacts.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1052.001 https://attack.mitre.org/techniques/T1052/001/
+attack:
+- technique: T1052.001
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

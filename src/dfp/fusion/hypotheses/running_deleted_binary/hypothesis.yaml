@@ -1,0 +1,20 @@
+title: Process running a binary deleted from disk (memory+disk fusion)
+description: 'Memory shows the process alive; disk shows its binary deleted — and when a
+  live handle to that file is still open, the deletion happened under the running process:
+  execution followed by anti-forensic cleanup.'
+prior: -1.0
+synergy: 1.5
+roles:
+  deleted_running:
+    signal: fusion.deleted_binary_running
+    required: true
+  open_handle:
+    signal: fusion.handle_deleted_file
+    required: false
+relations:
+- kind: edge
+  edge_kind: read
+  roles: [deleted_running, open_handle]
+benign_explanations:
+- Updaters can delete their old binary while a fresh process starts (deletion usually precedes the
+  new process creation)

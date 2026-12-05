@@ -1,0 +1,27 @@
+id: disk.sync_activity_recent
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - sync_trace
+signal:
+  weight: 1.5
+  group: disk_exfiltration
+  level: 1
+  confidence: 0.5
+  description: A cloud-sync client with recent activity whose sync root sits in user space — the exfiltration
+    channel a data-staging hypothesis can attach to.
+  status: experimental
+  rationale: Sync recency + scope bounds when the channel could have carried data; no content is read.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1567.002 https://attack.mitre.org/techniques/T1567/002/
+attack:
+- technique: T1567.002
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

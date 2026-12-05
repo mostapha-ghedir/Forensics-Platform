@@ -1,0 +1,11 @@
+description: positive case
+artifacts:
+  reparse_point:
+  - volume_offset: 1048576
+    mft_ref: 50
+    path: \Windows\Temp\link
+    tag: '0xa0000003'
+    tag_name: MOUNT_POINT
+    target_path: \??\C:\Users\Public\pwn
+expect:
+  any_hits: true

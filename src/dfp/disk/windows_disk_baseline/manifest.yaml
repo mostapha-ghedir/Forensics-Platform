@@ -1,0 +1,8 @@
+id: baseline.windows_disk
+kind: baseline
+version: 0.1.0
+baseline:
+  description: "Disk-side benign behaviors for Windows systems"
+  rules_file: "rules.yaml"
+provides:
+  baselines: ["windows_disk"]

@@ -1,0 +1,17 @@
+title: Audit policy changed
+description: Event 4719 records an audit-policy change — recording was reconfigured, usually right before
+  noisy activity or after it to stop the record.
+prior: -1.0
+synergy: 1.0
+roles:
+  audit:
+    signal: disk.audit_policy_changed
+    required: true
+relations: []
+benign_explanations:
+- Compliance tooling adjusts audit policy on schedule; the changed category and operator account in the
+  detail decide
+verify:
+- artifact: event_record
+  params: {}
+cold_start: true

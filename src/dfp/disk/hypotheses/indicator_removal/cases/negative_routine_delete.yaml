@@ -1,0 +1,14 @@
+description: no recovered executables, no cleared logs
+artifacts:
+  file_record:
+  - path: \Users\user\AppData\Local\Temp\cache.tmp
+    name: cache.tmp
+    extension: tmp
+    size: 1200
+    is_deleted: true
+    is_dir: false
+    mtime: '2025-01-01T00:00:00Z'
+    meta_addr: 201
+    volume_offset: 1048576
+expect:
+  findings: []

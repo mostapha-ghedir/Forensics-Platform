@@ -1,0 +1,13 @@
+description: mimikatz.exe resident data recovered from an unallocated MFT record
+artifacts:
+  carve_hit:
+  - file_type: mft_resident
+    offset: null
+    size: 641
+    sha256: cccc
+    content_path: /tmp/x/mft_37.bin
+    source_region: mft_resident
+    validated: true
+expect:
+  findings:
+  - disk.indicator_removal

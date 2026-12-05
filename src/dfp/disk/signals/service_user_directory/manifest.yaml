@@ -1,0 +1,29 @@
+id: disk.service_user_directory
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - service_entry
+signal:
+  weight: 2.0
+  group: disk_service
+  level: 1
+  confidence: 0.7
+  description: A service whose ImagePath lives in a user-writable directory — services run as SYSTEM,
+    so a user-writable binary means privilege escalation opportunity and persistence; installed software
+    uses Program Files.
+  status: experimental
+  rationale: The registry lists every service, not just new installs (7045 only records new ones), and
+    the path location is strong intent evidence.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1543.003 https://attack.mitre.org/techniques/T1543/003/
+attack:
+- technique: T1543.003
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

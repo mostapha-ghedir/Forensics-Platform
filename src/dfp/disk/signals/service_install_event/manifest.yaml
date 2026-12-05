@@ -1,0 +1,28 @@
+id: disk.service_install_event
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - event_record
+signal:
+  weight: 2.0
+  group: disk_service
+  level: 1
+  confidence: 0.7
+  description: Event 7045 (new service installed) with a service type or path outside the normal installer
+    pattern — the live install event, live-preferred across VSS duplicates.
+  status: experimental
+  rationale: 7045 is generated at install time only; it anchors when a suspicious service appeared even
+    when the service table is ambiguous.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1543.003 https://attack.mitre.org/techniques/T1543/003/
+attack:
+- technique: T1543.003
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

@@ -1,0 +1,23 @@
+description: lsass handle plus dump file
+artifacts:
+  handle:
+  - owner_pid: 4
+    handle_type: Process
+    target_name: \Device\HarddiskVolume3\Windows\System32\lsass.exe
+    granted_access: 2035711
+    source_ref: handle:4:2
+  file_record:
+  - path: \Users\user\AppData\Local\Temp\lsass.dmp
+    name: lsass.dmp
+    extension: dmp
+    size: 52428800
+    is_dir: false
+    is_deleted: false
+    meta_addr: null
+    volume_offset: 1048576
+    ads_name: null
+    mtime: '2026-12-01T12:05:00Z'
+    source_ref: file:\Users\user\AppData\Local\Temp\lsass.dmp
+expect:
+  findings:
+  - fusion.credential_dumping

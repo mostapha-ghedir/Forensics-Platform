@@ -1,0 +1,17 @@
+title: IFEO debugger redirect
+description: An Image File Execution Options Debugger value redirects launches of a named executable —
+  blocking security tools or replacing a system binary's execution.
+prior: -1.5
+synergy: 1.0
+roles:
+  ifeo:
+    signal: disk.ifeo_debugger_redirect
+    required: true
+relations: []
+benign_explanations:
+- Developers set Debuggers deliberately; the redirected image names tools, not system binaries, in that
+  case
+verify:
+- artifact: registry_value
+  params: {}
+cold_start: true

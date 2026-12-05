@@ -1,0 +1,16 @@
+title: WDigest plaintext credential caching enabled
+description: UseLogonCredential=1 re-enables plaintext credential storage in memory — the standard preparation
+  step before mimikatz-style extraction.
+prior: -1.0
+synergy: 1.0
+roles:
+  wdigest:
+    signal: disk.wdigest_plaintext_enabled
+    required: true
+relations: []
+benign_explanations:
+- Legacy auth scenarios rarely require it on modern builds
+verify:
+- artifact: registry_value
+  params: {}
+cold_start: true

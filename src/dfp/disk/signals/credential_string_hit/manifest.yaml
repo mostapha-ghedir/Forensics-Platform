@@ -1,0 +1,25 @@
+id: disk.credential_string_hit
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [string_hit]
+signal:
+  weight: 1.5
+  group: disk_credential_access
+  confidence: 0.5
+  description: >
+    Password-like strings (user:password pairs, key material headers)
+    recovered from the image, including unallocated space: credential
+    dumps and staging archives often leak these.
+  status: experimental
+  rationale: >
+    Credentials in files and archives fall under T1552.001; strings with
+    offsets give court-usable provenance for every hit.
+  references:
+    - "MITRE ATT&CK T1552.001 https://attack.mitre.org/techniques/T1552/001/"
+  weight_basis: expert_guess
+attack:
+  - {technique: T1552.001, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_credential_pair.yaml]
+  negative: [cases/negative_benign_string.yaml]

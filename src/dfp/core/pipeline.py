@@ -6,13 +6,17 @@ artifacts produce new signals, and the reasoner re-evaluates, within a time budg
 
 from __future__ import annotations
 
+import hashlib
 import json
 import time
 import uuid
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
-from dfp.core.analysis_data import load_artifacts
+import pyarrow as pa
+import pyarrow.parquet as pq
+
+from dfp.core.analysis_data import _dedupe, empty_tables, load_artifacts
 from dfp.core.case import Case
 from dfp.core.graph import build_graph_tables, store_graph
 from dfp.core.plugins.manifest import PluginKind
@@ -21,7 +25,7 @@ from dfp.core.reasoner import Finding, VerifyRequest, evaluate, load_hypothesis
 from dfp.core.reasoner.cluster import cluster_findings
 from dfp.core.reasoner.incidents import Incident, correlate
 from dfp.core.scheduler import Scheduler
-from dfp.core.signals import SignalHit, run_signals
+from dfp.core.signals import SignalError, SignalHit, run_signals
 from dfp.core.store import Catalog, params_hash
 
 
@@ -155,6 +159,89 @@ def load_findings(catalog: Catalog, evidence_key: str) -> list[dict[str, Any]]:
     return rows
 
 
+def analyze_fusion(
+    case: Case,
+    evidence_refs: list[str],
+    registry: PluginRegistry,
+    *,
+    budget_seconds: float = 300,
+    max_rounds: int = 2,
+    extractor_timeout: float = 300,
+) -> AnalysisResult:
+    """Cross-evidence analysis: merge the artifacts of several evidences into
+    one table view and run the fusion signals/hypotheses over it (ADR-0033).
+
+    Only plugins whose id starts with "fusion." run here: they see every
+    canonical artifact table regardless of which pack produced it (SQL-level
+    join, no Python-level import between packs). Findings are stored under a
+    synthetic "fusion:<hash>" evidence key derived from the member evidences.
+    """
+    evidences = [case.get_evidence(r) for r in evidence_refs]
+    if len(evidences) < 2:
+        raise ValueError("analyze_fusion needs at least two evidences")
+    fusion_key = (
+        "fusion:"
+        + hashlib.md5("|".join(sorted(e.cache_key for e in evidences)).encode()).hexdigest()[:16]
+    )
+    run_id = uuid.uuid4().hex[:12]
+    started = time.monotonic()
+    case.custody.append(
+        "fusion_started",
+        evidences=[e.evidence_id for e in evidences],
+        run_id=run_id,
+    )
+    failures: dict[str, str] = {}
+    skipped: dict[str, str] = {}
+    log: list[dict[str, Any]] = []
+    with Catalog(case.catalog_path) as cat:
+        tables = empty_tables()
+        for e in evidences:
+            for artifact_type, paths in cat.artifact_paths(e.cache_key).items():
+                if artifact_type not in tables or not paths:
+                    continue
+                parts = [pq.read_table(p) for p in paths]
+                tables[artifact_type] = pa.concat_tables(
+                    [tables[artifact_type], *parts], promote_options="default"
+                )
+        tables = {name: _dedupe(t) for name, t in tables.items()}
+        graph = build_graph_tables(tables)
+        store_graph(cat, fusion_key, graph)
+        signal_entries = [
+            e for e in registry.by_kind(PluginKind.SIGNAL) if e.manifest.id.startswith("fusion.")
+        ]
+        hypotheses = [
+            load_hypothesis(e)
+            for e in registry.by_kind(PluginKind.HYPOTHESIS)
+            if e.manifest.id.startswith("fusion.")
+        ]
+        hits: list[SignalHit] = []
+        findings: list[Finding] = []
+        rounds = 0
+        try:
+            hits = run_signals(tables, graph, signal_entries)
+            findings, _requests = evaluate(hypotheses, hits, graph)
+            rounds = 1
+        except SignalError as exc:
+            failures["fusion"] = str(exc)
+        store_results(cat, fusion_key, run_id, hits, findings)
+        case.custody.append(
+            "fusion_finished",
+            run_id=run_id,
+            findings=[f.finding_id for f in findings],
+            signals=len(hits),
+            seconds=round(time.monotonic() - started, 3),
+        )
+    return AnalysisResult(
+        evidence_key=fusion_key,
+        findings=findings,
+        signals=hits,
+        rounds=rounds,
+        failures=failures,
+        skipped=skipped,
+        verification_log=log,
+    )
+
+
 def analyze(
     case: Case,
     evidence_ref: str,
@@ -205,6 +292,26 @@ def analyze(
             fresh: list[VerifyRequest] = [
                 r for r in requests if (r.artifact, params_hash(r.params)) not in done
             ]
+            # Cold-start verification (ADR-0034): a cold_start hypothesis whose roles
+            # have NO signal hit yet asks for its verify artifacts once. The disk pack
+            # needs this: its deep extractors (registry, evtx, MFT, USN, prefetch, ...)
+            # produce the very artifacts its signals read, so without a seed request no
+            # signal can ever fire and the deepening loop has nothing to react to.
+            for h in hypotheses:
+                if not h.spec.cold_start or not h.spec.verify:
+                    continue
+                role_signals = {s.signal for s in h.spec.roles.values()}
+                if any(x.signal_id in role_signals for x in hits):
+                    continue  # already observable through the normal path
+                for v in h.spec.verify:
+                    # only ask when an extractor for this artifact exists for
+                    # THIS evidence kind (a memory-evidence fusion hypothesis
+                    # must not request disk artifacts, and vice versa)
+                    if not registry.extractors_for(v.artifact, evidence.kind):
+                        continue
+                    req = VerifyRequest(h.manifest.id, v.artifact, dict(v.params), ())
+                    if (req.artifact, params_hash(req.params)) not in done:
+                        fresh.append(req)
             if not fresh:
                 break
             if rounds >= max_rounds or time.monotonic() - started > budget_seconds:

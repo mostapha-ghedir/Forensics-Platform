@@ -1,0 +1,28 @@
+id: disk.fw_out_unknown_program
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - fw_event
+signal:
+  weight: 1.5
+  group: disk_command_control
+  level: 1
+  confidence: 0.55
+  description: Outbound ALLOW/DROP events attributed to a program outside Windows/Program Files — which
+    non-system binary opened network sessions.
+  status: experimental
+  rationale: The firewall log names the owning program path per connection; non-system programs with remote
+    traffic warrant attribution.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1071 https://attack.mitre.org/techniques/T1071/
+attack:
+- technique: T1071
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

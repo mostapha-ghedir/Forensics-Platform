@@ -1,0 +1,16 @@
+title: Scheduled task persistence (user-writable action)
+description: A scheduled task whose action runs from a user-writable path or encoded PowerShell survives
+  reboots without elevation.
+prior: -1.0
+synergy: 1.0
+roles:
+  task:
+    signal: disk.task_suspicious_action
+    required: true
+relations: []
+benign_explanations:
+- Enterprise software legitimately installs tasks under \Windows\System32\Tasks (suppressed by baseline)
+verify:
+- artifact: task_entry
+  params: {}
+cold_start: true

@@ -1,0 +1,11 @@
+description: Removable drive used for staging (positive)
+artifacts:
+  mru_entry:
+  - source_path: \Users\alice\NTUSER.DAT
+    kind: opensave
+    path: E:\loot.zip
+    ordinal: 0
+    extension: zip
+expect:
+  findings:
+  - disk.usb_staging_typed

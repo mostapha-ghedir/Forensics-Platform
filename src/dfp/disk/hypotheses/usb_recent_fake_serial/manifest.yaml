@@ -1,0 +1,17 @@
+id: disk.usb_recent_fake_serial
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: One device row is both recently attached AND carries a Windows-generated serial — fresh
+    removable-media use that cannot be tracked by serial.
+  status: draft
+attack:
+- technique: T1091
+  attack_version: '20.0'
+- technique: T1036
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

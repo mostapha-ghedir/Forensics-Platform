@@ -1,0 +1,12 @@
+id: disk.shell_history
+kind: extractor
+version: 0.1.0
+entrypoint: dfp.disk.extractors.shell_history:DiskShellHistory
+tier: deep
+applies_to: [disk]
+provides:
+  artifacts:
+  - command_history
+requires:
+  artifacts:
+  - file_record

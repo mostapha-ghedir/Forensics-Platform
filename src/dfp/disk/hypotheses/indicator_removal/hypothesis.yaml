@@ -1,0 +1,14 @@
+title: Deleted executables recovered from unallocated space
+description: 'Executable content recovered from an unallocated MFT record: tooling removed after use.'
+prior: -0.5
+synergy: 1.0
+roles:
+  recovered_tool:
+    signal: disk.deleted_resident_binary
+    required: true
+relations: []
+benign_explanations: []
+verify:
+- artifact: carve_hit
+  params: {}
+cold_start: true

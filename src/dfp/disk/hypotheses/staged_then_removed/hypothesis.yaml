@@ -1,0 +1,25 @@
+title: Staged file inventoried and now gone
+description: 'One amcache row places a Public-staged file AND the live census lacks it: staged, inventoried,
+  deleted — the inventory remembers.'
+prior: -1.5
+synergy: 1.5
+roles:
+  staged:
+    signal: disk.amcache_user_public_entry
+    required: true
+  gone:
+    signal: disk.registry_run_amcache_gap
+    required: true
+relations:
+- kind: same_entity
+  roles:
+  - staged
+  - gone
+benign_explanations:
+- Deleted installers appear here after cleanup
+verify:
+- artifact: amcache_entry
+  params: {}
+- artifact: file_record
+  params: {}
+cold_start: true

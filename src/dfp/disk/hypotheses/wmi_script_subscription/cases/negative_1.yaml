@@ -1,0 +1,5 @@
+description: Active-script WMI subscription (negative)
+artifacts:
+  wmi_subscription: []
+expect:
+  findings: []

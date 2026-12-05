@@ -1,0 +1,15 @@
+id: disk.rdp_takeover_prep
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: The registry shows RDP enabled (required) — optionally accompanied by saved client destinations
+    or after-hours logons.
+  status: draft
+attack:
+- technique: T1021.001
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

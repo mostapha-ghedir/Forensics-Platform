@@ -1,0 +1,10 @@
+description: Removable drive used for staging (negative)
+artifacts:
+  mru_entry:
+  - source_path: \Users\alice\NTUSER.DAT
+    kind: opensave
+    path: C:\doc.txt
+    ordinal: 0
+    extension: txt
+expect:
+  findings: []

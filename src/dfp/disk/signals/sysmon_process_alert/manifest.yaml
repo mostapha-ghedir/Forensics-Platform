@@ -1,0 +1,28 @@
+id: disk.sysmon_process_alert
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - event_record
+signal:
+  weight: 2.0
+  group: disk_execution
+  level: 1
+  confidence: 0.6
+  description: Sysmon error/warning events (channel Sysmon/Operational, events 255/261) — dropped events
+    or driver issues often accompany tampering.
+  status: experimental
+  rationale: Sysmon operational failures are rare and worth surfacing from disk; they bound intervals
+    where EDT visibility was degraded.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1055 https://attack.mitre.org/techniques/T1055/
+attack:
+- technique: T1055
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

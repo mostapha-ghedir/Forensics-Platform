@@ -1,0 +1,13 @@
+title: Encrypted volume unlocked with a memory-recovered key (memory+disk fusion)
+description: 'A BitLocker-encrypted volume was unlocked with an FVEK extracted from the
+  paired memory image: evidence invisible to every single-source tool became readable.'
+prior: 0.0
+synergy: 1.0
+roles:
+  unlocked:
+    signal: fusion.fvek_unlocked_volume
+    required: true
+relations: []
+benign_explanations:
+- The disk was legitimately encrypted by its owner; unlocking it during triage with the
+  recovered key is an investigative step, not attacker activity

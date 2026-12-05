@@ -1,0 +1,15 @@
+id: disk.runonce_delivery
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: A RunOnce entry carries a download/stager command — persistence designed to execute a single
+    delivery and then remove its own trigger.
+  status: draft
+attack:
+- technique: T1547.001
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

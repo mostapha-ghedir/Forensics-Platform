@@ -1,0 +1,11 @@
+description: benign document recycled
+artifacts:
+  recycle_item:
+  - original_path: C:\Users\user\Documents\old_report.docx
+    file_size: 20480
+    deleted_time: '2026-11-10T10:00:00Z'
+    version: 2
+    source_path: \$Recycle.Bin\S-1-5-21-x\$I9X8Y7Z
+    source_ref: recycle:$I9X8Y7Z
+expect:
+  any_hits: false

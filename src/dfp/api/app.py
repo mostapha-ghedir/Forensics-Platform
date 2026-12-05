@@ -194,7 +194,11 @@ def create_app(
             for e in entries
             if e["action"] == "analysis_started" and e["details"].get("evidence") == ev.evidence_id
         }
-        done = [e for e in entries if e["action"] == "analysis_completed" and e["details"].get("run_id") in started]
+        done = [
+            e
+            for e in entries
+            if e["action"] == "analysis_completed" and e["details"].get("run_id") in started
+        ]
         last = done[-1] if done else None
         return {
             "analyzed": bool(done),
@@ -235,11 +239,15 @@ def create_app(
             # The analysis stores the graph in the catalog: reading it is instant. Rebuilding it
             # from every artifact table (millions of handle rows) is only the fallback.
             nodes = cat.query(
-                "SELECT entity_id, kind, label, props FROM nodes WHERE evidence_key = ?", [ev.cache_key]
+                "SELECT entity_id, kind, label, props FROM nodes"
+                " WHERE evidence_key = ?",
+                [ev.cache_key],
             ).to_pylist()
             if nodes:
                 edges = cat.query(
-                    "SELECT src, dst, kind, source_ref FROM edges WHERE evidence_key = ?", [ev.cache_key]
+                    "SELECT src, dst, kind, source_ref FROM edges"
+                    " WHERE evidence_key = ?",
+                    [ev.cache_key],
                 ).to_pylist()
                 return {"nodes": nodes, "edges": edges}
             tables = load_artifacts(cat, ev.cache_key)
@@ -298,11 +306,17 @@ def create_app(
         filters: str = Query("", max_length=4000),
     ) -> dict:
         return raw_call(
-            raw.facet, evidence_or_404(key).cache_key, kind, column, q=q, filters=raw.parse_filters(filters)
+            raw.facet,
+            evidence_or_404(key).cache_key,
+            kind,
+            column,
+            q=q,
+            filters=raw.parse_filters(filters),
         )
 
     @app.get("/api/evidence/{key}/tables/{kind}/row", **read)
-    def table_row(key: str, kind: str, f: str = Query(..., max_length=300), n: int = Query(..., ge=0)) -> dict:
+    def table_row(key: str, kind: str, f: str = Query(..., max_length=300),
+        n: int = Query(..., ge=0)) -> dict:
         return raw_call(raw.row, evidence_or_404(key).cache_key, kind, f, n)
 
     # Kept for older clients: same data, now served from the Parquet files.
@@ -311,7 +325,8 @@ def create_app(
         return raw_call(raw.artifact_types, evidence_or_404(key).cache_key)
 
     @app.get("/api/evidence/{key}/artifacts/{kind}", **read)
-    def artifacts(key: str, kind: str, limit: int = Query(50, ge=1, le=raw.MAX_LIMIT), offset: int = Query(0, ge=0)) -> dict:
+    def artifacts(key: str, kind: str, limit: int = Query(50, ge=1, le=raw.MAX_LIMIT),
+        offset: int = Query(0, ge=0)) -> dict:
         return raw_call(raw.rows, evidence_or_404(key).cache_key, kind, limit=limit, offset=offset)
 
     @app.get("/api/evidence/{key}/incidents", **read)
@@ -332,7 +347,8 @@ def create_app(
         limit: int = Query(300, ge=1, le=tl.MAX_LIMIT),
         offset: int = Query(0, ge=0),
     ) -> dict:
-        """Every timestamp in the image, merged and sorted; events on flagged entities are marked."""
+        """Every timestamp in the image, merged and sorted; events on
+        flagged entities are marked."""
         ev = evidence_or_404(key)
         with Catalog(case.catalog_path, read_only=True) as cat:
             flagged: set[str] = set()

@@ -1,0 +1,28 @@
+id: disk.account_lockout_event
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - event_record
+signal:
+  weight: 2.0
+  group: disk_credential_access
+  level: 1
+  confidence: 0.7
+  description: 'Event 4740: an account was locked out — guessing stopped by policy; the locked account
+    name is in the detail.'
+  status: experimental
+  rationale: Lockouts are the logon-defense tripwire; paired with SAM failure counts they quantify the
+    attempt.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1110 https://attack.mitre.org/techniques/T1110/
+attack:
+- technique: T1110
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

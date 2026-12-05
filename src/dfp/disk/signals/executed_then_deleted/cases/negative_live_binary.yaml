@@ -1,0 +1,8 @@
+description: an executed binary with no USN deletion record
+artifacts:
+  prefetch_entry:
+  - {filename: SVCHOST.EXE, source_path: '\Windows\Prefetch\SVCHOST.EXE-DEF456.pf', version: 30, run_count: 99, last_run_time: '2026-12-01T09:00:00Z', volume_serial: 'A1B2C3D4', run_times: '[]', referenced_files: '[]', compressed: false}
+  usn_record:
+  - {mft_ref: 100, parent_mft_ref: 5, usn: 1, timestamp: '2026-06-01T09:00:00Z', reason: '0x00000101', reason_names: 'FILE_CREATE|CLOSE', file_attributes: 'ARCHIVE', name: svchost.exe, source_ref: 'usn:1'}
+expect:
+  any_hits: false

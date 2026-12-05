@@ -1,0 +1,28 @@
+id: disk.browser_download_dangerous
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - browser_history
+signal:
+  weight: 2.0
+  group: disk_initial_access
+  level: 1
+  confidence: 0.7
+  description: Chromium recorded a download with a high danger_type (values >= 3 mark dangerous/malicious
+    content) — the browser's own verdict on the file.
+  status: experimental
+  rationale: danger_type is a vendor-computed classification; >= 3 means the download was flagged, independent
+    of our path rules.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1566.002 https://attack.mitre.org/techniques/T1566/002/
+attack:
+- technique: T1566.002
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

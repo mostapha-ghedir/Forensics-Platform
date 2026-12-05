@@ -1,0 +1,28 @@
+id: disk.objectid_cross_volume
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - ntfs_object_id
+signal:
+  weight: 1.0
+  group: disk_recovery
+  level: 1
+  confidence: 0.45
+  description: Object ids whose birth volume differs from the scanned volume — files born elsewhere then
+    moved here; a correlation identity across volumes even after renames.
+  status: experimental
+  rationale: Birth identifiers are NTFS's own provenance; cross-volume births mark moved artifacts (staging
+    or system migration).
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1070.004 https://attack.mitre.org/techniques/T1070/004/
+attack:
+- technique: T1070.004
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

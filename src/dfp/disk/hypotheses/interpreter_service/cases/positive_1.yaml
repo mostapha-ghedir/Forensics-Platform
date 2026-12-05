@@ -1,0 +1,16 @@
+description: Service launches a script interpreter (positive)
+artifacts:
+  service_entry:
+  - hive: SYSTEM
+    key_path: \ControlSet001\Services\helper
+    name: helper
+    display_name: helper
+    image_path: powershell -nop -w hidden -enc SQBFAFgA
+    start_type: 2
+    start_type_name: automatic
+    service_type: own_process
+    description: ''
+    last_write: '2026-11-20T10:00:00Z'
+expect:
+  findings:
+  - disk.interpreter_service

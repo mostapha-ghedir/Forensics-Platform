@@ -1,0 +1,25 @@
+id: fusion.exec_not_on_disk
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, file_record]
+signal:
+  weight: 1.5
+  group: fusion_divergence
+  confidence: 0.55
+  description: >
+    A process exists in memory with no corresponding file on disk at all:
+    fileless execution, or the binary was deleted AND its directory entry
+    reused - either way, memory is the only remaining evidence.
+  status: experimental
+  rationale: >
+    Binary absent from the full disk listing while the process runs:
+    fileless/in-memory execution or aggressive cleanup (T1070).
+  references:
+    - "MITRE ATT&CK T1070 https://attack.mitre.org/techniques/T1070/"
+  weight_basis: expert_guess
+attack:
+  - {technique: T1070, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_absent.yaml]
+  negative: [cases/negative_present.yaml]

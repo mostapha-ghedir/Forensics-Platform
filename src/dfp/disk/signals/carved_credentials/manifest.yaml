@@ -1,0 +1,28 @@
+id: disk.carved_credentials
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [carve_hit]
+signal:
+  weight: 1.0
+  group: disk_recovery
+  confidence: 0.5
+  baseline_artifact: carve_hit
+  description: >
+    A credential container (Keepass vault, or a staging archive) was carved out of
+    unallocated space: deleted but recoverable credential material.
+  status: experimental
+  rationale: >
+    Keepass vaults and archives carved from unallocated clusters are deleted credential
+    stores; archive types are weaker (installer payloads land there too), which the
+    baseline and low confidence reflect (T1005 collection).
+  references:
+    - "MITRE ATT&CK T1005 https://attack.mitre.org/techniques/T1005/"
+    - "MITRE ATT&CK T1552.001 https://attack.mitre.org/techniques/T1552/001/"
+  weight_basis: expert_guess
+attack:
+  - {technique: T1005, attack_version: "20.0"}
+  - {technique: T1552.001, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_case.yaml]
+  negative: [cases/negative_case.yaml]

@@ -1,0 +1,26 @@
+id: disk.run_key_writable
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [registry_value]
+signal:
+  weight: 1.5
+  group: disk_persistence
+  baseline_artifact: registry_value
+  confidence: 0.6
+  description: >
+    Run/RunOnce autostart value whose command points into a user-writable
+    directory: persistence that survives reboot without elevation.
+  status: experimental
+  rationale: >
+    Run keys are the most abused persistence location (T1547.001). Legit
+    entries point at \Program Files or \Windows; user-writable targets
+    are droppers. Benign entries are suppressed by the baseline pack.
+  references:
+    - "MITRE ATT&CK T1547.001 https://attack.mitre.org/techniques/T1547/001/"
+  weight_basis: expert_guess
+attack:
+  - {technique: T1547.001, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_public_run.yaml]
+  negative: [cases/negative_program_files_run.yaml]

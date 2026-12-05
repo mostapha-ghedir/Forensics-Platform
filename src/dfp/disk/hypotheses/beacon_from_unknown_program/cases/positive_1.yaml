@@ -1,0 +1,256 @@
+description: Dropped beacon burst from a non-system program (positive)
+artifacts:
+  fw_event:
+  - source_path: \Windows\pfirewall.log
+    time: 2026-12-01T12:00:00:00Z
+    action: DROP
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 203.0.113.5
+    remote_port: 443
+    program_path: C:\Users\Public\tool.exe
+  - source_path: \Windows\pfirewall.log
+    time: 2026-12-01T12:00:10:00Z
+    action: DROP
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 203.0.113.5
+    remote_port: 443
+    program_path: C:\Users\Public\tool.exe
+  - source_path: \Windows\pfirewall.log
+    time: 2026-12-01T12:00:20:00Z
+    action: DROP
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 203.0.113.5
+    remote_port: 443
+    program_path: C:\Users\Public\tool.exe
+  - source_path: \Windows\pfirewall.log
+    time: 2026-12-01T12:00:30:00Z
+    action: DROP
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 203.0.113.5
+    remote_port: 443
+    program_path: C:\Users\Public\tool.exe
+  - source_path: \Windows\pfirewall.log
+    time: 2026-12-01T12:00:40:00Z
+    action: DROP
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 203.0.113.5
+    remote_port: 443
+    program_path: C:\Users\Public\tool.exe
+  - source_path: \Windows\pfirewall.log
+    time: 2026-12-01T12:00:50:00Z
+    action: DROP
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 203.0.113.5
+    remote_port: 443
+    program_path: C:\Users\Public\tool.exe
+  - source_path: \Windows\pfirewall.log
+    time: 2026-12-01T12:01:00:00Z
+    action: DROP
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 203.0.113.5
+    remote_port: 443
+    program_path: C:\Users\Public\tool.exe
+  - source_path: \Windows\pfirewall.log
+    time: 2026-12-01T12:01:10:00Z
+    action: DROP
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 203.0.113.5
+    remote_port: 443
+    program_path: C:\Users\Public\tool.exe
+  - source_path: \Windows\pfirewall.log
+    time: 2026-12-01T12:01:20:00Z
+    action: DROP
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 203.0.113.5
+    remote_port: 443
+    program_path: C:\Users\Public\tool.exe
+  - source_path: \Windows\pfirewall.log
+    time: 2026-12-01T12:01:30:00Z
+    action: DROP
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 203.0.113.5
+    remote_port: 443
+    program_path: C:\Users\Public\tool.exe
+  - source_path: \Windows\pfirewall.log
+    time: 2026-12-01T12:01:40:00Z
+    action: DROP
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 203.0.113.5
+    remote_port: 443
+    program_path: C:\Users\Public\tool.exe
+  - source_path: \Windows\pfirewall.log
+    time: 2026-12-01T12:01:50:00Z
+    action: DROP
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 203.0.113.5
+    remote_port: 443
+    program_path: C:\Users\Public\tool.exe
+  - source_path: \Windows\pfirewall.log
+    time: 2026-12-01T12:02:00:00Z
+    action: DROP
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 203.0.113.5
+    remote_port: 443
+    program_path: C:\Users\Public\tool.exe
+  - source_path: \Windows\pfirewall.log
+    time: 2026-12-01T12:02:10:00Z
+    action: DROP
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 203.0.113.5
+    remote_port: 443
+    program_path: C:\Users\Public\tool.exe
+  - source_path: \Windows\pfirewall.log
+    time: 2026-12-01T12:02:20:00Z
+    action: DROP
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 203.0.113.5
+    remote_port: 443
+    program_path: C:\Users\Public\tool.exe
+  - source_path: \Windows\pfirewall.log
+    time: 2026-12-01T12:02:30:00Z
+    action: DROP
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 203.0.113.5
+    remote_port: 443
+    program_path: C:\Users\Public\tool.exe
+  - source_path: \Windows\pfirewall.log
+    time: 2026-12-01T12:02:40:00Z
+    action: DROP
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 203.0.113.5
+    remote_port: 443
+    program_path: C:\Users\Public\tool.exe
+  - source_path: \Windows\pfirewall.log
+    time: 2026-12-01T12:02:50:00Z
+    action: DROP
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 203.0.113.5
+    remote_port: 443
+    program_path: C:\Users\Public\tool.exe
+  - source_path: \Windows\pfirewall.log
+    time: 2026-12-01T12:03:00:00Z
+    action: DROP
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 203.0.113.5
+    remote_port: 443
+    program_path: C:\Users\Public\tool.exe
+  - source_path: \Windows\pfirewall.log
+    time: 2026-12-01T12:03:10:00Z
+    action: DROP
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 203.0.113.5
+    remote_port: 443
+    program_path: C:\Users\Public\tool.exe
+  - source_path: \Windows\pfirewall.log
+    time: 2026-12-01T12:03:20:00Z
+    action: DROP
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 203.0.113.5
+    remote_port: 443
+    program_path: C:\Users\Public\tool.exe
+  - source_path: \Windows\pfirewall.log
+    time: 2026-12-01T12:03:30:00Z
+    action: DROP
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 203.0.113.5
+    remote_port: 443
+    program_path: C:\Users\Public\tool.exe
+  - source_path: \Windows\pfirewall.log
+    time: 2026-12-01T12:03:40:00Z
+    action: DROP
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 203.0.113.5
+    remote_port: 443
+    program_path: C:\Users\Public\tool.exe
+  - source_path: \Windows\pfirewall.log
+    time: 2026-12-01T12:03:50:00Z
+    action: DROP
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 203.0.113.5
+    remote_port: 443
+    program_path: C:\Users\Public\tool.exe
+  - source_path: \Windows\pfirewall.log
+    time: 2026-12-01T12:04:00:00Z
+    action: DROP
+    direction: OUT
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 50000
+    remote_ip: 203.0.113.5
+    remote_port: 443
+    program_path: C:\Users\Public\tool.exe
+expect:
+  findings:
+  - disk.beacon_from_unknown_program

@@ -108,22 +108,22 @@ echo %GRN%  Created: %VENV%%RST%
 echo.
 
 REM --- Step 3: Install dependencies ---
-echo %BLD%[3/6] Installing dependencies (dev, volatility, yara) ...%RST%
+echo %BLD%[3/6] Installing dependencies (dev, volatility, yara, disk) ...%RST%
 echo %YEL%  This may take a few minutes on first run (~100 MB download)...%RST%
 "%PIP%" install --disable-pip-version-check --progress-bar on --upgrade pip >nul 2>&1
 
-REM Try installing with yara first; if it fails (needs C++ build tools), fall back to core+volatility
-"%PIP%" install --disable-pip-version-check --progress-bar on -e ".[dev,volatility,yara]"
+REM Try installing with yara first; if it fails (needs C++ build tools), fall back to core+volatility+disk
+"%PIP%" install --disable-pip-version-check --progress-bar on -e ".[dev,volatility,yara,disk]"
 if not errorlevel 1 goto :deps_ok
 
 echo %YEL%  yara-python requires Microsoft C++ Build Tools (not installed).%RST%
-echo %YEL%  Falling back to core + volatility (yara signals will be skipped).%RST%
+echo %YEL%  Falling back to core + volatility + disk (yara signals will be skipped).%RST%
 echo %YEL%  To enable YARA: install VS Build Tools from https://visualstudio.microsoft.com/visual-cpp-build-tools/%RST%
-"%PIP%" install --disable-pip-version-check --progress-bar on -e ".[dev,volatility]"
+"%PIP%" install --disable-pip-version-check --progress-bar on -e ".[dev,volatility,disk]"
 if errorlevel 1 (
     echo %RED%ERROR: Failed to install dependencies.%RST%
     echo Check your internet connection and try again.
-    echo You can also run manually: %PIP% install -e ".[dev,volatility]"
+    echo You can also run manually: %PIP% install -e ".[dev,volatility,disk]"
     pause
     exit /b 1
 )

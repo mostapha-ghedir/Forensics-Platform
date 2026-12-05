@@ -1,0 +1,33 @@
+id: disk.lnk_suspicious_target
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - lnk_entry
+  - jumplist_entry
+signal:
+  weight: 1.0
+  group: disk_execution
+  confidence: 0.6
+  baseline_artifact: lnk_entry
+  description: 'A shortcut or jump-list destination points at attack tooling or a payload in a
+    user-writable path: user-activity evidence that survives deletion of the target file.'
+  status: experimental
+  rationale: Recent items, Desktop shortcuts and jump-list destinations keep the target path and
+    its times even after the target is deleted — often the only trace that a tool was present
+    and used (T1204, T1074).
+  references:
+  - MITRE ATT&CK T1204 https://attack.mitre.org/techniques/T1204/
+  - MITRE ATT&CK T1074 https://attack.mitre.org/techniques/T1074/
+  - Windows Shortcut File format https://github.com/libyal/liblnk/blob/main/documentation/Windows%20Shortcut%20File%20(LNK)%20format.asciidoc
+  weight_basis: expert_guess
+attack:
+- technique: T1204
+  attack_version: '20.0'
+- technique: T1074
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_case.yaml
+  negative:
+  - cases/negative_case.yaml

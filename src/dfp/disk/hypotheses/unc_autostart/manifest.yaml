@@ -1,0 +1,17 @@
+id: disk.unc_autostart
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: An autorun value launches from a UNC share — code that does not even live on this host,
+    combining remote access with persistence.
+  status: draft
+attack:
+- technique: T1547.001
+  attack_version: '20.0'
+- technique: T1021.002
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

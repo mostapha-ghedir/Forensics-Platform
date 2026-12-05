@@ -1,0 +1,10 @@
+description: Credential tool name preserved in swap (positive)
+artifacts:
+  string_hit:
+  - text: 'mimikatz # sekurlsa::logonpasswords'
+    offset: 1000000
+    encoding: ascii
+    source_ref: pagefile:1000000
+expect:
+  findings:
+  - disk.tool_in_swap

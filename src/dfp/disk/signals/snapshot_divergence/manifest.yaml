@@ -1,0 +1,29 @@
+id: disk.snapshot_divergence
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - vss_snapshot
+signal:
+  weight: 1.0
+  group: disk_recovery_inhibit
+  confidence: 0.7
+  baseline_artifact: vss_snapshot
+  description: 'Volume shadow copy blocks diverge from the live volume: content changed after the
+    snapshot was taken (registry hives, event logs) — prior versions exist as evidence.'
+  status: experimental
+  rationale: The VSS store block list is the copy-on-write map; hashing the snapshot block against
+    the live block at its original offset shows exactly what changed since the snapshot. Divergent
+    hive blocks are often the only record of a pre-compromise state (T1490 context).
+  references:
+  - Volume Shadow Snapshot (VSS) format https://github.com/libyal/libvshadow/blob/main/documentation/Volume%20Shadow%20Snapshot%20(VSS)%20format.asciidoc
+  - MITRE ATT&CK T1490 https://attack.mitre.org/techniques/T1490/
+  weight_basis: expert_guess
+attack:
+- technique: T1490
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_case.yaml
+  negative:
+  - cases/negative_case.yaml

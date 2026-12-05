@@ -1,0 +1,27 @@
+id: disk.double_extension
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [file_record]
+signal:
+  weight: 1.5
+  group: disk_masquerading
+  baseline_artifact: file_record
+  confidence: 0.7
+  description: >
+    Double extension masquerading (invoice.pdf.exe): the visible extension
+    looks like a document, the real one is executable. A classic dropper
+    social-engineering pattern.
+  status: experimental
+  rationale: >
+    Masquerading by double extension is documented under T1036.008 and is
+    near-exclusively malicious on Windows: no legitimate software ships
+    files like report.pdf.exe.
+  references:
+    - "MITRE ATT&CK T1036.008 https://attack.mitre.org/techniques/T1036/008/"
+  weight_basis: expert_guess
+attack:
+  - {technique: T1036.008, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_pdf_exe.yaml]
+  negative: [cases/negative_plain_exe.yaml]

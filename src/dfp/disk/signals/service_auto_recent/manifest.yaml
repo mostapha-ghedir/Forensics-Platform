@@ -1,0 +1,28 @@
+id: disk.service_auto_recent
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - service_entry
+signal:
+  weight: 1.5
+  group: disk_service
+  level: 1
+  confidence: 0.55
+  description: An auto-start service whose key was written very recently — the service table's last-write
+    times distinguish recently installed persistence from the machine's long-standing baseline.
+  status: experimental
+  rationale: Service keys change rarely; a fresh last_write on an auto-start service is an install/modify
+    event the event log may no longer hold.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1543.003 https://attack.mitre.org/techniques/T1543/003/
+attack:
+- technique: T1543.003
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

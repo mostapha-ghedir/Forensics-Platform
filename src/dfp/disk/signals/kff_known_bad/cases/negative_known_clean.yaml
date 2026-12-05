@@ -1,0 +1,10 @@
+description: svchost.exe hashes clean
+artifacts:
+  file_data_hash:
+  - path: \Windows\System32\svchost.exe
+    sha256: bbbb
+    size: 40960
+    kff_status: known_clean
+    hash_set: custom
+expect:
+  any_hits: false

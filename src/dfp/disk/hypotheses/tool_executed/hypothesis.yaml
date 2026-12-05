@@ -1,0 +1,17 @@
+title: Forensic/attack tool executed (prefetch)
+description: Prefetch records a credential/attack tool binary running, with counts and times — execution
+  evidence that outlives the binary.
+prior: -1.0
+synergy: 1.0
+roles:
+  tool:
+    signal: disk.prefetch_tool_binary
+    required: true
+relations: []
+benign_explanations:
+- IT staff run these tools during incidents; the run times line up with the authorized window or they
+  do not
+verify:
+- artifact: prefetch_entry
+  params: {}
+cold_start: true

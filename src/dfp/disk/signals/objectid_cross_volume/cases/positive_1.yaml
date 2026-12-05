@@ -1,0 +1,11 @@
+description: positive case
+artifacts:
+  ntfs_object_id:
+  - volume_offset: 1048576
+    mft_ref: 90
+    object_id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    birth_volume_id: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+    birth_object_id: cccccccccccccccccccccccccccccccccccc
+    birth_file_id: 005c-0001
+expect:
+  any_hits: true

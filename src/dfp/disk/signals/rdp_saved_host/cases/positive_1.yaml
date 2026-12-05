@@ -1,0 +1,11 @@
+description: positive case
+artifacts:
+  registry_value:
+  - hive: NTUSER.DAT
+    key_path: \Software\Microsoft\Terminal Server Client\Servers\10.0.0.5
+    value_name: UsernameHint
+    value_type: REG_SZ
+    value_data: administrator
+    last_write: '2026-11-20T10:00:00Z'
+expect:
+  any_hits: true

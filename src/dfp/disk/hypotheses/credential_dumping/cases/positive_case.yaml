@@ -1,0 +1,32 @@
+description: lsass dump in Temp + recycled dump + mimikatz prefetch
+artifacts:
+  file_record:
+  - path: \Users\user\AppData\Local\Temp\lsass.dmp
+    name: lsass.dmp
+    extension: dmp
+    size: 52428800
+    is_dir: false
+    is_deleted: false
+    meta_addr: null
+    volume_offset: 1048576
+    ads_name: null
+    mtime: '2026-12-01T12:05:00Z'
+    source_ref: file:\Users\user\AppData\Local\Temp\lsass.dmp
+  recycle_item:
+  - original_path: C:\Users\user\Desktop\lsass_20261201.dmp
+    file_size: 52428800
+    deleted_time: '2026-12-01T12:35:00Z'
+    version: 2
+    source_path: \$Recycle.Bin\S-1-5-21-x\$I6R2C3P
+    source_ref: recycle:$I6R2C3P
+  prefetch_entry:
+  - filename: MIMIKATZ.EXE
+    source_path: \Windows\Prefetch\MIMIKATZ.EXE-1234ABCD.pf
+    version: 30
+    run_count: 1
+    last_run_time: '2026-12-01T11:40:00Z'
+    volume_serial: A1B2C3D4
+    source_ref: prefetch:MIMIKATZ.EXE
+expect:
+  findings:
+  - disk.credential_dumping

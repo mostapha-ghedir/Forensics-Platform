@@ -1,0 +1,25 @@
+id: disk.mui_cache_user_exe
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - registry_value
+signal:
+  weight: 1.5
+  group: disk_execution
+  level: 1
+  confidence: 0.55
+  description: MUICache lists an executable from a user-writable path — the shell touched it (icon/friendly
+    name load happens on execution or browse).
+  status: draft
+  rationale: MUICache presence is weak alone but corroborates execution of user-path binaries when prefetch/BAM
+    are gone.
+  weight_basis: expert_guess
+  references: []
+attack: []
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

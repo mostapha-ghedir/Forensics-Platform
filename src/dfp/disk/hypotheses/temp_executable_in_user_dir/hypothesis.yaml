@@ -1,0 +1,23 @@
+title: Executable staged in Temp within the profile
+description: 'One file row triggers both the user-directory and Temp-staging signals: a runnable file
+  sitting in the profile''s Temp area — delivered and placed, not installed.'
+prior: -2.0
+synergy: 1.5
+roles:
+  userdir:
+    signal: disk.executable_in_user_dir
+    required: true
+  temp:
+    signal: disk.file_executable_temp
+    required: true
+relations:
+- kind: same_entity
+  roles:
+  - userdir
+  - temp
+benign_explanations:
+- User-mode updaters extract to Temp by design; their names and signatures say so
+verify:
+- artifact: file_record
+  params: {}
+cold_start: true

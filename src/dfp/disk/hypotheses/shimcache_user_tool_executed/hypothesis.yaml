@@ -1,0 +1,23 @@
+title: ShimCache lists an executed user-path tool
+description: One ShimCache row is both a user-path binary and execution-flagged — the SYSTEM hive's own
+  record that this user-path tool ran.
+prior: -1.0
+synergy: 1.5
+roles:
+  path:
+    signal: disk.shimcache_user_path
+    required: true
+  executed:
+    signal: disk.shimcache_executed_flag
+    required: true
+relations:
+- kind: same_entity
+  roles:
+  - path
+  - executed
+benign_explanations:
+- User-installed software runs from user paths on per-user installs
+verify:
+- artifact: registry_value
+  params: {}
+cold_start: true

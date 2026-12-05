@@ -1,0 +1,15 @@
+id: disk.tool_executed
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: Prefetch records a credential/attack tool binary running, with counts and times — execution
+    evidence that outlives the binary.
+  status: draft
+attack:
+- technique: T1003
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

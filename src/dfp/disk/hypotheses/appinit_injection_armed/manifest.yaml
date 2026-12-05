@@ -1,0 +1,15 @@
+id: disk.appinit_injection_armed
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: 'AppInit_DLLs names a DLL and LoadAppInit_DLLs enables it: nearly every GUI process loads
+    the attacker DLL.'
+  status: draft
+attack:
+- technique: T1546.010
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

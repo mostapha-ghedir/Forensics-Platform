@@ -1,0 +1,4 @@
+description: 'edge: none of the signal''s artifacts were extracted (missing-artifact robustness)'
+artifacts: {}
+expect:
+  any_hits: false

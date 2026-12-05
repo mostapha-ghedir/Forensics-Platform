@@ -1,0 +1,28 @@
+id: disk.string_pagefile_tool
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - string_hit
+signal:
+  weight: 1.5
+  group: disk_credential_access
+  level: 1
+  confidence: 0.5
+  description: Strings recovered from pagefile/swap/hiberfil naming credential tools or dump output —
+    disk-resident memory evidence (not volatile-memory analysis).
+  status: experimental
+  rationale: Swap content preserves fragments of past processes; tool names survive there after binaries
+    are deleted.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1003 https://attack.mitre.org/techniques/T1003/
+attack:
+- technique: T1003
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

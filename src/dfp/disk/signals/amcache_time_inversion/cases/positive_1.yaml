@@ -1,0 +1,13 @@
+description: positive case
+artifacts:
+  amcache_entry:
+  - entry_format: win10_inventory
+    source_path: \Windows\AppCompat\Programs\Amcache.hve
+    path: C:\Users\Public\tool.exe
+    file_name: tool.exe
+    sha1: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    file_size: 100000
+    link_time: '2019-01-01T00:00:00Z'
+    compile_time: '2026-11-01T00:00:00Z'
+expect:
+  any_hits: true

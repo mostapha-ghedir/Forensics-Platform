@@ -1,0 +1,29 @@
+id: disk.prefetch_missing_binary
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - prefetch_entry
+  - file_record
+signal:
+  weight: 2.0
+  group: disk_anti_forensics
+  level: 1
+  confidence: 0.6
+  description: 'A prefetch entry whose executable no longer exists anywhere in the file listing — it ran
+    (prefetch proves it) and is now gone: deletion after execution, per-binary.'
+  status: experimental
+  rationale: Pairing the execution record with the current filesystem census turns 'deleted somewhere'
+    into a named, timed observation.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1070.004 https://attack.mitre.org/techniques/T1070/004/
+attack:
+- technique: T1070.004
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

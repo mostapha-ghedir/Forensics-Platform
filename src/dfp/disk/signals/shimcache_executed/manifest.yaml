@@ -1,0 +1,28 @@
+id: disk.shimcache_executed
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [registry_value]
+signal:
+  weight: 1.0
+  group: disk_execution
+  confidence: 0.5
+  baseline_artifact: registry_value
+  description: >
+    ShimCache entry with the execution flag set on a binary in a user-writable path: the
+    binary RAN, even though it may no longer exist on disk.
+  status: experimental
+  rationale: >
+    The AppCompatCache (ShimCache) records application-compatibility data; on
+    Win8-family formats the CSRSS flag proves execution. An executed binary in a staging
+    path (Temp/Public/ProgramData) is strong execution evidence (T1204.002). System32
+    binaries are baselined out.
+  references:
+    - "MITRE ATT&CK T1204.002 https://attack.mitre.org/techniques/T1204/002/"
+    - "AppCompatCache (ShimCache) https://forensics.wiki/appcompatcache/"
+  weight_basis: expert_guess
+attack:
+  - {technique: T1204.002, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_case.yaml]
+  negative: [cases/negative_case.yaml]

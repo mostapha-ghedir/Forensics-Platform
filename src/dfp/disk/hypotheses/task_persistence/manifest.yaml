@@ -1,0 +1,20 @@
+id: disk.task_persistence
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: 'A scheduled task launches an executable from a user-writable path or obfuscated PowerShell:
+    reboot-surviving persistence without elevation.'
+  status: experimental
+  rationale: 'A scheduled task launches an executable from a user-writable path or obfuscated PowerShell:
+    reboot-surviving persistence without elevation.'
+  references:
+  - MITRE ATT&CK T1053.005 https://attack.mitre.org/techniques/T1053/005/
+  weight_basis: expert_guess
+attack:
+- technique: T1053.005
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_case.yaml
+  negative:
+  - cases/negative_case.yaml

@@ -1,0 +1,23 @@
+description: svchost.exe in System32 is legitimate
+artifacts:
+  file_record:
+  - path: \Windows\System32\svchost.exe
+    name: svchost.exe
+    extension: exe
+    size: 40960
+    is_deleted: false
+    is_dir: false
+    mtime: '2025-06-01T09:00:00Z'
+    meta_addr: 53
+    volume_offset: 1048576
+  - path: \Users\user\Documents\report.docx
+    name: report.docx
+    extension: docx
+    size: 2048
+    is_deleted: false
+    is_dir: false
+    mtime: '2026-11-20T14:00:00Z'
+    meta_addr: 197
+    volume_offset: 1048576
+expect:
+  any_hits: false

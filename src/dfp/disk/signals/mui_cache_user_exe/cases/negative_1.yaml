@@ -1,0 +1,11 @@
+description: negative case
+artifacts:
+  registry_value:
+  - hive: NTUSER.DAT
+    key_path: \Local Settings\Software\Microsoft\Windows\Shell\MuiCache
+    value_name: C:\Program Files\App\app.exe.FriendlyAppName
+    value_type: REG_SZ
+    value_data: app
+    last_write: '2026-11-20T10:00:00Z'
+expect:
+  any_hits: false

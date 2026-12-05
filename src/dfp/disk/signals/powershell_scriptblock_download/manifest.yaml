@@ -1,0 +1,30 @@
+id: disk.powershell_scriptblock_download
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - event_record
+signal:
+  weight: 2.5
+  group: disk_execution
+  level: 1
+  confidence: 0.75
+  description: 'PowerShell script-block logging (4104) captured a download cradle: IEX/Invoke-Expression
+    of web content, Net.WebClient, Invoke-WebRequest into memory, or a FromBase64String payload.'
+  status: experimental
+  rationale: 4104 preserves the actual executed script text; cradle patterns in that text are direct payload-retrieval
+    evidence.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1059.001 https://attack.mitre.org/techniques/T1059/001/
+attack:
+- technique: T1059.001
+  attack_version: '20.0'
+- technique: T1105
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

@@ -1,0 +1,15 @@
+description: Hidden ($-suffixed) local account (positive)
+artifacts:
+  sam_account:
+  - source_path: \Windows\System32\config\SAM
+    rid: 1010
+    name: svc_backup$
+    account_type: user
+    is_disabled: false
+    is_hidden: true
+    password_last_set: '2026-11-01T10:00:00Z'
+    last_login: '2026-12-01T09:00:00Z'
+    failed_count: 0
+expect:
+  findings:
+  - disk.hidden_account

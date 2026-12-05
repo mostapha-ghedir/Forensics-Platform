@@ -1,0 +1,17 @@
+description: Execution followed by deletion (negative)
+artifacts:
+  timeline_event:
+  - time: '2026-12-01T11:00:00Z'
+    source: prefetch_entry
+    event_kind: program_run
+    summary: 'program_run (prefetch): TOOL.EXE x1'
+    ref_entity_id: y
+    detail: '{}'
+  - time: '2026-12-01T12:00:00Z'
+    source: usn_record
+    event_kind: file_deleted
+    summary: 'file_deleted (USN): doc.txt'
+    ref_entity_id: z
+    detail: '{}'
+expect:
+  findings: []

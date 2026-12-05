@@ -1,0 +1,12 @@
+id: disk.fwlog
+kind: extractor
+version: 0.1.0
+entrypoint: dfp.disk.extractors.fwlog:DiskFwLog
+tier: deep
+applies_to: [disk]
+provides:
+  artifacts:
+  - fw_event
+requires:
+  artifacts:
+  - file_record

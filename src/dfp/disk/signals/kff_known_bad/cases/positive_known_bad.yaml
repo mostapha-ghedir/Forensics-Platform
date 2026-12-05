@@ -1,0 +1,10 @@
+description: payload.exe hash is in the bad set
+artifacts:
+  file_data_hash:
+  - path: \Users\user\AppData\Local\Temp\payload.exe
+    sha256: aaaa
+    size: 51200
+    kff_status: known_bad
+    hash_set: custom
+expect:
+  any_hits: true

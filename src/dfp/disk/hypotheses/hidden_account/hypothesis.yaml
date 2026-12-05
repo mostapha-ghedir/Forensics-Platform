@@ -1,0 +1,16 @@
+title: Hidden ($-suffixed) local account
+description: A local account ending in '$' hides from `net user` listings — deliberate concealment with
+  no administrative use.
+prior: -1.5
+synergy: 1.0
+roles:
+  acct:
+    signal: disk.hidden_dollar_account
+    required: true
+relations: []
+benign_explanations:
+- Machine accounts legitimately end in $; only USER-type accounts with the suffix are the trick
+verify:
+- artifact: sam_account
+  params: {}
+cold_start: true

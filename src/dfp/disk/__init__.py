@@ -1,1 +1,1 @@
-"""Placeholder package. See docs/agent/STATE.md for status."""
+"""The disk pack: extractors, signals and hypotheses for disk images (E01/raw)."""

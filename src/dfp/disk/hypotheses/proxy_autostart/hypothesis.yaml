@@ -1,0 +1,16 @@
+title: Autostart through a signed proxy interpreter
+description: An autorun value launches mshta/wscript/rundll32-style interpreters — signed proxies that
+  carry the real payload path past application control.
+prior: -1.0
+synergy: 1.0
+roles:
+  proxy:
+    signal: disk.run_key_lolbin
+    required: true
+relations: []
+benign_explanations:
+- Some installers wrap their updater in wscript; the script's source location decides
+verify:
+- artifact: registry_value
+  params: {}
+cold_start: true

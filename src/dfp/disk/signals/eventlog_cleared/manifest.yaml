@@ -1,0 +1,25 @@
+id: disk.eventlog_cleared
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [event_record]
+signal:
+  weight: 2.5
+  group: disk_defense_evasion
+  confidence: 0.8
+  description: >
+    Security event log cleared (event 1102). Almost always adversary
+    activity: administrators clear logs via wevtutil with a logged reason
+    or during maintenance windows.
+  status: experimental
+  rationale: >
+    Event 1102 is the audit-log clearing notification; documented under
+    T1070.001. Strong single-signal indicator.
+  references:
+    - "MITRE ATT&CK T1070.001 https://attack.mitre.org/techniques/T1070/001/"
+  weight_basis: expert_guess
+attack:
+  - {technique: T1070.001, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_1102.yaml]
+  negative: [cases/negative_normal_logons.yaml]

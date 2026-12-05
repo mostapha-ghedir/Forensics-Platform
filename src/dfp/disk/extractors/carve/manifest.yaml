@@ -1,0 +1,10 @@
+id: disk.carve
+kind: extractor
+version: 0.4.0
+entrypoint: dfp.disk.extractors.carve:DiskCarve
+tier: deep
+applies_to: [disk]
+provides:
+  artifacts: [carve_hit]
+requires:
+  artifacts: [disk_partition,disk_volume]

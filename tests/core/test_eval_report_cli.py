@@ -3,6 +3,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 from dfp.cli.main import main
 from dfp.core.case import Case
 from dfp.core.pipeline import analyze
@@ -12,7 +14,15 @@ from tests.helpers.scenarios import BASE_PROCS, write_scenario
 
 ROOT = Path(__file__).resolve().parents[2]
 
+# The eval/ harness is intentionally not part of every distribution (it is
+# published separately). Skip these tests when it is absent instead of failing.
+pytest_missing_eval = pytest.mark.skipif(
+    not (ROOT / "eval").is_dir(),
+    reason="eval/ harness not shipped in this distribution",
+)
 
+
+@pytest_missing_eval
 def test_synthetic_eval_corpus_is_perfect():
     fixtures = ROOT / "tests" / "fixtures"
     r = subprocess.run(
@@ -35,6 +45,7 @@ def test_synthetic_eval_corpus_is_perfect():
     assert r.returncode == 0, r.stdout + r.stderr
 
 
+@pytest_missing_eval
 def test_report_escapes_attacker_controlled_text(tmp_path, case_root):
     evil = {
         "pid": 1234,
@@ -77,6 +88,7 @@ def test_report_escapes_attacker_controlled_text(tmp_path, case_root):
     assert "dir='rtl'" in render_report(case, rec.fingerprint, lang="ar")
 
 
+@pytest_missing_eval
 def test_cli_analyze_findings_report(tmp_path, capsys):
     case = str(tmp_path / "c")
     ev = write_scenario(

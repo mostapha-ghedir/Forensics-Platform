@@ -1,0 +1,17 @@
+id: disk.wmi_script_persistence
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: An ActiveScriptEventConsumer runs inline VBScript/JScript stored inside the repository
+    itself — persistence with no on-disk binary to hash or scan.
+  status: draft
+attack:
+- technique: T1546.003
+  attack_version: '20.0'
+- technique: T1059.007
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

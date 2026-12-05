@@ -1,0 +1,27 @@
+id: disk.bam_forensic_tool
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - bam_entry
+signal:
+  weight: 2.0
+  group: disk_execution
+  level: 1
+  confidence: 0.65
+  description: BAM shows a credential/forensic tool binary name was executed by a user session — execution
+    evidence independent of prefetch (per-user).
+  status: experimental
+  rationale: Tool names in per-user background execution records pair execution with the responsible SID.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1003 https://attack.mitre.org/techniques/T1003/
+attack:
+- technique: T1003
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

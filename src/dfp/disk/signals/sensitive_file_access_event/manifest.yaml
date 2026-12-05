@@ -1,0 +1,28 @@
+id: disk.sensitive_file_access_event
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - event_record
+signal:
+  weight: 2.5
+  group: disk_credential_access
+  level: 1
+  confidence: 0.7
+  description: 'Object-access audit events (4663/4659/4660) naming credential stores: ntds.dit, SAM/SYSTEM
+    hives, lsass dumps, SECURITY hive — direct reads of credential material, audited.'
+  status: experimental
+  rationale: These files are read by backup tools rarely and by dumpers often; the object name is the
+    discriminator.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1003 https://attack.mitre.org/techniques/T1003/
+attack:
+- technique: T1003
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

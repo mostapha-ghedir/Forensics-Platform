@@ -1,0 +1,10 @@
+id: disk.evtx
+kind: extractor
+version: 0.3.0
+entrypoint: dfp.disk.extractors.evtx:DiskEvtx
+tier: deep
+applies_to: [disk]
+provides:
+  artifacts: [event_record]
+requires:
+  artifacts: [file_record]

@@ -1,0 +1,12 @@
+id: disk.cloudsync
+kind: extractor
+version: 0.1.0
+entrypoint: dfp.disk.extractors.cloudsync:DiskCloudSync
+tier: deep
+applies_to: [disk]
+provides:
+  artifacts:
+  - sync_trace
+requires:
+  artifacts:
+  - file_record

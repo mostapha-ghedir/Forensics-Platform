@@ -15,7 +15,6 @@ import sys
 import urllib.request
 from pathlib import Path
 
-
 MEMLABS_REPO = "https://github.com/stuxnet999/MemLabs.git"
 MEMLABS_RAW_URL = "https://raw.githubusercontent.com/stuxnet999/MemLabs/master"
 
@@ -58,7 +57,8 @@ IMAGES = {
         "description": "MemLabs Lab 5 (Black Tuesday) - Windows 10 x64",
     },
     "challenge_raw": {
-        "url": "https://github.com/volatilityfoundation/volatility3/issues/1234#issuecomment-... (placeholder - actual URL needed)",
+        "url": "https://github.com/volatilityfoundation/volatility3/issues/1234"
+        "#issuecomment-... (placeholder - actual URL needed)",
         "sha256": "80366d7ec64a5529c95c2f523f4281a5f11efbad33ecb19f73525470c1407b23",
         "size_mb": 1600,
         "description": "Volatility Challenge.raw - Windows 7 SP1 x64",

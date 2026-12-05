@@ -1,0 +1,17 @@
+id: disk.interpreter_service
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: A Windows service whose ImagePath runs PowerShell/cmd with obfuscation flags runs as SYSTEM
+    at boot — interpreter-based service persistence.
+  status: draft
+attack:
+- technique: T1543.003
+  attack_version: '20.0'
+- technique: T1059.001
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

@@ -1,0 +1,30 @@
+id: disk.task_encoded_command
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - task_entry
+signal:
+  weight: 2.5
+  group: disk_task
+  level: 1
+  confidence: 0.75
+  description: A scheduled task whose action is an encoded/hidden powershell command or a download cradle
+    — task persistence launching obfuscated content.
+  status: experimental
+  rationale: Same evidence logic as encoded autoruns, anchored in the task definition file that survives
+    binary deletion.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1053.005 https://attack.mitre.org/techniques/T1053/005/
+attack:
+- technique: T1053.005
+  attack_version: '20.0'
+- technique: T1027
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

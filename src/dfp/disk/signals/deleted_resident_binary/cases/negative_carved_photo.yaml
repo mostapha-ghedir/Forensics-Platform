@@ -1,0 +1,12 @@
+description: a carved JPEG is not an executable indicator
+artifacts:
+  carve_hit:
+  - file_type: jpeg
+    offset: 35145744
+    size: 647
+    sha256: dddd
+    content_path: /tmp/x/carve.jpg
+    source_region: volume_slack
+    validated: true
+expect:
+  any_hits: false

@@ -1,0 +1,15 @@
+description: negative case
+artifacts:
+  service_entry:
+  - hive: SYSTEM
+    key_path: \ControlSet001\Services\wuauserv
+    name: wuauserv
+    display_name: wuauserv
+    image_path: C:\Windows\system32\svchost.exe
+    start_type: 2
+    start_type_name: automatic
+    service_type: own_process
+    description: ''
+    last_write: '2020-01-01T00:00:00Z'
+expect:
+  any_hits: false

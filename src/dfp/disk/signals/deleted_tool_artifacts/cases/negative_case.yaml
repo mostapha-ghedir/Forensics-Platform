@@ -1,0 +1,14 @@
+description: live svchost.exe
+artifacts:
+  file_record:
+  - path: \Windows\System32\svchost.exe
+    name: svchost.exe
+    extension: exe
+    size: 4096
+    is_deleted: false
+    is_dir: false
+    meta_addr: 17
+    volume_offset: 1048576
+    mtime: '2026-06-01T09:00:00Z'
+expect:
+  any_hits: false

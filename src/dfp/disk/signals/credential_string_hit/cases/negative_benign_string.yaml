@@ -1,0 +1,8 @@
+description: ordinary ASCII text
+artifacts:
+  string_hit:
+  - text: Microsoft Windows System32 KERNELBASE.dll
+    offset: 100
+    encoding: ascii
+expect:
+  any_hits: false

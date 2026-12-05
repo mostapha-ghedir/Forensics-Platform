@@ -1,0 +1,29 @@
+id: disk.file_type_mismatch
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - file_record
+  - carve_hit
+signal:
+  weight: 2.0
+  group: disk_masquerading
+  level: 1
+  confidence: 0.6
+  description: A file whose extension claims a non-executable type while its content is a validated executable
+    (carve/carved-from-record validation) — masquerading by extension.
+  status: experimental
+  rationale: Pairing the listing's claimed type with carved-content validation catches renamed executables
+    that execute-by-header.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1036.008 https://attack.mitre.org/techniques/T1036/008/
+attack:
+- technique: T1036.008
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

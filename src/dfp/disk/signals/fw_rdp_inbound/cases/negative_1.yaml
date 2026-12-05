@@ -1,0 +1,14 @@
+description: negative case
+artifacts:
+  fw_event:
+  - source_path: \Windows\pfirewall.log
+    time: '2026-12-01T12:00:00Z'
+    action: ALLOW
+    direction: IN
+    protocol: TCP
+    local_ip: 192.168.1.10
+    local_port: 445
+    remote_ip: 203.0.113.5
+    remote_port: 50000
+expect:
+  any_hits: false

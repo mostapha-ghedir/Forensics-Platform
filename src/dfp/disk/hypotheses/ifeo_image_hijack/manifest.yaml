@@ -1,0 +1,15 @@
+id: disk.ifeo_image_hijack
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: An Image File Execution Options Debugger value redirects launches of a named executable
+    — blocking security tools or replacing a system binary's execution.
+  status: draft
+attack:
+- technique: T1546.012
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

@@ -1,0 +1,12 @@
+description: User-path autostart with encoded command (positive)
+artifacts:
+  registry_value:
+  - hive: SOFTWARE
+    key_path: \SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+    value_name: Helper
+    value_type: REG_SZ
+    value_data: powershell.exe -encodedcommand SQBFAFgA -file C:\Users\Public\r.ps1
+    last_write: '2026-11-20T10:00:00Z'
+expect:
+  findings:
+  - disk.persistence_with_encoded_payload

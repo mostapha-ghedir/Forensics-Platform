@@ -1,0 +1,25 @@
+id: fusion.encrypted_disk_unlocked
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: 'An encrypted volume was unlocked with an FVEK recovered from the paired
+    memory image (the disk pack alone cannot open it): previously hidden evidence is now
+    visible, and the encryption itself may be attacker action (ransomware T1486) or
+    defensive. Reported for the custody chain: the finding documents the fusion unlock.'
+  status: experimental
+  rationale: 'The disk pack cannot decrypt without the key; a supplied_fvek unlock means
+    the key came from the paired memory evidence (disk-pack plan F.4, ADR-0033/0036).
+    The low-weight signal feeds the custody chain and any ransomware-prep hypothesis.
+    Reported honestly: the unlock is an investigative capability, and the hypothesis
+    existence records that hidden-in-plain-sight evidence exists.'
+  references:
+  - MITRE ATT&CK T1486 https://attack.mitre.org/techniques/T1486/
+  weight_basis: expert_guess
+attack:
+- technique: T1486
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_case.yaml
+  negative:
+  - cases/negative_case.yaml

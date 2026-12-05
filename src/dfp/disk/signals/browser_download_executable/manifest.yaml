@@ -1,0 +1,28 @@
+id: disk.browser_download_executable
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - browser_history
+signal:
+  weight: 2.5
+  group: disk_initial_access
+  level: 1
+  confidence: 0.7
+  description: A browser download whose target is an executable type (exe/dll/js/vbs/ps1/jar/bat/msi)
+    into a user path — delivery of runnable content confirmed at the download side.
+  status: experimental
+  rationale: Download rows carry the local target path; executable targets are the delivery half of user-execution
+    attacks.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1204.002 https://attack.mitre.org/techniques/T1204/002/
+attack:
+- technique: T1204.002
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

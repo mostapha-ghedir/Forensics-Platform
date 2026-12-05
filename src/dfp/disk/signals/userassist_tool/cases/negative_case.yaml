@@ -1,0 +1,11 @@
+description: Firefox browsed by the user
+artifacts:
+  registry_value:
+  - hive: NTUSER.DAT
+    key_path: \Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist
+    value_name: C:\Program Files\Mozilla Firefox\firefox.exe
+    value_type: REG_BINARY(decoded)
+    value_data: run_count=89, focus_count=912, focus_time_ms=540000, last_executed=2026-12-01T09:00:00Z
+    last_write: '2026-12-01T09:00:00Z'
+expect:
+  any_hits: false

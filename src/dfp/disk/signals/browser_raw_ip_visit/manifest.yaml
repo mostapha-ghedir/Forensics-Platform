@@ -1,0 +1,27 @@
+id: disk.browser_raw_ip_visit
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - browser_history
+signal:
+  weight: 2.0
+  group: disk_command_control
+  level: 1
+  confidence: 0.65
+  description: Browsing to a raw IP address or non-standard port — direct-to- host C2/tooling delivery
+    without DNS, common with staged payloads.
+  status: experimental
+  rationale: Users follow names, not addresses; raw-IP URLs (with odd ports) are operator behavior.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1071 https://attack.mitre.org/techniques/T1071/
+attack:
+- technique: T1071
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

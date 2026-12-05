@@ -1,0 +1,25 @@
+description: positive case
+artifacts:
+  search_entry:
+  - source_path: \ProgramData\Microsoft\Search\Data\Applications\Windows\Windows.edb
+    table_name: SystemIndex_0A
+    url: file:///C:/Users/alice/secret.xlsx
+    path: C:\Users\alice\secret.xlsx
+    work_id: 10
+    crawl_time: '2026-11-01T09:00:00Z'
+  file_record:
+  - path: \Windows\System32\notepad.exe
+    name: notepad.exe
+    extension: exe
+    size: 100000
+    is_dir: false
+    is_deleted: false
+    meta_addr: 100
+    volume_offset: 1048576
+    ads_name: null
+    mtime: '2026-12-01T09:00:00Z'
+    crtime: '2026-12-01T09:00:00Z'
+    si_crtime: '2026-12-01T09:00:00Z'
+    si_mtime: '2026-12-01T09:00:00Z'
+expect:
+  any_hits: true

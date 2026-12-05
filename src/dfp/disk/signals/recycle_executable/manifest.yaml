@@ -1,0 +1,28 @@
+id: disk.recycle_executable
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - recycle_item
+signal:
+  weight: 1.5
+  group: disk_indicator_removal
+  level: 1
+  confidence: 0.5
+  description: An executable-type file was sent to the Recycle Bin rather than hard-deleted — recoverable
+    binary with its deletion time.
+  status: experimental
+  rationale: Recycled executables are often tools the operator considered disposable; $I preserves path,
+    size, time.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1070.004 https://attack.mitre.org/techniques/T1070/004/
+attack:
+- technique: T1070.004
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

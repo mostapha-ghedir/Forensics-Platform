@@ -1,0 +1,28 @@
+id: disk.logfile_timestamp_rewrite
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - ntfs_log_record
+signal:
+  weight: 1.5
+  group: disk_timestomp
+  level: 1
+  confidence: 0.5
+  description: $LogFile UpdateFileName/attribute-write operations clustered in time for one record — metadata
+    was rewritten through the filesystem journal.
+  status: experimental
+  rationale: The journal records the write operations themselves; a cluster of metadata rewrites for one
+    file is timestamp surgery.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1099 https://attack.mitre.org/techniques/T1099/
+attack:
+- technique: T1099
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

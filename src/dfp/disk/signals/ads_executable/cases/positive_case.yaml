@@ -1,0 +1,15 @@
+description: hidden.exe stream behind update.exe
+artifacts:
+  file_record:
+  - path: \Users\Public\readme.txt
+    name: readme.txt
+    extension: exe
+    size: 604
+    is_deleted: false
+    is_dir: false
+    meta_addr: 31
+    volume_offset: 1048576
+    ads_name: hidden.exe
+    mtime: '2026-12-01T10:00:00Z'
+expect:
+  any_hits: true

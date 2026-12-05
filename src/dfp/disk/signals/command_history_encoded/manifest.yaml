@@ -1,0 +1,28 @@
+id: disk.command_history_encoded
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - command_history
+signal:
+  weight: 2.5
+  group: disk_execution
+  level: 1
+  confidence: 0.8
+  description: A saved shell command (PSReadLine/transcript/bash) containing encoded-command flags or
+    FromBase64String — the user typed obfuscated payloads.
+  status: experimental
+  rationale: Interactive histories capture the exact typed text; encoded commands are typed only to evade
+    review.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1027 https://attack.mitre.org/techniques/T1027/
+attack:
+- technique: T1027
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

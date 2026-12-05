@@ -1,0 +1,16 @@
+title: RunOnce stager fires once
+description: A RunOnce entry carries a download/stager command — persistence designed to execute a single
+  delivery and then remove its own trigger.
+prior: -0.5
+synergy: 1.0
+roles:
+  stager:
+    signal: disk.runonce_stager
+    required: true
+relations: []
+benign_explanations:
+- Installers legitimately use RunOnce; their commands point at signed setup binaries, not downloaders
+verify:
+- artifact: registry_value
+  params: {}
+cold_start: true

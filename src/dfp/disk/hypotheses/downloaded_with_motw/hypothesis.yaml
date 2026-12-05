@@ -1,0 +1,23 @@
+title: Delivered executable with mark-of-the-web
+description: A Temp-staged executable (required) also carries a Zone.Identifier ADS (optional, same file)
+  — internet-delivered, not locally built.
+prior: -1.0
+synergy: 1.5
+roles:
+  temp:
+    signal: disk.file_executable_temp
+    required: true
+  motw:
+    signal: disk.ads_zone_identifier
+    required: false
+relations:
+- kind: same_entity
+  roles:
+  - temp
+  - motw
+benign_explanations:
+- Installers downloaded from vendor sites also carry MOTW
+verify:
+- artifact: file_record
+  params: {}
+cold_start: true

@@ -1,0 +1,15 @@
+id: disk.audit_policy_modified
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: Event 4719 records an audit-policy change — recording was reconfigured, usually right before
+    noisy activity or after it to stop the record.
+  status: draft
+attack:
+- technique: T1562.002
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

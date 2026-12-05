@@ -1,0 +1,28 @@
+id: disk.eventlog_retention_shrunk
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - registry_value
+signal:
+  weight: 1.5
+  group: disk_anti_forensics
+  level: 1
+  confidence: 0.5
+  description: Security/System event-log retention (MaxSize) shrunk far below defaults — logs wrap quickly,
+    destroying history without a single clear event.
+  status: experimental
+  rationale: Retention configuration is the quiet alternative to event 1102; the registry value survives
+    log rotation by definition.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1070.001 https://attack.mitre.org/techniques/T1070/001/
+attack:
+- technique: T1070.001
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

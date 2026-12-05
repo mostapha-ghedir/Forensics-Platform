@@ -1,0 +1,11 @@
+description: Non-standard LSA package configured (negative)
+artifacts:
+  registry_value:
+  - hive: SYSTEM
+    key_path: \ControlSet001\Control\Lsa
+    value_name: Notification Packages
+    value_type: REG_SZ
+    value_data: wdigest.dll
+    last_write: '2026-11-20T10:00:00Z'
+expect:
+  findings: []

@@ -1,0 +1,28 @@
+id: disk.account_bruteforce_marks
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - sam_account
+signal:
+  weight: 1.5
+  group: disk_credential_access
+  level: 1
+  confidence: 0.55
+  description: A SAM account whose F value shows repeated failed logons (failed_count high, recent last_failed_login)
+    — password guessing evidence that survives event-log clearing.
+  status: experimental
+  rationale: The F value's failure counter accumulates; only log clearing (not logins) resets history,
+    so it complements 4625 bursts.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1110.001 https://attack.mitre.org/techniques/T1110/001/
+attack:
+- technique: T1110.001
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

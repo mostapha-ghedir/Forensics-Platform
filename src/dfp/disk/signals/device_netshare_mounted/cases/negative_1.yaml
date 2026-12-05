@@ -1,0 +1,14 @@
+description: negative case
+artifacts:
+  device_mount:
+  - source: mountpoints2
+    kind: volume
+    device_id: Disk&Ven_USB&Prod_Storage
+    serial: null
+    friendly_name: USB Mass Storage Device
+    mount_point: 'E:'
+    first_seen: '2026-11-01T10:00:00Z'
+    last_seen: '2026-11-01T10:00:00Z'
+    user_sid: null
+expect:
+  any_hits: false

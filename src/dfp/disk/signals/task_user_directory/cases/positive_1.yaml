@@ -1,0 +1,12 @@
+description: positive case
+artifacts:
+  task_entry:
+  - name: \Windows\System32\Tasks\Update
+    source_path: \Windows\System32\Tasks\Update
+    action_type: exec
+    command: C:\Users\Public\update.exe
+    arguments: null
+    author: null
+    run_level: LeastPrivilege
+expect:
+  any_hits: true

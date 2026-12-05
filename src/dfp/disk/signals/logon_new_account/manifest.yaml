@@ -1,0 +1,30 @@
+id: disk.logon_new_account
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - event_record
+signal:
+  weight: 2.0
+  group: disk_accounts
+  level: 1
+  confidence: 0.65
+  description: Event 4720 (user account created) followed by a 4624 logon of that same account name —
+    creation then use, the full takeover sequence from the Security channel.
+  status: experimental
+  rationale: Either event alone is ambiguous (installs also create accounts); the pair in temporal order
+    is a new principal actively logging in.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1136.001 https://attack.mitre.org/techniques/T1136/001/
+attack:
+- technique: T1078
+  attack_version: '20.0'
+- technique: T1136.001
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

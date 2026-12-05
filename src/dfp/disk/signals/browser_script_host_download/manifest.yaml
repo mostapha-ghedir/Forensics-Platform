@@ -1,0 +1,28 @@
+id: disk.browser_script_host_download
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - browser_history
+signal:
+  weight: 2.0
+  group: disk_initial_access
+  level: 1
+  confidence: 0.65
+  description: A download of file types abused for social-engineering payloads (iso/img/vhd archives,
+    lnk shortcuts, chm help files) — evasive delivery formats.
+  status: experimental
+  rationale: Container/shortcut formats bypass extension-based blocking and execution warnings; their
+    download is delivery evidence.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1204.002 https://attack.mitre.org/techniques/T1204/002/
+attack:
+- technique: T1204.002
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

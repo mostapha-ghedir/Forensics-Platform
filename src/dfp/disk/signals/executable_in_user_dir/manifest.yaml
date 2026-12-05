@@ -1,0 +1,31 @@
+id: disk.executable_in_user_dir
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [file_record]
+signal:
+  weight: 1.0
+  group: disk_staging
+  baseline_artifact: file_record
+  confidence: 0.5
+  description: >
+    Executable file (exe/scr/bat/...) in a user-writable directory
+    (Temp, AppData, Users\Public, ProgramData). Attackers stage payloads in
+    these locations because they need no elevation to write there.
+  status: experimental
+  rationale: >
+    Windows program files normally live under \Windows or \Program Files,
+    which require elevation to modify. Executables in user-writable paths
+    are the canonical dropper location documented in every ATT&CK
+    intrusion report; the memory pack carries the equivalent signal for
+    running processes (shimcache_anomaly).
+  references:
+    - "MITRE ATT&CK T1105 https://attack.mitre.org/techniques/T1105/"
+    - "MITRE ATT&CK T1036 https://attack.mitre.org/techniques/T1036/"
+  weight_basis: expert_guess
+attack:
+  - {technique: T1105, attack_version: "20.0"}
+  - {technique: T1036, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_temp_exe.yaml]
+  negative: [cases/negative_system32_exe.yaml]

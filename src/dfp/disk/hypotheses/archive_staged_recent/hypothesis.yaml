@@ -1,0 +1,25 @@
+title: Large archive staged recently
+description: A large archive was created in user space (required) — the collection half of data staging,
+  before any movement evidence.
+prior: -1.0
+synergy: 1.0
+roles:
+  archive:
+    signal: disk.file_archive_staging
+    required: true
+  usb:
+    signal: disk.device_recent_usb
+    required: false
+relations:
+- kind: same_entity
+  roles:
+  - archive
+  - usb
+benign_explanations:
+- Media work legitimately produces large archives
+verify:
+- artifact: file_record
+  params: {}
+- artifact: device_mount
+  params: {}
+cold_start: true

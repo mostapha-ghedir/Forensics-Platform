@@ -1,0 +1,28 @@
+id: disk.lsa_notification_package
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - registry_value
+signal:
+  weight: 2.0
+  group: disk_persistence
+  level: 1
+  confidence: 0.65
+  description: Non-standard LSA notification/security packages configured — malicious packages load into
+    lsass.exe (credential-rich, SYSTEM).
+  status: experimental
+  rationale: The baseline package set is small and known; additions point at third-party DLLs loaded into
+    LSASS.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1546 https://attack.mitre.org/techniques/T1546/
+attack:
+- technique: T1546
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

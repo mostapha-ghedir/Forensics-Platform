@@ -1,0 +1,16 @@
+title: File planted in a Startup folder
+description: A recently created file inside a Start Menu Startup folder — registry-free autostart persistence
+  only the filesystem shows.
+prior: -1.5
+synergy: 1.0
+roles:
+  startup:
+    signal: disk.file_recent_startup_folder
+    required: true
+relations: []
+benign_explanations:
+- Installers place shortcuts there legitimately; content type and creator process decide
+verify:
+- artifact: file_record
+  params: {}
+cold_start: true

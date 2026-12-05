@@ -1,0 +1,10 @@
+id: disk.jumplists
+kind: extractor
+version: 0.1.0
+entrypoint: dfp.disk.extractors.jumplists:DiskJumplists
+tier: deep
+applies_to: [disk]
+provides:
+  artifacts: [jumplist_entry]
+requires:
+  artifacts: [file_record]

@@ -1,0 +1,14 @@
+description: 4624 LogonType 10 from attacker workstation
+artifacts:
+  event_record:
+  - channel: Security
+    provider: Microsoft-Windows-Security-Auditing
+    record_id: 11
+    event_id: 4624
+    time: '2026-12-01T11:10:00Z'
+    computer: WIN-TEST
+    level: 0
+    detail: '{"event.LogonType": "10", "event.IpAddress": "10.6.6.44", "event.TargetUserName": "user",
+      "event.WorkstationName": "ATTACKER-PC"}'
+expect:
+  any_hits: true

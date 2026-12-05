@@ -1,0 +1,14 @@
+description: positive case
+artifacts:
+  prefetch_entry:
+  - filename: TOOL.EXE
+    source_path: \Windows\Prefetch\TOOL.EXE-ABC12301.pf
+    version: 30
+    run_count: 1
+    last_run_time: '2026-12-01T11:00:00Z'
+    volume_serial: A1B2C3D4
+    run_times: '[]'
+    referenced_files: '[]'
+    compressed: false
+expect:
+  any_hits: true

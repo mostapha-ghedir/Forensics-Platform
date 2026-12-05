@@ -1,0 +1,28 @@
+id: disk.mru_removable_path
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - mru_entry
+signal:
+  weight: 1.5
+  group: disk_staging
+  level: 1
+  confidence: 0.5
+  description: Open/save dialogs or typed paths referencing drive letters typical of removable media —
+    user data movement through USB, remembered after the device is gone.
+  status: experimental
+  rationale: Dialog paths say which drive letters were used; shellbag/recentdocs corroboration reconstructs
+    removable-media use.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1091 https://attack.mitre.org/techniques/T1091/
+attack:
+- technique: T1091
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

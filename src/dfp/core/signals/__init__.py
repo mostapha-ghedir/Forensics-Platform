@@ -2,8 +2,8 @@ from dfp.core.signals.engine import (
     SignalError,
     SignalHit,
     _artifact_for_signal,
-    run_signal,
     lineage_rows,
+    run_signal,
     run_signals,
 )
 

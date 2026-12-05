@@ -1,0 +1,14 @@
+id: disk.timeline
+kind: extractor
+version: 0.3.0
+entrypoint: dfp.disk.extractors.timeline:DiskTimeline
+tier: deep
+applies_to: [disk]
+provides:
+  artifacts: [timeline_event]
+requires:
+  artifacts: [file_record, event_record, usn_record, prefetch_entry, recycle_item,
+    lnk_entry, jumplist_entry, vss_snapshot, amcache_entry, shellbag_entry,
+    browser_history, bam_entry, srum_entry, command_history, mru_entry,
+    device_mount, bits_job, fw_event, wer_report, sam_account, search_entry,
+    sync_trace, ntfs_log_record]

@@ -1,0 +1,17 @@
+id: disk.wdigest_plaintext
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: UseLogonCredential=1 re-enables plaintext credential storage in memory — the standard preparation
+    step before mimikatz-style extraction.
+  status: draft
+attack:
+- technique: T1112
+  attack_version: '20.0'
+- technique: T1003
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

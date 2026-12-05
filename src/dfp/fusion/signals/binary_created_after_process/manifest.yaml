@@ -1,0 +1,27 @@
+id: fusion.binary_created_after_process
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [process, file_record]
+signal:
+  weight: 1.5
+  group: fusion_time_paradox
+  confidence: 0.5
+  description: >
+    The on-disk binary was created AFTER the process using it started:
+    the file was staged or renamed after execution, or its timestamps
+    were manipulated. Normal execution is impossible in this order.
+  status: experimental
+  rationale: >
+    A process cannot start from a file that did not exist yet; the disk
+    creation time postdating the process start is a physical
+    impossibility that indicates staging or timestomping.
+  references:
+    - "MITRE ATT&CK T1070.004 https://attack.mitre.org/techniques/T1070/004/"
+    - "MITRE ATT&CK T1099 https://attack.mitre.org/techniques/T1099/"
+  weight_basis: expert_guess
+attack:
+  - {technique: T1099, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_paradox.yaml]
+  negative: [cases/negative_normal_order.yaml]

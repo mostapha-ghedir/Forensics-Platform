@@ -1,0 +1,38 @@
+title: Ransomware preparation (shadow-copy deletion)
+description: 'Forensic tooling associated with shadow-copy deletion ran (prefetch), VSS deletion events
+  fired, and a deletion burst hit the USN journal: the pre-encryption preparation sequence. Cross-source
+  roles (prefetch, evtx, USN) rarely share an entity id, so each role is designed to reach the reporting
+  threshold alone; relations only add synergy.'
+prior: -0.5
+synergy: 2.0
+roles:
+  tool_run:
+    signal: disk.prefetch_forensic_tool
+    required: true
+  shadow_del:
+    signal: disk.shadow_copy_deletion
+    required: false
+  deletion_burst:
+    signal: disk.usn_deletion_burst
+    required: false
+relations:
+- kind: same_entity
+  roles:
+  - tool_run
+  - shadow_del
+- kind: same_entity
+  roles:
+  - shadow_del
+  - deletion_burst
+benign_explanations:
+- Administrators run vssadmin during backup maintenance (without the deletion burst and user-path artifacts)
+verify:
+- artifact: prefetch_entry
+  params: {}
+- artifact: event_record
+  params: {}
+- artifact: usn_record
+  params: {}
+- artifact: timeline_event
+  params: {}
+cold_start: true

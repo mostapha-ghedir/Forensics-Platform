@@ -1,0 +1,11 @@
+description: positive case
+artifacts:
+  search_entry:
+  - source_path: \ProgramData\Microsoft\Search\Data\Applications\Windows\Windows.edb
+    table_name: SystemIndex_0A
+    url: file:///C:/Users/alice/loot.zip
+    path: C:\Users\alice\loot.zip
+    work_id: 10
+    crawl_time: '2026-11-01T09:00:00Z'
+expect:
+  any_hits: true

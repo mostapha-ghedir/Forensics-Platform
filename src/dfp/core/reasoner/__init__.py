@@ -5,8 +5,8 @@ from dfp.core.reasoner.engine import (
     VerifyRequest,
     evaluate,
 )
-from dfp.core.reasoner.incidents import Incident, correlate
 from dfp.core.reasoner.hypothesis import Hypothesis, HypothesisSpec, load_hypothesis
+from dfp.core.reasoner.incidents import Incident, correlate
 
 __all__ = [
     "DISCRIMINATING_MIN_WEIGHT",

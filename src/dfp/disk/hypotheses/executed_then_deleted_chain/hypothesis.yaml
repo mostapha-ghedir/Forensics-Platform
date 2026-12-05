@@ -1,0 +1,16 @@
+title: Execution followed by deletion
+description: The timeline reconstructs a program_run followed by deletion evidence of the same name —
+  the anti-forensic half of the run-and-delete chain.
+prior: -1.5
+synergy: 1.0
+roles:
+  chain:
+    signal: disk.timeline_delete_after_exec
+    required: true
+relations: []
+benign_explanations:
+- Installers clean up their temp extractors this way
+verify:
+- artifact: timeline_event
+  params: {}
+cold_start: true

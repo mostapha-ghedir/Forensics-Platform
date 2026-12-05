@@ -1,0 +1,16 @@
+title: SilentProcessExit spawn configured
+description: IFEO SilentProcessExit MonitorProcess values spawn a command when a process exits — the lesser-known
+  IFEO persistence variant.
+prior: -1.0
+synergy: 1.0
+roles:
+  spe:
+    signal: disk.ifeo_silent_process_exit
+    required: true
+relations: []
+benign_explanations:
+- Debugging setups occasionally leave these; the spawned path is the discriminator
+verify:
+- artifact: registry_value
+  params: {}
+cold_start: true

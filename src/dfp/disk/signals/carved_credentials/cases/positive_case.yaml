@@ -1,0 +1,12 @@
+description: keepass vault carved from free clusters
+artifacts:
+  carve_hit:
+  - file_type: kdbx
+    offset: 2042880
+    size: 4608
+    sha256: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    content_path: carve/x.kdbx
+    source_region: unallocated
+    validated: true
+expect:
+  any_hits: true

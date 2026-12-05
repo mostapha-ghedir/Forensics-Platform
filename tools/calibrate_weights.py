@@ -13,7 +13,6 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import json
 import sys
 import tempfile
 import time
@@ -24,7 +23,7 @@ import yaml
 
 from dfp.core.case import Case
 from dfp.core.pipeline import analyze
-from dfp.core.plugins import PluginRegistry, discover_packs
+from dfp.core.plugins import PluginKind, PluginRegistry, discover_packs
 
 
 def _sha256(path: Path) -> str:
@@ -49,11 +48,12 @@ def analyze_image(
     evidence_path: Path,
     evidence_name: str,
     extractor_timeout: int = 300,
+    evidence_kind: str = "memory",
 ) -> dict[str, Any]:
     """Run full pipeline on a single evidence image."""
     with tempfile.TemporaryDirectory() as tmp:
         case = Case.init(Path(tmp) / "case", evidence_name)
-        rec = case.register_evidence(evidence_path, "memory", background=False)
+        rec = case.register_evidence(evidence_path, evidence_kind, background=False)
 
         t0 = time.monotonic()
         res = analyze(case, rec.fingerprint, registry, extractor_timeout=extractor_timeout)
@@ -77,9 +77,7 @@ def analyze_image(
             "runtime_seconds": round(seconds, 2),
             "findings": sorted(findings),
             "signals": sorted(signals),
-            "baseline_matches": {
-                k: sorted(set(v)) for k, v in baseline_matches.items()
-            },
+            "baseline_matches": {k: sorted(set(v)) for k, v in baseline_matches.items()},
             "rounds": res.rounds,
         }
 
@@ -120,15 +118,23 @@ def evaluate_against_ground_truth(
             "tp": sorted(tp_findings),
             "fp": sorted(fp_findings),
             "fn": sorted(fn_findings),
-            "precision": len(tp_findings) / (len(tp_findings) + len(fp_findings)) if tp_findings or fp_findings else 1.0,
-            "recall": len(tp_findings) / (len(tp_findings) + len(fn_findings)) if tp_findings or fn_findings else 1.0,
+            "precision": len(tp_findings) / (len(tp_findings) + len(fp_findings))
+            if tp_findings or fp_findings
+            else 1.0,
+            "recall": len(tp_findings) / (len(tp_findings) + len(fn_findings))
+            if tp_findings or fn_findings
+            else 1.0,
         },
         "signals": {
             "tp": sorted(tp_signals),
             "fp": sorted(fp_signals),
             "fn": sorted(fn_signals),
-            "precision": len(tp_signals) / (len(tp_signals) + len(fp_signals)) if tp_signals or fp_signals else 1.0,
-            "recall": len(tp_signals) / (len(tp_signals) + len(fn_signals)) if tp_signals or fn_signals else 1.0,
+            "precision": len(tp_signals) / (len(tp_signals) + len(fp_signals))
+            if tp_signals or fp_signals
+            else 1.0,
+            "recall": len(tp_signals) / (len(tp_signals) + len(fn_signals))
+            if tp_signals or fn_signals
+            else 1.0,
         },
         "baseline_matches": results["baseline_matches"],
     }
@@ -140,7 +146,7 @@ def optimize_weights(
 ) -> dict[str, float]:
     """
     Simple weight optimization using grid search.
-    
+
     For each signal, try weight adjustments and pick the one that maximizes
     overall F1 across the corpus. This is a basic implementation;
     production would use more sophisticated methods (logistic regression, etc.).
@@ -156,6 +162,12 @@ def main() -> int:
     ap.add_argument("--truth", required=True, help="Folder with ground truth YAML")
     ap.add_argument("--manifest", help="Corpus manifest YAML (optional)")
     ap.add_argument("--extractor-timeout", type=int, default=300)
+    ap.add_argument(
+        "--kind",
+        default="memory",
+        choices=["memory", "disk"],
+        help="evidence kind of the corpus images (disk-pack plan F.5 corpus)",
+    )
     ap.add_argument("--output", default="eval/calibration_results.yaml")
     ap.add_argument("--weights-output", default="eval/optimized_weights.yaml")
     args = ap.parse_args()
@@ -181,10 +193,9 @@ def main() -> int:
             manifest_data = yaml.safe_load(manifest_path.read_text(encoding="utf-8")) or {}
             entries = manifest_data.get("entries", [])
             independent_count = sum(
-                1 for e in entries
-                if e.get("kind") == "independent"
-                and e.get("labelled_by")
-                and e.get("source")
+                1
+                for e in entries
+                if e.get("kind") == "independent" and e.get("labelled_by") and e.get("source")
             )
             if independent_count < 10:
                 print(
@@ -221,8 +232,7 @@ def main() -> int:
     # Load current weights
     registry = PluginRegistry.from_packs(discover_packs())
     current_weights = {
-        e.manifest.id: e.manifest.signal.weight
-        for e in registry.by_kind(PluginKind.SIGNAL)
+        e.manifest.id: e.manifest.signal.weight for e in registry.by_kind(PluginKind.SIGNAL)
     }
 
     # Analyze each image
@@ -241,8 +251,14 @@ def main() -> int:
         if "skipped" in eval_result:
             print(f"  {eval_result['skipped']}")
         else:
-            print(f"  Findings: TP={eval_result['findings']['tp']} FP={eval_result['findings']['fp']} FN={eval_result['findings']['fn']}")
-            print(f"  Signals:  TP={eval_result['signals']['tp']} FP={eval_result['signals']['fp']} FN={eval_result['signals']['fn']}")
+            print(
+                f"  Findings: TP={eval_result['findings']['tp']} "
+                f"FP={eval_result['findings']['fp']} FN={eval_result['findings']['fn']}"
+            )
+            print(
+                f"  Signals:  TP={eval_result['signals']['tp']} "
+                f"FP={eval_result['signals']['fp']} FN={eval_result['signals']['fn']}"
+            )
 
     # Aggregate results
     all_findings_tp = sum(len(r.get("findings", {}).get("tp", [])) for r in eval_results)
@@ -252,17 +268,43 @@ def main() -> int:
     all_signals_fp = sum(len(r.get("signals", {}).get("fp", [])) for r in eval_results)
     all_signals_fn = sum(len(r.get("signals", {}).get("fn", [])) for r in eval_results)
 
-    findings_prec = all_findings_tp / (all_findings_tp + all_findings_fp) if (all_findings_tp + all_findings_fp) else 1.0
-    findings_rec = all_findings_tp / (all_findings_tp + all_findings_fn) if (all_findings_tp + all_findings_fn) else 1.0
-    signals_prec = all_signals_tp / (all_signals_tp + all_signals_fp) if (all_signals_tp + all_signals_fp) else 1.0
-    signals_rec = all_signals_tp / (all_signals_tp + all_signals_fn) if (all_signals_tp + all_signals_fn) else 1.0
+    findings_prec = (
+        all_findings_tp / (all_findings_tp + all_findings_fp)
+        if (all_findings_tp + all_findings_fp)
+        else 1.0
+    )
+    findings_rec = (
+        all_findings_tp / (all_findings_tp + all_findings_fn)
+        if (all_findings_tp + all_findings_fn)
+        else 1.0
+    )
+    signals_prec = (
+        all_signals_tp / (all_signals_tp + all_signals_fp)
+        if (all_signals_tp + all_signals_fp)
+        else 1.0
+    )
+    signals_rec = (
+        all_signals_tp / (all_signals_tp + all_signals_fn)
+        if (all_signals_tp + all_signals_fn)
+        else 1.0
+    )
 
-    print(f"\n{'='*60}")
+    print(f"\n{'=' * 60}")
     print("AGGREGATE METRICS")
-    print(f"{'='*60}")
+    print(f"{'=' * 60}")
     print(f"Images analyzed: {len(eval_results)}")
-    print(f"Findings:  P={findings_prec:.3f} R={findings_rec:.3f} F1={2*findings_prec*findings_rec/(findings_prec+findings_rec) if findings_prec+findings_rec else 0:.3f}")
-    print(f"Signals:   P={signals_prec:.3f} R={signals_rec:.3f} F1={2*signals_prec*signals_rec/(signals_prec+signals_rec) if signals_prec+signals_rec else 0:.3f}")
+    findings_f1 = (
+        2 * findings_prec * findings_rec / (findings_prec + findings_rec)
+        if findings_prec + findings_rec
+        else 0
+    )
+    signals_f1 = (
+        2 * signals_prec * signals_rec / (signals_prec + signals_rec)
+        if signals_prec + signals_rec
+        else 0
+    )
+    print(f"Findings:  P={findings_prec:.3f} R={findings_rec:.3f} F1={findings_f1:.3f}")
+    print(f"Signals:   P={signals_prec:.3f} R={signals_rec:.3f} F1={signals_f1:.3f}")
 
     # Save detailed results
     output_path = Path(args.output)

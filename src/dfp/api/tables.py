@@ -126,7 +126,8 @@ def list_tables(catalog_path: Path, artifacts_dir: Path, key: str) -> list[dict]
 
 def artifact_types(catalog_path: Path, artifacts_dir: Path, key: str) -> list[dict]:
     """Back-compat shape used by the overview: [{artifact_type, n}]."""
-    return [{"artifact_type": t["artifact_type"], "n": t["rows"]} for t in list_tables(catalog_path, artifacts_dir, key)]
+    return [{"artifact_type": t["artifact_type"], "n": t["rows"]} for t in list_tables(catalog_path,
+        artifacts_dir, key)]
 
 
 # ───────────────────────────── querying ─────────────────────────────
@@ -215,7 +216,8 @@ def _where(src: _Source, q: str, filters: list[dict]) -> tuple[str, list[Any]]:
         if op == "empty":
             parts.append(f"({qn} IS NULL" + (f" OR {qn} = ''" if c["kind"] == "text" else "") + ")")
         elif op == "notempty":
-            parts.append(f"({qn} IS NOT NULL" + (f" AND {qn} <> ''" if c["kind"] == "text" else "") + ")")
+            text_part = f" AND {qn} <> ''" if c["kind"] == "text" else ""
+            parts.append(f"({qn} IS NOT NULL{text_part})")
         elif op == "contains":
             parts.append(f"{src.text_of(name)} ILIKE ? ESCAPE '\\'")
             params.append(_like(val))
@@ -291,7 +293,11 @@ def rows(
     src = _Source(catalog_path, artifacts_dir, key, kind)
     limit = max(1, min(int(limit), MAX_LIMIT))
     offset = max(0, int(offset))
-    names = [c for c in (cols or src.cols) if c in src.cols and not (cols is None and src.cols[c]["internal"])]
+    names = [
+        c
+        for c in (cols or src.cols)
+        if c in src.cols and not (cols is None and src.cols[c]["internal"])
+    ]
     if not names:
         names = [c for c in src.cols if not src.cols[c]["internal"]]
     where, wparams = _where(src, q, filters or [])
@@ -300,7 +306,11 @@ def rows(
     order = "ORDER BY filename, file_row_number"
     if sort:
         src.col(sort)
-        order = f"ORDER BY {_quote(sort)} {'DESC' if direction == 'desc' else 'ASC'} NULLS LAST, filename, file_row_number"
+        direction_sql = "DESC" if direction == "desc" else "ASC"
+        order = (
+            f"ORDER BY {_quote(sort)} {direction_sql} NULLS LAST,"
+            " filename, file_row_number"
+        )
     sql = f"SELECT {select} FROM {_SRC}{where} {order} LIMIT {limit} OFFSET {offset}"
     heads, data = _run(sql, [src.paths, *wparams])
     out_rows = [dict(zip(heads, r, strict=True)) for r in data]
@@ -309,7 +319,8 @@ def rows(
         _, c = _run(f"SELECT count(*) FROM {_SRC}", [src.paths])
         total, capped = int(c[0][0]), False
     else:
-        _, c = _run(f"SELECT count(*) FROM (SELECT 1 FROM {_SRC}{where} LIMIT {COUNT_CAP + 1})", [src.paths, *wparams])
+        _, c = _run(f"SELECT count(*) FROM (SELECT 1 FROM {_SRC}{where} LIMIT {COUNT_CAP + 1})",
+            [src.paths, *wparams])
         total = int(c[0][0])
         capped = total > COUNT_CAP
         total = min(total, COUNT_CAP)

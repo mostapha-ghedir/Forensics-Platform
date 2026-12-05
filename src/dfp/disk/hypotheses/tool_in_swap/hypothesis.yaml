@@ -1,0 +1,17 @@
+title: Credential tool name preserved in swap
+description: A pagefile string preserves credential-tooling text (mimikatz/sekurlsa) — disk-resident memory
+  evidence of past process activity, explicitly not volatile-memory analysis.
+prior: -0.5
+synergy: 1.0
+roles:
+  tool:
+    signal: disk.string_pagefile_tool
+    required: true
+relations: []
+benign_explanations:
+- Tool names can appear in document text or antivirus logs within the pagefile; offsets and surrounding
+  strings decide
+verify:
+- artifact: string_hit
+  params: {}
+cold_start: true

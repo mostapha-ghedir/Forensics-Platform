@@ -1,0 +1,26 @@
+id: disk.deleted_large_recent
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [file_record]
+signal:
+  weight: 1.0
+  group: disk_indicator_removal
+  baseline_artifact: file_record
+  confidence: 0.45
+  description: >
+    A deleted file larger than 5 MiB whose modification time is within the
+    last 30 days: recently deleted large files are consistent with tool
+    cleanup after an intrusion (indicator removal).
+  status: experimental
+  rationale: >
+    Deletion alone is normal (temp files); size and recency narrow it to
+    payloads or stolen-data archives removed after use, T1070.004.
+  references:
+    - "MITRE ATT&CK T1070.004 https://attack.mitre.org/techniques/T1070/004/"
+  weight_basis: expert_guess
+attack:
+  - {technique: T1070.004, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_recent_dropper.yaml]
+  negative: [cases/negative_old_small_delete.yaml]

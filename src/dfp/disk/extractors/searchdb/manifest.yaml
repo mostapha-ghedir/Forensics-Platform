@@ -1,0 +1,10 @@
+id: disk.searchdb
+kind: extractor
+version: 0.1.0
+entrypoint: dfp.disk.extractors.searchdb:DiskSearchDb
+tier: deep
+applies_to: [disk]
+provides:
+  artifacts: [search_entry]
+requires:
+  artifacts: [file_record]

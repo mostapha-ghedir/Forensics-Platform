@@ -1,0 +1,27 @@
+id: disk.command_history_download
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - command_history
+signal:
+  weight: 2.5
+  group: disk_execution
+  level: 1
+  confidence: 0.75
+  description: A saved shell command that downloads/executes remote content (IEX webclient, Invoke-WebRequest,
+    certutil -urlcache, curl|wget piped to run).
+  status: experimental
+  rationale: Typed download cradles are first-stage delivery evidence preserved in the history file.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1105 https://attack.mitre.org/techniques/T1105/
+attack:
+- technique: T1105
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

@@ -1,0 +1,17 @@
+id: disk.archive_staged_recent
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: A large archive was created in user space (required) — the collection half of data staging,
+    before any movement evidence.
+  status: draft
+attack:
+- technique: T1560
+  attack_version: '20.0'
+- technique: T1074.001
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

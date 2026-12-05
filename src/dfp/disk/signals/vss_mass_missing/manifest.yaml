@@ -1,0 +1,30 @@
+id: disk.vss_mass_missing
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - vss_snapshot
+signal:
+  weight: 2.0
+  group: disk_recovery_inhibit
+  level: 1
+  confidence: 0.6
+  description: A shadow copy whose stored blocks list many files missing from the live volume (mass deletions
+    after the snapshot) — destruction visible as the live/snapshot divergence.
+  status: experimental
+  rationale: missing_from_live quantifies deletions between snapshot and now; high counts follow cleanup
+    or ransomware wipes.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1490 https://attack.mitre.org/techniques/T1490/
+attack:
+- technique: T1490
+  attack_version: '20.0'
+- technique: T1070.004
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

@@ -1,0 +1,16 @@
+title: Fileless WMI script persistence
+description: An ActiveScriptEventConsumer runs inline VBScript/JScript stored inside the repository itself
+  — persistence with no on-disk binary to hash or scan.
+prior: -2.0
+synergy: 1.0
+roles:
+  script:
+    signal: disk.wmi_active_script
+    required: true
+relations: []
+benign_explanations:
+- Rarely installed by legitimate software; script text identifies its purpose
+verify:
+- artifact: wmi_subscription
+  params: {}
+cold_start: true

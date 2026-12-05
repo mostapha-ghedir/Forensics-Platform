@@ -1,0 +1,15 @@
+description: negative case
+artifacts:
+  vss_snapshot:
+  - partition_slot: 0
+    volume_offset: 1048576
+    shadow_copy_id: a
+    store_id: b
+    creation_time: '2026-12-01T12:00:00Z'
+    machine: WIN10
+    block_count: 100
+    divergent_blocks: 10
+    historical_files: 5000
+    missing_from_live: 5
+expect:
+  any_hits: false

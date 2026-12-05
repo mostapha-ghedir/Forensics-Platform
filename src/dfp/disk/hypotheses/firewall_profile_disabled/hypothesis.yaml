@@ -1,0 +1,16 @@
+title: Host firewall profile disabled
+description: A firewall profile was disabled (EnableFirewall=0) — flattening host shielding before C2
+  or lateral movement.
+prior: -1.0
+synergy: 1.0
+roles:
+  fw:
+    signal: disk.firewall_disabled
+    required: true
+relations: []
+benign_explanations:
+- Lab images do this; production policy sets it back within hours
+verify:
+- artifact: registry_value
+  params: {}
+cold_start: true

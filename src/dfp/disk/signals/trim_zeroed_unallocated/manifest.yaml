@@ -1,0 +1,25 @@
+id: disk.trim_zeroed_unallocated
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - carve_hit
+signal:
+  weight: 0.5
+  group: disk_recovery_limits
+  confidence: 0.3
+  description: 'Filesystem-free space reads as entirely zero: consistent with SSD TRIM (or a never-written
+    volume). Carving cannot recover deleted content from such an image — reported so an empty result is
+    explainable.'
+  status: draft
+  rationale: 'Observation heuristic, not an attack: on TRIM-enabled flash storage, deallocated blocks
+    read back as zeros, so a zero-filled free space means ''nothing recoverable'' rather than ''nothing
+    deleted''. No external source yet: stays draft per invariant 13.'
+  references: []
+  weight_basis: expert_guess
+attack: []
+tests:
+  positive:
+  - cases/positive_case.yaml
+  negative:
+  - cases/negative_case.yaml

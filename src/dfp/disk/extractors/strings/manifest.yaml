@@ -1,0 +1,8 @@
+id: disk.strings
+kind: extractor
+version: 0.1.0
+entrypoint: dfp.disk.extractors.strings:DiskStrings
+tier: deep
+applies_to: [disk]
+provides:
+  artifacts: [string_hit]

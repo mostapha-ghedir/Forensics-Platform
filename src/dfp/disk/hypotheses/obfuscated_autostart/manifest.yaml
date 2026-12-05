@@ -1,0 +1,17 @@
+id: disk.obfuscated_autostart
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: 'An autorun location launches PowerShell with encoded/hidden arguments: the payload hides
+    from review while executing at every logon.'
+  status: draft
+attack:
+- technique: T1547.001
+  attack_version: '20.0'
+- technique: T1027
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

@@ -1,0 +1,27 @@
+id: disk.prefetch_lolbin_activity
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - prefetch_entry
+signal:
+  weight: 1.5
+  group: disk_execution
+  level: 1
+  confidence: 0.55
+  description: Prefetch shows proxy-execution interpreters (mshta, wscript, cscript, installutil, regsvr32,
+    atbroker) ran with non-default frequency — execution stages that carry no path of their own.
+  status: experimental
+  rationale: These interpreters are needed rarely in normal use; elevated run counts follow scripted abuse.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1218 https://attack.mitre.org/techniques/T1218/
+attack:
+- technique: T1218
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

@@ -1,0 +1,10 @@
+id: disk.prefetch
+kind: extractor
+version: 0.2.0
+entrypoint: dfp.disk.extractors.prefetch:DiskPrefetch
+tier: deep
+applies_to: [disk]
+provides:
+  artifacts: [prefetch_entry]
+requires:
+  artifacts: [file_record]

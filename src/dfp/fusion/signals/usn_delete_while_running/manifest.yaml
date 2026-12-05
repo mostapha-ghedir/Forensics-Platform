@@ -1,0 +1,28 @@
+id: fusion.usn_delete_while_running
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - process
+  - usn_record
+signal:
+  weight: 2.0
+  group: fusion_divergence
+  confidence: 0.7
+  description: 'Memory shows a process while the USN journal records its binary deleted after that process
+    started: the attacker removed the file while it was still executing. Only memory+disk fusion can see
+    this.'
+  status: experimental
+  rationale: A running process keeps its (deleted) image mapped; the memory image lists the process while
+    the disk journal proves deletion happened after its start (T1070.004).
+  references:
+  - MITRE ATT&CK T1070.004 https://attack.mitre.org/techniques/T1070/004/
+  weight_basis: expert_guess
+attack:
+- technique: T1070.004
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_case.yaml
+  negative:
+  - cases/negative_case.yaml

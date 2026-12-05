@@ -1,0 +1,16 @@
+title: Winlogon Shell/Userinit replaced
+description: The Winlogon Shell or Userinit value deviates from its constant — the replacement runs in
+  the trusted logon session at every boot.
+prior: -1.5
+synergy: 1.0
+roles:
+  winlogon:
+    signal: disk.winlogon_hijack
+    required: true
+relations: []
+benign_explanations:
+- Some kiosk/embedded images replace Shell deliberately; anything user-writable is not that
+verify:
+- artifact: registry_value
+  params: {}
+cold_start: true

@@ -1,0 +1,23 @@
+title: Large BITS payload delivered
+description: One BITS job row carries both a user-path executable transfer and hundreds of megabytes —
+  a substantial staged payload.
+prior: -1.5
+synergy: 1.0
+roles:
+  delivery:
+    signal: disk.bits_download_exec
+    required: true
+  size:
+    signal: disk.bits_large_transfer
+    required: true
+relations:
+- kind: same_entity
+  roles:
+  - delivery
+  - size
+benign_explanations:
+- Large legitimate installs exist; URL and destination say which
+verify:
+- artifact: bits_job
+  params: {}
+cold_start: true

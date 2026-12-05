@@ -1,0 +1,17 @@
+description: the SAM hive block changed since the snapshot (hidden account added)
+artifacts:
+  vss_snapshot:
+  - partition_slot: 0
+    volume_offset: 1048576
+    shadow_copy_id: 98ef606e-ffa9-3b0f-a661-1cf9cac92f80
+    store_id: 5dfba6c5-9c7e-3f8a-9a1f-0e2d3c4b5a60
+    creation_time: '2026-11-20T03:00:00Z'
+    machine: WIN-TEST
+    snapshot_context: '0x0000001d'
+    attribute_flags: '0x0000001d'
+    block_count: 2
+    divergent_blocks: 1
+    diverged_detail: '[{"volume_offset": 859136, "size": 16384}]'
+    source_ref: vss:store:5dfba6c5@part0
+expect:
+  any_hits: true

@@ -13,9 +13,17 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
+
+# The eval/ harness is intentionally not part of every distribution (it is
+# published separately). Skip these tests when it is absent instead of failing.
+pytest_missing_eval = pytest.mark.skipif(
+    not (ROOT / "eval").is_dir(),
+    reason="eval/ harness not shipped in this distribution",
+)
 RUN_EVAL = ROOT / "eval" / "run_eval.py"
 FIXTURES = ROOT / "tests" / "fixtures"
 
@@ -50,6 +58,7 @@ def _write_manifest(path: Path, entries: list[dict]) -> None:
     path.write_text(yaml.safe_dump({"entries": entries}, sort_keys=False), encoding="utf-8")
 
 
+@pytest_missing_eval
 def test_manifest_eval_runs_on_synthetic_fixtures(tmp_path: Path) -> None:
     corpus = tmp_path / "corpus"
     truth = tmp_path / "truth"
@@ -58,7 +67,10 @@ def test_manifest_eval_runs_on_synthetic_fixtures(tmp_path: Path) -> None:
 
     items = {
         "injected_confirmed.json": {
-            "expect_findings": ["memory.injection_outbound_c2", "memory.quiet_multi_technique_process"],
+            "expect_findings": [
+                "memory.injection_outbound_c2",
+                "memory.quiet_multi_technique_process",
+            ],
             "expect_signals": [
                 "memory.outbound_connection",
                 "memory.rwx_private_region",
@@ -133,6 +145,7 @@ def test_manifest_eval_runs_on_synthetic_fixtures(tmp_path: Path) -> None:
     assert result["overall"]["f1"] == 1.0
 
 
+@pytest_missing_eval
 def test_manifest_skips_missing_and_hash_mismatched_items(tmp_path: Path) -> None:
     corpus = tmp_path / "corpus"
     truth = tmp_path / "truth"
@@ -142,21 +155,27 @@ def test_manifest_skips_missing_and_hash_mismatched_items(tmp_path: Path) -> Non
     (corpus / "injected_confirmed.json").write_bytes(data)
     (corpus / "clean_system.json").write_bytes(b"wrong contents")
     (truth / "injected_confirmed.yaml").write_text(
-        yaml.safe_dump({
-            "expect_findings": ["memory.injection_outbound_c2", "memory.quiet_multi_technique_process"],
-            "expect_signals": [
-                "memory.outbound_connection",
-                "memory.rwx_private_region",
-                "memory.yara_hit_in_process",
-                "memory.automated_exfiltration",
-                "memory.masquerade_task_service",
-                "memory.memory_region_rwx",
-                "memory.meta_multi_stage_process",
-                "memory.meta_process_burst",
-                "memory.unbacked_memory_region",
-                "memory.yara_scan_hit",
-            ],
-        }, sort_keys=False),
+        yaml.safe_dump(
+            {
+                "expect_findings": [
+                    "memory.injection_outbound_c2",
+                    "memory.quiet_multi_technique_process",
+                ],
+                "expect_signals": [
+                    "memory.outbound_connection",
+                    "memory.rwx_private_region",
+                    "memory.yara_hit_in_process",
+                    "memory.automated_exfiltration",
+                    "memory.masquerade_task_service",
+                    "memory.memory_region_rwx",
+                    "memory.meta_multi_stage_process",
+                    "memory.meta_process_burst",
+                    "memory.unbacked_memory_region",
+                    "memory.yara_scan_hit",
+                ],
+            },
+            sort_keys=False,
+        ),
         encoding="utf-8",
     )
 

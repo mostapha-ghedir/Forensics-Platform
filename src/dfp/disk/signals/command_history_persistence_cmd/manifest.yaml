@@ -1,0 +1,28 @@
+id: disk.command_history_persistence_cmd
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - command_history
+signal:
+  weight: 2.0
+  group: disk_persistence
+  level: 1
+  confidence: 0.7
+  description: Saved commands that install persistence (schtasks /create, sc create, reg add to Run keys,
+    netsh persistence) — typed install evidence.
+  status: experimental
+  rationale: History shows the exact install command with arguments, which the resulting artifacts only
+    summarize.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1547 https://attack.mitre.org/techniques/T1547/
+attack:
+- technique: T1547
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

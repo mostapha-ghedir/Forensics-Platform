@@ -1,0 +1,16 @@
+description: the live SAM hive is not a dump
+artifacts:
+  file_record:
+  - path: \Windows\System32\config\SAM
+    name: SAM
+    extension: sam
+    size: 262144
+    is_dir: false
+    is_deleted: false
+    meta_addr: null
+    volume_offset: 1048576
+    ads_name: null
+    mtime: '2026-12-01T11:00:00Z'
+    source_ref: file:\Windows\System32\config\SAM
+expect:
+  any_hits: false

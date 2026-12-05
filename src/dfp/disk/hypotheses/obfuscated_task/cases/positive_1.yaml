@@ -1,0 +1,13 @@
+description: Scheduled task runs obfuscated commands (positive)
+artifacts:
+  task_entry:
+  - name: \Windows\System32\Tasks\Update
+    source_path: \Windows\System32\Tasks\Update
+    action_type: exec
+    command: powershell.exe
+    arguments: -nop -w hidden -enc SQBFAFgA
+    author: null
+    run_level: LeastPrivilege
+expect:
+  findings:
+  - disk.obfuscated_task

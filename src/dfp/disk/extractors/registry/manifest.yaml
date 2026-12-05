@@ -1,0 +1,10 @@
+id: disk.registry
+kind: extractor
+version: 0.4.0
+entrypoint: dfp.disk.extractors.registry:DiskRegistry
+tier: deep
+applies_to: [disk]
+provides:
+  artifacts: [registry_value, service_entry, bam_entry]
+requires:
+  artifacts: [file_record]

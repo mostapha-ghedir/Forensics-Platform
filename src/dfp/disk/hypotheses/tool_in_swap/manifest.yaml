@@ -1,0 +1,15 @@
+id: disk.tool_in_swap
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: A pagefile string preserves credential-tooling text (mimikatz/sekurlsa) — disk-resident
+    memory evidence of past process activity, explicitly not volatile-memory analysis.
+  status: draft
+attack:
+- technique: T1003
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

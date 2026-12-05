@@ -1,0 +1,14 @@
+description: Fileless WMI script persistence (positive)
+artifacts:
+  wmi_subscription:
+  - source_path: \Windows\System32\wbem\Repository\OBJECTS.DATA
+    namespace: root\subscription
+    filter_name: f1
+    filter_query: SELECT * FROM __InstanceModificationEvent
+    consumer_name: c1
+    consumer_kind: activescript
+    command: null
+    script: CreateObject("WScript.Shell")
+expect:
+  findings:
+  - disk.wmi_script_persistence

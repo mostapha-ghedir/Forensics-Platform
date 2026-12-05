@@ -1,0 +1,26 @@
+id: disk.suspicious_service_install
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [event_record]
+signal:
+  weight: 1.0
+  group: disk_persistence
+  confidence: 0.4
+  description: >
+    A service was installed (System channel event 7045). Legitimate
+    software installs services too; this fires and lets correlation with
+    the service binary path decide.
+  status: experimental
+  rationale: >
+    T1543.003 persistence via service install raises 7045 with the binary
+    path in the message; the event alone is a starting point, hence the
+    modest weight.
+  references:
+    - "MITRE ATT&CK T1543.003 https://attack.mitre.org/techniques/T1543/003/"
+  weight_basis: expert_guess
+attack:
+  - {technique: T1543.003, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_7045.yaml]
+  negative: [cases/negative_no_7045.yaml]

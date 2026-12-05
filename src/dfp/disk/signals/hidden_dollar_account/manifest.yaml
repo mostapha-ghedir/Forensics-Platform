@@ -1,0 +1,30 @@
+id: disk.hidden_dollar_account
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - sam_account
+signal:
+  weight: 2.5
+  group: disk_accounts
+  level: 1
+  confidence: 0.8
+  description: A local account whose name ends with '$' — net-session hidden accounts (created with a
+    trailing $ so `net user` output skips them).
+  status: experimental
+  rationale: The trailing dollar is a deliberate concealment convention with no legitimate administrative
+    use.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1136.001 https://attack.mitre.org/techniques/T1136/001/
+attack:
+- technique: T1136.001
+  attack_version: '20.0'
+- technique: T1078
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

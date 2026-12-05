@@ -1,0 +1,9 @@
+description: negative case
+artifacts:
+  wer_report:
+  - kind: wer_file
+    app_path: C:\Program Files\Vendor\app.exe
+    app_name: app.exe
+    event_time: '2026-12-01T13:00:00Z'
+expect:
+  any_hits: false

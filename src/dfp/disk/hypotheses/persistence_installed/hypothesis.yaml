@@ -1,0 +1,25 @@
+title: Run key persistence in a user-writable path
+description: 'Autostart registry entry pointing into a user-writable directory: reboot-surviving foothold
+  without elevation.'
+prior: -0.5
+synergy: 1.0
+roles:
+  run_key:
+    signal: disk.run_key_writable
+    required: true
+  staged_shortcut:
+    signal: disk.lnk_suspicious_target
+    required: false
+relations:
+- kind: same_entity
+  roles:
+  - run_key
+  - staged_shortcut
+benign_explanations:
+- Enterprise software adds Run keys pointing into Program Files (suppressed by baseline)
+verify:
+- artifact: registry_value
+  params: {}
+- artifact: lnk_entry
+  params: {}
+cold_start: true

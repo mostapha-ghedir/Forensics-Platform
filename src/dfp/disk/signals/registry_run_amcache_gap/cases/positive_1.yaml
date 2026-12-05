@@ -1,0 +1,27 @@
+description: positive case
+artifacts:
+  amcache_entry:
+  - entry_format: win10_inventory
+    source_path: \Windows\AppCompat\Programs\Amcache.hve
+    path: C:\Users\Public\tool.exe
+    file_name: tool.exe
+    sha1: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    file_size: 100000
+    link_time: '2026-11-01T10:00:00Z'
+    program_id: p1
+  file_record:
+  - path: \Windows\System32\notepad.exe
+    name: notepad.exe
+    extension: exe
+    size: 100000
+    is_dir: false
+    is_deleted: false
+    meta_addr: 100
+    volume_offset: 1048576
+    ads_name: null
+    mtime: '2026-12-01T09:00:00Z'
+    crtime: '2026-12-01T09:00:00Z'
+    si_crtime: '2026-12-01T09:00:00Z'
+    si_mtime: '2026-12-01T09:00:00Z'
+expect:
+  any_hits: true

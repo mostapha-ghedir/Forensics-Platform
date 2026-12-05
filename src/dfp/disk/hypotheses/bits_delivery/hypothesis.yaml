@@ -1,0 +1,16 @@
+title: BITS job delivered a payload
+description: A BITS job fetched content into a user-writable path — transfer-service abuse survives job
+  cancellation in qmgr.db.
+prior: -1.5
+synergy: 1.0
+roles:
+  bits:
+    signal: disk.bits_download_exec
+    required: true
+relations: []
+benign_explanations:
+- Windows Update and store apps use BITS constantly; their URLs and local paths are system locations
+verify:
+- artifact: bits_job
+  params: {}
+cold_start: true

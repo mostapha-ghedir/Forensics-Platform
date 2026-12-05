@@ -1,0 +1,26 @@
+id: disk.bitlocker_clear_key
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - bitlocker_state
+signal:
+  weight: 1.0
+  group: disk_encryption
+  confidence: 0.9
+  baseline_artifact: bitlocker_state
+  description: 'A BitLocker volume carries a clear key protector: the VMK is stored unprotected on
+    disk, so the volume unlocks without credentials (suspended protection or a decryption in
+    progress). Favorable to access, but a configuration finding worth reporting.'
+  status: experimental
+  rationale: The FVE metadata clear key is an unprotected 256-bit key (libbde spec, key protection
+    type 0x0000). Its presence means the volume is effectively not credential-protected on disk;
+    the unlock extractor recovers the FVEK through the VMK chain with it.
+  references:
+  - BitLocker Drive Encryption (BDE) format https://github.com/libyal/libbde/blob/main/documentation/BitLocker%20Drive%20Encryption%20(BDE)%20format.asciidoc
+  weight_basis: expert_guess
+tests:
+  positive:
+  - cases/positive_case.yaml
+  negative:
+  - cases/negative_case.yaml

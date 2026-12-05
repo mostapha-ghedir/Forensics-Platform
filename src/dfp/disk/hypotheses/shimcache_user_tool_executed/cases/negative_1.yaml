@@ -1,0 +1,11 @@
+description: ShimCache lists an executed user-path tool (negative)
+artifacts:
+  registry_value:
+  - hive: SYSTEM
+    key_path: \ControlSet001\Control\Session Manager\AppCompatCache
+    value_name: C:\Program Files\Vendor\app.exe
+    value_type: REG_BINARY(decoded)
+    value_data: executed=unknown, last_modified=None
+    last_write: '2026-11-20T10:00:00Z'
+expect:
+  findings: []

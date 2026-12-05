@@ -1,0 +1,12 @@
+description: Temp-staged archive remembered by the index (positive)
+artifacts:
+  search_entry:
+  - source_path: \ProgramData\Microsoft\Search\Data\Applications\Windows\Windows.edb
+    table_name: SystemIndex_0A
+    url: file:///C:/Users/alice/AppData/Local/Temp/loot.zip
+    path: C:\Users\alice\AppData\Local\Temp\loot.zip
+    work_id: 10
+    crawl_time: '2026-11-01T09:00:00Z'
+expect:
+  findings:
+  - disk.temp_archive_indexed

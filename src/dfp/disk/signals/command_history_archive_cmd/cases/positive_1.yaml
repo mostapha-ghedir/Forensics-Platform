@@ -1,0 +1,10 @@
+description: positive case
+artifacts:
+  command_history:
+  - source_path: \Users\alice\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_history.txt
+    kind: psreadline
+    command: 7z a C:\Users\Public\loot.zip C:\Users\alice\Documents
+    command_time: null
+    sequence: 0
+expect:
+  any_hits: true

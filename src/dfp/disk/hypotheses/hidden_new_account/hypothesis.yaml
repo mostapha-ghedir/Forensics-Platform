@@ -1,0 +1,23 @@
+title: Freshly created hidden account
+description: 'One SAM row is both new (non-builtin RID) and hidden (''$''-suffixed): an account created
+  to be invisible.'
+prior: -2.0
+synergy: 1.5
+roles:
+  new:
+    signal: disk.new_admin_rid500_clone
+    required: true
+  hidden:
+    signal: disk.hidden_dollar_account
+    required: true
+relations:
+- kind: same_entity
+  roles:
+  - new
+  - hidden
+benign_explanations:
+- There is no benign new hidden account
+verify:
+- artifact: sam_account
+  params: {}
+cold_start: true

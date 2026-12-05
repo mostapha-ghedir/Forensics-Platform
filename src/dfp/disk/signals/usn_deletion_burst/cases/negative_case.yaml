@@ -1,0 +1,25 @@
+description: routine deletes spread over hours
+artifacts:
+  usn_record:
+  - mft_ref: 100
+    parent_mft_ref: 5
+    usn: 10
+    timestamp: '2026-12-01T09:00:00Z'
+    reason: '0x00000200'
+    reason_names: FILE_DELETE|CLOSE
+    file_attributes: ARCHIVE
+    name: old.doc
+    volume_offset: 1048576
+    source_ref: usn:10@1048576
+  - mft_ref: 100
+    parent_mft_ref: 5
+    usn: 11
+    timestamp: '2026-12-01T15:00:00Z'
+    reason: '0x00000200'
+    reason_names: FILE_DELETE|CLOSE
+    file_attributes: ARCHIVE
+    name: tmp.txt
+    volume_offset: 1048576
+    source_ref: usn:11@1048576
+expect:
+  any_hits: false

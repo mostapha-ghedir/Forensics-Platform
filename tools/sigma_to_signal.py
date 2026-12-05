@@ -15,7 +15,6 @@ from typing import Any
 
 import yaml
 
-
 SIGMA_TO_DFP_FIELD_MAP = {
     "process_creation": {
         "Image": "image_path",
@@ -64,15 +63,23 @@ def parse_sigma_condition(condition: str, field_map: dict[str, str]) -> str:
     for sigma_field, dfp_field in field_map.items():
         # Handle field with modifiers: Image|contains|endswith
         import re
-        # Match field with optional modifier
+
+        # Match field with optional modifier; bind dfp_field (B023: the
+        # lambda must not capture the loop variable)
         pattern = rf'\b{re.escape(sigma_field)}(\|(?:contains|startswith|endswith|re|cidr))?\b'
-        sql = re.sub(pattern, lambda m: dfp_field + (m.group(1) or ''), sql)
+        replacement = dfp_field
+        sql = re.sub(
+            pattern,
+            lambda m, _rep=replacement: _rep + (m.group(1) or ""),
+            sql,
+        )
     
     # Convert operators
     sql = sql.replace(' and ', ' AND ').replace(' or ', ' OR ').replace(' not ', ' NOT ')
     
     # Handle modifiers
-    sql = sql.replace('|contains', ' LIKE ').replace('|startswith', ' LIKE ').replace('|endswith', ' LIKE ')
+    sql = sql.replace('|contains', ' LIKE ').replace('|startswith',
+        ' LIKE ').replace('|endswith', ' LIKE ')
     sql = sql.replace('|re', ' ~ ')  # regex
     sql = sql.replace('|cidr', ' << ')  # CIDR (would need pg_cidr extension)
     
@@ -112,15 +119,15 @@ def sigma_to_signal(sigma_rule: dict[str, Any], output_dir: Path) -> dict[str, A
     description = sigma_rule.get("description", "")
     logsource = sigma_rule.get("logsource", {})
     category = logsource.get("category", "")
-    product = logsource.get("product", "")
-    service = logsource.get("service", "")
+    _product = logsource.get("product", "")
+    _service = logsource.get("service", "")
     detection = sigma_rule.get("detection", {})
     condition = detection.get("condition", "")
     level = sigma_rule.get("level", "medium")
     tags = sigma_rule.get("tags", [])
     references = sigma_rule.get("references", [])
     author = sigma_rule.get("author", "")
-    date = sigma_rule.get("date", "")
+    _date = sigma_rule.get("date", "")
     
     # Map Sigma level to DFP weight
     weight_map = {"critical": 3.5, "high": 3.0, "medium": 2.0, "low": 1.0, "informational": 0.5}
@@ -138,16 +145,29 @@ def sigma_to_signal(sigma_rule: dict[str, Any], output_dir: Path) -> dict[str, A
     
     # Build SELECT columns based on artifact
     if artifact_type == "process":
-        select_cols = "p.entity_id, p.owner_entity_id, p.owner_pid, p.name as label, p.image_path, p.cmdline, p.create_time"
+        select_cols = (
+            "p.entity_id, p.owner_entity_id, p.owner_pid, p.name as label,"
+            " p.image_path, p.cmdline, p.create_time"
+        )
         from_clause = "FROM process p"
     elif artifact_type == "connection":
-        select_cols = "c.entity_id, c.owner_entity_id, c.owner_pid, c.remote_addr || ':' || c.remote_port as label, c.protocol, c.remote_addr, c.remote_port"
+        select_cols = (
+            "c.entity_id, c.owner_entity_id, c.owner_pid,"
+            " c.remote_addr || ':' || c.remote_port as label,"
+            " c.protocol, c.remote_addr, c.remote_port"
+        )
         from_clause = "FROM connection c"
     elif artifact_type == "registry_key":
-        select_cols = "r.entity_id, r.owner_entity_id, r.owner_pid, r.key_path as label, r.value_name, r.value_data"
+        select_cols = (
+            "r.entity_id, r.owner_entity_id, r.owner_pid, r.key_path as label,"
+            " r.value_name, r.value_data"
+        )
         from_clause = "FROM registry_key r"
     elif artifact_type == "handle":
-        select_cols = "h.entity_id, h.owner_entity_id, h.owner_pid, h.target_path as label, h.type, h.access"
+        select_cols = (
+            "h.entity_id, h.owner_entity_id, h.owner_pid, h.target_path as label,"
+            " h.type, h.access"
+        )
         from_clause = "FROM handle h"
     else:
         select_cols = "*"
@@ -178,8 +198,10 @@ WHERE {where_clause}"""
             "baseline_artifact": artifact_type,
             "confidence": 0.7,
             "description": description or f"Imported from Sigma rule: {title}",
-            "status": "draft",
-            "rationale": f"Converted from Sigma rule '{title}' by {author}. Original level: {level}.",
+            "rationale": (
+                f"Converted from Sigma rule '{title}' by {author}."
+                f" Original level: {level}."
+            ),
             "references": references,
             "weight_basis": "sigma_conversion",
         },
@@ -253,7 +275,7 @@ def main():
     
     for sigma_file in sigma_files:
         try:
-            with open(sigma_file, "r", encoding="utf-8") as f:
+            with open(sigma_file, encoding="utf-8") as f:
                 content = yaml.safe_load(f)
             
             # Handle both single rule and rule collection

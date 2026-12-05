@@ -1,0 +1,29 @@
+id: disk.si_fn_time_mismatch
+kind: signal
+version: 0.1.0
+requires:
+  artifacts: [file_record]
+signal:
+  weight: 2.0
+  group: disk_timestomp
+  baseline_artifact: file_record
+  confidence: 0.65
+  description: >
+    $STANDARD_INFORMATION and $FILE_NAME creation times differ by more than
+    48 hours on the same NTFS file. SI times are trivially settable with
+    SetFileTime; FN times are updated by the filesystem itself, so a large
+    mismatch indicates timestomping.
+  status: experimental
+  rationale: >
+    The SI-vs-FN comparison is the standard NTFS anti-forensics check
+    (documented in T1099 and every timestomp paper). This is a disk-side
+    confirmation the memory pack cannot produce.
+  references:
+    - "MITRE ATT&CK T1099 https://attack.mitre.org/techniques/T1099/"
+    - "https://www.forensicfocus.com/articles/ntfs-timestamping/ (SI vs FN analysis)"
+  weight_basis: expert_guess
+attack:
+  - {technique: T1099, attack_version: "20.0"}
+tests:
+  positive: [cases/positive_timestomp.yaml]
+  negative: [cases/negative_matching_times.yaml]

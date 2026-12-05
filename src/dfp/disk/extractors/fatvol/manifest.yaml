@@ -1,0 +1,13 @@
+id: disk.fatvol
+kind: extractor
+version: 0.1.0
+entrypoint: dfp.disk.extractors.fatvol:DiskFatVol
+tier: deep
+applies_to: [disk]
+provides:
+  artifacts:
+  - file_record
+  - carve_hit
+requires:
+  artifacts:
+  - disk_volume

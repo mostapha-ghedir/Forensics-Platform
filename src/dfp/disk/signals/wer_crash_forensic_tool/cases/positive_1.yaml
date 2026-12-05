@@ -1,0 +1,9 @@
+description: positive case
+artifacts:
+  wer_report:
+  - kind: wer_file
+    app_path: C:\Users\Public\tool.exe
+    app_name: mimikatz.exe
+    event_time: '2026-12-01T13:00:00Z'
+expect:
+  any_hits: true

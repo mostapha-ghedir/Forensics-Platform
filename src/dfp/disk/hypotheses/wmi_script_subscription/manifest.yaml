@@ -1,0 +1,17 @@
+id: disk.wmi_script_subscription
+kind: hypothesis
+version: 0.1.0
+hypothesis:
+  description: One repository row is both a subscription and an inline script consumer — fileless event-driven
+    persistence in a single object.
+  status: draft
+attack:
+- technique: T1546.003
+  attack_version: '20.0'
+- technique: T1059.007
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml

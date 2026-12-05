@@ -1,0 +1,29 @@
+id: disk.bits_exfil_upload
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - bits_job
+signal:
+  weight: 2.5
+  group: disk_exfiltration
+  level: 1
+  confidence: 0.7
+  description: A BITS job whose local path is an archive/data file being sent to a remote destination
+    (upload direction is implied by the staged file type) — BITS-assisted exfiltration staging.
+  status: experimental
+  rationale: qmgr.db records both directions; archive-local + remote-target pairs are the exfil pattern.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1197 https://attack.mitre.org/techniques/T1197/
+attack:
+- technique: T1197
+  attack_version: '20.0'
+- technique: T1048
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

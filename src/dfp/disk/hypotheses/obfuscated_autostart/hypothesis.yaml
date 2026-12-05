@@ -1,0 +1,17 @@
+title: Obfuscated PowerShell autostart
+description: 'An autorun location launches PowerShell with encoded/hidden arguments: the payload hides
+  from review while executing at every logon.'
+prior: -1.5
+synergy: 1.0
+roles:
+  autorun:
+    signal: disk.run_key_encoded_command
+    required: true
+relations: []
+benign_explanations:
+- Some enterprise tools wrap updaters in obfuscated commands; check the vendor signature of the launched
+  binary
+verify:
+- artifact: registry_value
+  params: {}
+cold_start: true

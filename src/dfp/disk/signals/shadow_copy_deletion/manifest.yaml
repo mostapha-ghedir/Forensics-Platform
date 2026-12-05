@@ -1,0 +1,26 @@
+id: disk.shadow_copy_deletion
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - event_record
+signal:
+  weight: 1.5
+  group: disk_recovery_inhibit
+  confidence: 0.55
+  description: 'Volume Shadow Copy deletion events (821/822) in the System log: destroying rollback recovery
+    points before ransomware detonation or anti-forensics.'
+  status: experimental
+  rationale: vssadmin delete shadows and equivalent deletions surface as VSS events 821/822 in the System
+    channel (T1490).
+  references:
+  - MITRE ATT&CK T1490 https://attack.mitre.org/techniques/T1490/
+  weight_basis: expert_guess
+attack:
+- technique: T1490
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_case.yaml
+  negative:
+  - cases/negative_case.yaml

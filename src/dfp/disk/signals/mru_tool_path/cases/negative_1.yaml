@@ -1,0 +1,9 @@
+description: negative case
+artifacts:
+  mru_entry:
+  - kind: recentdocs
+    path: notes.txt
+    ordinal: 0
+    extension: txt
+expect:
+  any_hits: false

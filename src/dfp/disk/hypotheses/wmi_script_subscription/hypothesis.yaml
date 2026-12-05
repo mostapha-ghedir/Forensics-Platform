@@ -1,0 +1,23 @@
+title: Active-script WMI subscription
+description: One repository row is both a subscription and an inline script consumer — fileless event-driven
+  persistence in a single object.
+prior: -2.0
+synergy: 1.5
+roles:
+  sub:
+    signal: disk.wmi_subscription_present
+    required: true
+  script:
+    signal: disk.wmi_active_script
+    required: true
+relations:
+- kind: same_entity
+  roles:
+  - sub
+  - script
+benign_explanations:
+- No common software installs script consumers
+verify:
+- artifact: wmi_subscription
+  params: {}
+cold_start: true

@@ -1,0 +1,10 @@
+description: negative case
+artifacts:
+  command_history:
+  - source_path: \Users\alice\.bash_history
+    kind: bash
+    command: ls -la
+    command_time: null
+    sequence: 0
+expect:
+  any_hits: false

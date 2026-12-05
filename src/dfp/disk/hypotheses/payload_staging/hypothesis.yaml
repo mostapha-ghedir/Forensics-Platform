@@ -1,0 +1,24 @@
+title: Malware staging in user-writable paths
+description: Payload dropped into Temp/Public/ProgramData, masquerading as a document via double extension.
+prior: -2.0
+synergy: 1.5
+roles:
+  staged_exe:
+    signal: disk.executable_in_user_dir
+    required: true
+  masquerade:
+    signal: disk.double_extension
+    required: false
+relations:
+- kind: same_entity
+  roles:
+  - staged_exe
+  - masquerade
+benign_explanations:
+- Legitimate software installs user-mode updaters under AppData (suppressed by baseline)
+verify:
+- artifact: file_data_hash
+  params: {}
+- artifact: browser_history
+  params: {}
+cold_start: true

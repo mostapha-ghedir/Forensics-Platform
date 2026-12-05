@@ -1,0 +1,10 @@
+description: Task created via typed obfuscated command (negative)
+artifacts:
+  command_history:
+  - source_path: \Users\alice\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_history.txt
+    kind: psreadline
+    command: schtasks /query
+    command_time: null
+    sequence: 0
+expect:
+  findings: []

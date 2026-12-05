@@ -1,0 +1,12 @@
+description: Autostart from a network share (positive)
+artifacts:
+  registry_value:
+  - hive: SOFTWARE
+    key_path: \SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+    value_name: Upd
+    value_type: REG_SZ
+    value_data: \\fileserver\share\up.exe
+    last_write: '2026-11-20T10:00:00Z'
+expect:
+  findings:
+  - disk.unc_autostart

@@ -1,0 +1,11 @@
+description: Credential dump command also destroys evidence (positive)
+artifacts:
+  command_history:
+  - source_path: \Users\alice\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_history.txt
+    kind: psreadline
+    command: mimikatz sekurlsa::logonpasswords && wevtutil cl Security
+    command_time: null
+    sequence: 0
+expect:
+  findings:
+  - disk.cred_dump_then_cover_tracks

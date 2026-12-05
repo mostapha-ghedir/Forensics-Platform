@@ -1,0 +1,30 @@
+id: disk.service_powershell
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - service_entry
+signal:
+  weight: 2.5
+  group: disk_service
+  level: 1
+  confidence: 0.8
+  description: A service whose ImagePath invokes powershell/cmd with encoded or hidden arguments — no
+    legitimate service boots a script interpreter this way.
+  status: experimental
+  rationale: Service ImagePaths are constant strings set at install; script interpreters with obfuscation
+    flags are dropper-installed services.
+  weight_basis: expert_guess
+  references:
+  - MITRE ATT&CK T1543.003 https://attack.mitre.org/techniques/T1543/003/
+attack:
+- technique: T1543.003
+  attack_version: '20.0'
+- technique: T1059.001
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_1.yaml
+  negative:
+  - cases/negative_1.yaml
+  - cases/edge_no_artifacts.yaml

@@ -1,0 +1,11 @@
+description: negative case
+artifacts:
+  ntfs_object_id:
+  - volume_offset: 1048576
+    mft_ref: 90
+    object_id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    birth_volume_id: null
+    birth_object_id: null
+    birth_file_id: null
+expect:
+  any_hits: false

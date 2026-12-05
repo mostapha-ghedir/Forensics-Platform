@@ -1,0 +1,15 @@
+description: Zone.Identifier ADS (benign, not executable)
+artifacts:
+  file_record:
+  - path: \Users\user\Desktop\report.docx
+    name: report.docx
+    extension: docx
+    size: 20480
+    is_deleted: false
+    is_dir: false
+    meta_addr: 44
+    volume_offset: 1048576
+    ads_name: Zone.Identifier
+    mtime: '2026-12-01T10:00:00Z'
+expect:
+  any_hits: false

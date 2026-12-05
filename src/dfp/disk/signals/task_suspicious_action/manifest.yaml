@@ -1,0 +1,27 @@
+id: disk.task_suspicious_action
+kind: signal
+version: 0.1.0
+requires:
+  artifacts:
+  - task_entry
+signal:
+  weight: 1.5
+  group: disk_persistence
+  confidence: 0.65
+  baseline_artifact: task_entry
+  description: 'A scheduled task whose action launches an obfuscated PowerShell command or an executable
+    from a user-writable path: reboot-surviving persistence (T1053.005).'
+  status: experimental
+  rationale: Task definitions are plain XML on disk; an action pointing into Temp/Public/ProgramData or
+    using encoded PowerShell is the documented scheduled-task persistence pattern.
+  references:
+  - MITRE ATT&CK T1053.005 https://attack.mitre.org/techniques/T1053/005/
+  weight_basis: expert_guess
+attack:
+- technique: T1053.005
+  attack_version: '20.0'
+tests:
+  positive:
+  - cases/positive_case.yaml
+  negative:
+  - cases/negative_case.yaml
