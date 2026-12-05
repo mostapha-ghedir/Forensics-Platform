@@ -149,8 +149,7 @@ def decode_sam_hive(blob: bytes, source_path: str, RegistryHive) -> list[dict]:
                         "creation approximated by Users\\Names key last-write "
                         f"{created_approx.isoformat() if created_approx else 'unknown'}; "
                         "V hash area not decoded (no secrets extracted); machine SID "
-                        "not decoded, sid is null"
-                        + (f"; {rid_note}" if rid_note else "")
+                        "not decoded, sid is null" + (f"; {rid_note}" if rid_note else "")
                     ),
                     "source_ref": f"sam:{name}+{sub.name}@{source_path}",
                 }

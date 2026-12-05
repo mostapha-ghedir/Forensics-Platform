@@ -107,9 +107,7 @@ def _extract_chromium(path: Path) -> list[dict]:
                     "visit_time": _webkit_us(start),
                 }
             )
-        for term, url_id in con.execute(
-            "SELECT term, url_id FROM keyword_search_terms"
-        ):
+        for term, url_id in con.execute("SELECT term, url_id FROM keyword_search_terms"):
             out.append(
                 {
                     "entry_kind": "search",
@@ -214,7 +212,7 @@ class DiskBrowser:
                         )
                     except sqlite3.DatabaseError:
                         continue  # damaged db: others still process
-                for row in parsed[: _MAX_ROWS]:
+                for row in parsed[:_MAX_ROWS]:
                     row.update(
                         browser=browser,
                         profile=profile,

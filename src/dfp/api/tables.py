@@ -126,8 +126,10 @@ def list_tables(catalog_path: Path, artifacts_dir: Path, key: str) -> list[dict]
 
 def artifact_types(catalog_path: Path, artifacts_dir: Path, key: str) -> list[dict]:
     """Back-compat shape used by the overview: [{artifact_type, n}]."""
-    return [{"artifact_type": t["artifact_type"], "n": t["rows"]} for t in list_tables(catalog_path,
-        artifacts_dir, key)]
+    return [
+        {"artifact_type": t["artifact_type"], "n": t["rows"]}
+        for t in list_tables(catalog_path, artifacts_dir, key)
+    ]
 
 
 # ───────────────────────────── querying ─────────────────────────────
@@ -307,10 +309,7 @@ def rows(
     if sort:
         src.col(sort)
         direction_sql = "DESC" if direction == "desc" else "ASC"
-        order = (
-            f"ORDER BY {_quote(sort)} {direction_sql} NULLS LAST,"
-            " filename, file_row_number"
-        )
+        order = f"ORDER BY {_quote(sort)} {direction_sql} NULLS LAST, filename, file_row_number"
     sql = f"SELECT {select} FROM {_SRC}{where} {order} LIMIT {limit} OFFSET {offset}"
     heads, data = _run(sql, [src.paths, *wparams])
     out_rows = [dict(zip(heads, r, strict=True)) for r in data]
@@ -319,8 +318,10 @@ def rows(
         _, c = _run(f"SELECT count(*) FROM {_SRC}", [src.paths])
         total, capped = int(c[0][0]), False
     else:
-        _, c = _run(f"SELECT count(*) FROM (SELECT 1 FROM {_SRC}{where} LIMIT {COUNT_CAP + 1})",
-            [src.paths, *wparams])
+        _, c = _run(
+            f"SELECT count(*) FROM (SELECT 1 FROM {_SRC}{where} LIMIT {COUNT_CAP + 1})",
+            [src.paths, *wparams],
+        )
         total = int(c[0][0])
         capped = total > COUNT_CAP
         total = min(total, COUNT_CAP)

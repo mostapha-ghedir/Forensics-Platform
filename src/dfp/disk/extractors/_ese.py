@@ -165,9 +165,7 @@ class EseDatabase:
                     chk ^= struct.unpack_from("<I", page1, off)[0]
                 variants.add(chk)
             if stored not in variants:
-                problems.append(
-                    f"header checksum mismatch (stored {stored:08x} != folded)"
-                )
+                problems.append(f"header checksum mismatch (stored {stored:08x} != folded)")
         for number in range(1, min(max_pages, self.max_pages)):
             # page 0 is the header-copy page: its page header lives at offset
             # 668, not 0 — not a data page, skipped
@@ -356,9 +354,7 @@ class EseDatabase:
             if not identifier:
                 continue
             category = (
-                "fixed"
-                if identifier < 0x80
-                else "variable" if identifier < 0x100 else "tagged"
+                "fixed" if identifier < 0x80 else "variable" if identifier < 0x100 else "tagged"
             )
             table.columns.append(
                 Column(
@@ -431,9 +427,7 @@ class EseDatabase:
 
     # -- data definitions (records) -------------------------------------------
 
-    def _parse_data_definition(
-        self, data: bytes, columns: list[Column]
-    ) -> dict | None:
+    def _parse_data_definition(self, data: bytes, columns: list[Column]) -> dict | None:
         """One record, exactly the way libesedb reads it
         (libesedb_data_definition.c):
 
@@ -469,9 +463,7 @@ class EseDatabase:
                 # these exist (10/11) — take the catalog's size
                 size = 0
             if size and running + size <= variable_offset:
-                values[col.identifier] = self._decode_value(
-                    col, data[running : running + size]
-                )
+                values[col.identifier] = self._decode_value(col, data[running : running + size])
                 running += size
             else:
                 values[col.identifier] = None
@@ -506,9 +498,7 @@ class EseDatabase:
                 continue
             size = var_sizes[ident - 0x80] if ident - 0x80 < len(var_sizes) else 0
             if size:
-                values[ident] = self._decode_value(
-                    col, data[var_offset : var_offset + size]
-                )
+                values[ident] = self._decode_value(col, data[var_offset : var_offset + size])
                 var_offset += size
             else:
                 values[ident] = None

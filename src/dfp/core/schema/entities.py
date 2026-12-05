@@ -466,7 +466,7 @@ def file_record_schema() -> pa.Schema:
 
 def registry_value_schema() -> pa.Schema:
     """One registry value read from a hive extracted from the image (disk side:
-independent of the memory pack's live-registry registry_key artifact)."""
+    independent of the memory pack's live-registry registry_key artifact)."""
     return pa.schema(
         [
             pa.field("entity_id", pa.string(), nullable=False),

@@ -254,9 +254,7 @@ def decode_opensave(reg, kp: str, source_path: str) -> list[dict]:
         ext = sub.name
         sub_kp = f"{kp}\\{ext}"
         values = _value_map(reg, sub_kp)
-        order = _mru_order(
-            _raw(values["MRUListEx"].value) if "MRUListEx" in values else None
-        )
+        order = _mru_order(_raw(values["MRUListEx"].value) if "MRUListEx" in values else None)
         for name, v in values.items():
             if name == "MRUListEx" or not name.isdigit():
                 continue
@@ -336,9 +334,7 @@ class DiskMru:
                         r"\Software\Microsoft\Windows\CurrentVersion\Explorer"
                         r"\ComDlg32\OpenSavePidlMRU",
                     ):
-                        rows.extend(
-                            _DECODERS[_tail(kp)](reg, kp, path)
-                        )
+                        rows.extend(_DECODERS[_tail(kp)](reg, kp, path))
         finally:
             img.close()
         yield ExtractionResult(

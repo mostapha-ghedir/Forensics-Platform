@@ -113,8 +113,13 @@ def decode_wmi_repository(blob: bytes, source_path: str) -> list[dict]:
             if script != command:
                 break
         consumers.append(
-            {"pos": pos, "kind": "activescript" if is_script else "commandline",
-             "command": command, "script": script, "text": text}
+            {
+                "pos": pos,
+                "kind": "activescript" if is_script else "commandline",
+                "command": command,
+                "script": script,
+                "text": text,
+            }
         )
     for fpos in filter_positions:
         ftext = _text_around(blob, fpos)
@@ -170,8 +175,9 @@ def decode_wmi_repository(blob: bytes, source_path: str) -> list[dict]:
             )
     for c in consumers:
         if c["kind"] == "activescript" or c.get("command"):
-            if not any(r.get("consumer_name") and c.get("command") == r.get("command")
-                       for r in rows):
+            if not any(
+                r.get("consumer_name") and c.get("command") == r.get("command") for r in rows
+            ):
                 rows.append(
                     {
                         "source_path": source_path,
@@ -213,9 +219,7 @@ class DiskWmiRepo:
                 fs = _tsk.open_volume_fs(img, int(frow.get("volume_offset") or 0))
                 if fs is None:
                     continue
-                blob = _tsk.read_file_bytes(
-                    fs, _tsk.tsk_path(frow["path"]), _MAX_REPO_BYTES
-                )
+                blob = _tsk.read_file_bytes(fs, _tsk.tsk_path(frow["path"]), _MAX_REPO_BYTES)
                 if not blob:
                     continue
                 rows.extend(decode_wmi_repository(blob, frow["path"]))

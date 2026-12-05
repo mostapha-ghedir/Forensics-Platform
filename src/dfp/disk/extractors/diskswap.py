@@ -41,7 +41,8 @@ _INTEREST_RE = re.compile(
     rb"(\\Users\\|\\Windows\\|\\ProgramData\\|\\Temp\\|"
     rb"https?://|powershell|cmd\.exe|Invoke-|mimikatz|procdump|"
     rb"vssadmin|bcdedit|whoami|net user|schtasks|sc\.create|"
-    rb"wscript|cscript|rundll32|regsvr32|bitsadmin|certutil)", re.I
+    rb"wscript|cscript|rundll32|regsvr32|bitsadmin|certutil)",
+    re.I,
 )
 
 _TARGETS = (
@@ -96,9 +97,7 @@ class DiskSwap:
                 if frow.get("snapshot_id") or frow.get("is_dir"):
                     continue
                 path = (frow.get("path") or "").lower()
-                is_target = path in _TARGETS or any(
-                    d in path for d in _DIR_TARGETS
-                )
+                is_target = path in _TARGETS or any(d in path for d in _DIR_TARGETS)
                 if not is_target:
                     continue
                 fs = _tsk.open_volume_fs(img, int(frow.get("volume_offset") or 0))

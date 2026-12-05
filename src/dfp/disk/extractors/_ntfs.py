@@ -603,9 +603,7 @@ def _redo_bounds_ok(off: int, length: int, size: int) -> bool:
     return 0 <= off and 0 <= length and off + length <= size and off >= 0x28
 
 
-def _parse_log_page_records(
-    page: bytearray, data_off: int, next_record_offset: int
-) -> list[dict]:
+def _parse_log_page_records(page: bytearray, data_off: int, next_record_offset: int) -> list[dict]:
     """Client entries (LFS_RECORD headers + NTFS_LOG_RECORD payloads) of one
     RCRD page. next_record_offset bounds the used area (free space after it
     may contain older records — read them too, they are historical evidence)."""
@@ -737,9 +735,10 @@ def _parse_ntfs_log_record(
             if fn is not None:
                 row["name"] = fn["name"]
                 row["mft_parent_ref"] = fn["parent"]
-    elif row["redo_op"] in ("InitializeFileRecordSegment", "DeallocateFileRecordSegment") and len(
-        redo
-    ) >= 8:
+    elif (
+        row["redo_op"] in ("InitializeFileRecordSegment", "DeallocateFileRecordSegment")
+        and len(redo) >= 8
+    ):
         # payload starts with the MFT segment reference being initialized/freed
         row["mft_ref"] = struct.unpack_from("<Q", redo, 0)[0] & 0xFFFFFFFFFFFF
     elif row["redo_op"] == "UpdateResidentAttributeValue" and len(redo) >= 24:

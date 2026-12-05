@@ -31,8 +31,11 @@ def _union(src: dict[str, raw._Source]) -> tuple[str, list[Any]]:
     for kind, s in src.items():
         tcol, ev, lcol, dcol = SOURCES[kind]
         q = raw._quote
-        pid = f"CAST({q('pid')} AS BIGINT)" if "pid" in s.cols else (
-            f"CAST({q('owner_pid')} AS BIGINT)" if "owner_pid" in s.cols else "NULL")
+        pid = (
+            f"CAST({q('pid')} AS BIGINT)"
+            if "pid" in s.cols
+            else (f"CAST({q('owner_pid')} AS BIGINT)" if "owner_pid" in s.cols else "NULL")
+        )
         if kind == "process":
             ent = q("entity_id") if "entity_id" in s.cols else "NULL"
         elif kind == "timeline_event":
@@ -98,8 +101,8 @@ def timeline(
     base = f"WITH u AS ({union}) SELECT * FROM u{w}"
     limit = max(1, min(limit, MAX_LIMIT))
     _, rows = raw._run(
-        f"{base} ORDER BY t, kind, label LIMIT {limit} OFFSET {max(0, offset)}", [*uparams,
-            *wparams]
+        f"{base} ORDER BY t, kind, label LIMIT {limit} OFFSET {max(0, offset)}",
+        [*uparams, *wparams],
     )
     _, meta = raw._run(
         f"WITH b AS ({base})"
@@ -123,9 +126,15 @@ def timeline(
     fl = flagged or set()
     return {
         "events": [
-            {"t": t if isinstance(t, str) else str(t), "kind": k, "label": lab,
-                "detail": d, "pid": p,
-             "entity_id": e, "flagged": bool(e and e in fl)}
+            {
+                "t": t if isinstance(t, str) else str(t),
+                "kind": k,
+                "label": lab,
+                "detail": d,
+                "pid": p,
+                "entity_id": e,
+                "flagged": bool(e and e in fl),
+            }
             for t, k, lab, d, p, e in rows
         ],
         "total": total,

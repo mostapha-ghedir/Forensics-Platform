@@ -138,9 +138,7 @@ class DiskMft:
                 records: dict[int, _ntfs.MftRecord] = {}
                 count = len(blob) // 1024
                 for num in range(count):
-                    rec = _ntfs.parse_mft_record(
-                        blob[num * 1024 : (num + 1) * 1024], num
-                    )
+                    rec = _ntfs.parse_mft_record(blob[num * 1024 : (num + 1) * 1024], num)
                     if rec is not None:
                         records[num] = rec
                 if not records:
@@ -155,9 +153,7 @@ class DiskMft:
                     for row in self._ads_rows(rec, records, vol_off):
                         file_rows.append(row)
                     if not rec.in_use and recovered < _MAX_RECOVERED_FILES:
-                        hits = self._recover_deleted(
-                            rec, records, vol, bitmap, vol_off, out_dir
-                        )
+                        hits = self._recover_deleted(rec, records, vol, bitmap, vol_off, out_dir)
                         if hits:
                             carve_rows.extend(hits)
                             recovered += len(hits)
@@ -234,9 +230,7 @@ class DiskMft:
             total_clusters = len(blob) * 8
         return _ntfs.Bitmap(blob, min(total_clusters, len(blob) * 8))
 
-    def _read_runs(
-        self, runs: list[dict], vol: _Volume, *, cap: int
-    ) -> tuple[bytes, list[dict]]:
+    def _read_runs(self, runs: list[dict], vol: _Volume, *, cap: int) -> tuple[bytes, list[dict]]:
         """Read a run-list's content (bounded) + per-run read diagnostics."""
         out = bytearray()
         diag: list[dict] = []
@@ -259,18 +253,14 @@ class DiskMft:
                 break
             blob = vol.read_lcn(lcn, -(-want // vol.cluster_size)) or b""
             out += blob[:want]
-            diag.append(
-                {"lcn": lcn, "clusters": count, "read": len(blob), "want": want}
-            )
+            diag.append({"lcn": lcn, "clusters": count, "read": len(blob), "want": want})
             if len(blob) < want:
                 break
         return bytes(out), diag
 
     # -- rows -------------------------------------------------------------
 
-    def _record_rows(
-        self, rec: _ntfs.MftRecord, records: dict, vol_off: int
-    ) -> list[dict]:
+    def _record_rows(self, rec: _ntfs.MftRecord, records: dict, vol_off: int) -> list[dict]:
         fn = rec.best_name
         if fn is None or not fn.get("name"):
             return []
@@ -283,9 +273,7 @@ class DiskMft:
         row = {
             "path": path,
             "name": fn["name"],
-            "extension": (
-                fn["name"].rsplit(".", 1)[-1].lower() if "." in fn["name"] else ""
-            ),
+            "extension": (fn["name"].rsplit(".", 1)[-1].lower() if "." in fn["name"] else ""),
             "size": real,
             "is_dir": rec.is_dir,
             "is_deleted": not rec.in_use,
@@ -299,9 +287,7 @@ class DiskMft:
         }
         return [row]
 
-    def _ads_rows(
-        self, rec: _ntfs.MftRecord, records: dict, vol_off: int
-    ) -> list[dict]:
+    def _ads_rows(self, rec: _ntfs.MftRecord, records: dict, vol_off: int) -> list[dict]:
         """One file_record row per named $DATA stream (ADS)."""
         fn = rec.best_name
         if fn is None or not fn.get("name") or not rec.ads:
@@ -310,9 +296,7 @@ class DiskMft:
         rows = []
         for ads in rec.ads:
             size = (
-                len(ads.get("resident") or b"")
-                if "resident" in ads
-                else ads.get("real_size") or 0
+                len(ads.get("resident") or b"") if "resident" in ads else ads.get("real_size") or 0
             )
             rows.append(
                 {
@@ -367,7 +351,13 @@ class DiskMft:
             if len(data) >= 1:
                 rows.append(
                     self._recovered_row(
-                        rec, path, data, "complete", vol_off, out_dir, "$DATA",
+                        rec,
+                        path,
+                        data,
+                        "complete",
+                        vol_off,
+                        out_dir,
+                        "$DATA",
                         region="mft_resident",
                     )
                 )
@@ -408,8 +398,15 @@ class DiskMft:
             note = f"runlist truncated: {len(blob)} of {real} bytes recovered"
         rows.append(
             self._recovered_row(
-                rec, path, blob, status, vol_off, out_dir, "$DATA",
-                region="ntfs_mft_runs", note=note,
+                rec,
+                path,
+                blob,
+                status,
+                vol_off,
+                out_dir,
+                "$DATA",
+                region="ntfs_mft_runs",
+                note=note,
             )
         )
         # deleted ADS content (resident)
@@ -460,9 +457,7 @@ class DiskMft:
 
     # -- $LogFile ----------------------------------------------------------
 
-    def _logfile_rows(
-        self, records: dict, vol: _Volume, vol_off: int
-    ) -> list[dict]:
+    def _logfile_rows(self, records: dict, vol: _Volume, vol_off: int) -> list[dict]:
         rec = records.get(2)
         if rec is None or rec.data is None or not rec.data.get("runs"):
             return []
@@ -480,9 +475,7 @@ class DiskMft:
 
     # -- $Secure -----------------------------------------------------------
 
-    def _secure_rows(
-        self, records: dict, vol: _Volume, vol_off: int
-    ) -> list[dict]:
+    def _secure_rows(self, records: dict, vol: _Volume, vol_off: int) -> list[dict]:
         rec = records.get(9)
         if rec is None:
             return []
@@ -494,9 +487,7 @@ class DiskMft:
                 rows = []
                 for entry in _ntfs.parse_sds(blob):
                     # the $SDS length field includes the 20-byte entry header
-                    desc = blob[
-                        entry["offset"] + 20 : entry["offset"] + entry["length"]
-                    ]
+                    desc = blob[entry["offset"] + 20 : entry["offset"] + entry["length"]]
                     owner = group = None
                     control = None
                     if len(desc) >= 20 and desc[0] == 1:  # SECURITY_DESCRIPTOR_RELATIVE
@@ -516,9 +507,7 @@ class DiskMft:
                             "group_sid": group,
                             "control_flags": control,
                             "volume_offset": vol_off,
-                            "source_ref": (
-                                f"secure:{entry['security_id']}@{vol_off}"
-                            ),
+                            "source_ref": (f"secure:{entry['security_id']}@{vol_off}"),
                         }
                     )
                 return rows
@@ -526,9 +515,7 @@ class DiskMft:
 
     # -- $I30 slack ----------------------------------------------------------
 
-    def _i30_slack_rows(
-        self, records: dict, vol: _Volume, vol_off: int, bitmap
-    ) -> list[dict]:
+    def _i30_slack_rows(self, records: dict, vol: _Volume, vol_off: int, bitmap) -> list[dict]:
         """Deleted directory entries recovered from INDX slack: files whose
         MFT records were wiped — metadata-only recovery (name + times +
         parent), explicitly marked so reports never claim content."""
@@ -552,9 +539,7 @@ class DiskMft:
                         target_rec = records.get(target)
                         if target_rec is not None and target_rec.in_use:
                             continue  # live entry seen in slack: skip (already listed)
-                        path = _row_path(
-                            entry.get("name") or "", num, records
-                        )
+                        path = _row_path(entry.get("name") or "", num, records)
                         rows.append(
                             {
                                 "path": path,

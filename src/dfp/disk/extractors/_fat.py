@@ -89,7 +89,7 @@ class FatVolume:
     @classmethod
     def from_boot(cls, read, offset: int) -> FatVolume | None:
         boot = read(offset, 512)
-        if not boot or len(boot) < 512 or boot[510:512] != b"\x55\xAA":
+        if not boot or len(boot) < 512 or boot[510:512] != b"\x55\xaa":
             return None
         bps = struct.unpack_from("<H", boot, 0x0B)[0]
         spc = boot[0x0D]
@@ -196,12 +196,12 @@ class FatVolume:
         if self.fat_bits == 32:
             chain = self.chain(self.root_cluster, deleted=False)
             return self.read_chain(chain, 0) or b""
-        sectors = (self.root_entries * 32 + self.bytes_per_sector - 1) // (
-            self.bytes_per_sector
+        sectors = (self.root_entries * 32 + self.bytes_per_sector - 1) // (self.bytes_per_sector)
+        base = (
+            self.offset
+            + (self.reserved_sectors + self.num_fats * self.fat_size_sectors)
+            * self.bytes_per_sector
         )
-        base = self.offset + (
-            self.reserved_sectors + self.num_fats * self.fat_size_sectors
-        ) * self.bytes_per_sector
         return self.read(base, sectors * self.bytes_per_sector) or b""
 
     def dir_bytes(self, first_cluster: int) -> bytes:
@@ -225,11 +225,7 @@ class FatVolume:
                 deleted = seq == _LFN_DELETED
                 if deleted:
                     seq |= 0x40  # the 0xE5 replaced the sequence+0x40 flag
-                chars = (
-                    entry[0x01:0x0B]
-                    + entry[0x0E:0x19]
-                    + entry[0x1C:0x20]
-                )
+                chars = entry[0x01:0x0B] + entry[0x0E:0x19] + entry[0x1C:0x20]
                 lfn_parts.append(chars.decode("utf-16-le", "replace").rstrip("\uffff\x00"))
                 lfn_deleted = lfn_deleted or deleted
                 continue
@@ -295,7 +291,7 @@ class ExFatVolume:
         boot = read(offset, 512)
         if not boot or len(boot) < 128 or boot[:8] != b"EXFAT   ":
             return None
-        if boot[0x1FE:0x200] != b"\x55\xAA":
+        if boot[0x1FE:0x200] != b"\x55\xaa":
             return None
         bps_shift = boot[0x6A]
         spc_shift = boot[0x6B]
@@ -434,6 +430,7 @@ class ExFatVolume:
             _ = create
             i += 32 * (secondary_count + 1)
         return entries
+
 
 def _exfat_timestamp(raw: int) -> datetime | None:
     """exFAT u32 timestamp = DOS date (high 16) + DOS time (low 16)."""

@@ -62,9 +62,7 @@ def _sid_string(raw: bytes | None) -> str | None:
     count = raw[1]
     if len(raw) < 8 + 4 * count or count > 8:
         return None
-    sub = [
-        struct.unpack_from("<I", raw, 8 + 4 * i)[0] for i in range(count)
-    ]
+    sub = [struct.unpack_from("<I", raw, 8 + 4 * i)[0] for i in range(count)]
     return "S-1-" + "-".join(str(x) for x in ([raw[2], *sub]))
 
 
@@ -86,9 +84,7 @@ def decode_bits_db(blob: bytes, source_path: str) -> list[dict]:
             field: next((cols[k] for k in keys if k in cols), None)
             for field, keys in _JOB_COLUMNS.items()
         }
-        has_evidence = any(
-            mapping[f] is not None for f in ("job_id", "remote_url", "local_path")
-        )
+        has_evidence = any(mapping[f] is not None for f in ("job_id", "remote_url", "local_path"))
         if not has_evidence:
             continue
         try:
@@ -124,9 +120,7 @@ def decode_bits_db(blob: bytes, source_path: str) -> list[dict]:
                     "remote_url": _maybe_str(url),
                     "local_path": _maybe_str(local),
                     "bytes_total": _maybe_int(_pick(row, mapping, "bytes_total")),
-                    "bytes_transferred": _maybe_int(
-                        _pick(row, mapping, "bytes_transferred")
-                    ),
+                    "bytes_transferred": _maybe_int(_pick(row, mapping, "bytes_transferred")),
                     "created_time": created,
                     "modified_time": modified,
                     "state": _maybe_str(state),

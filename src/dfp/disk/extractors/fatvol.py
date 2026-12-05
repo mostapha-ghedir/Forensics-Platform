@@ -76,18 +76,14 @@ class DiskFatVol:
                     exf = _fat.ExFatVolume.from_boot(read, offset)
                     if exf is None:
                         continue
-                    rows, carves = self._walk_exfat(
-                        exf, read, out_dir, ek, request.run_id
-                    )
+                    rows, carves = self._walk_exfat(exf, read, out_dir, ek, request.run_id)
                     file_rows.extend(rows)
                     carve_rows.extend(carves)
                 elif any(t in fs_type for t in _FAT_FS_TYPES):
                     fat = _fat.FatVolume.from_boot(read, offset)
                     if fat is None:
                         continue
-                    rows, carves = self._walk_fat(
-                        fat, read, out_dir, ek, request.run_id
-                    )
+                    rows, carves = self._walk_fat(fat, read, out_dir, ek, request.run_id)
                     file_rows.extend(rows)
                     carve_rows.extend(carves)
         finally:
@@ -153,12 +149,8 @@ class DiskFatVol:
                         "source_ref": f"fatdir:{fat.offset}:{child}",
                     }
                 )
-                if e.first_cluster >= 2 and e.size and len(carve_rows) < (
-                    _MAX_RECOVERED_FILES
-                ):
-                    carve_rows.extend(
-                        _recover_fat(fat, read, out_dir, e, child, ek, run_id)
-                    )
+                if e.first_cluster >= 2 and e.size and len(carve_rows) < (_MAX_RECOVERED_FILES):
+                    carve_rows.extend(_recover_fat(fat, read, out_dir, e, child, ek, run_id))
         return file_rows, carve_rows
 
     # -- exFAT ----------------------------------------------------------------
@@ -196,12 +188,8 @@ class DiskFatVol:
                         "source_ref": f"exfatdir:{exf.offset}:{child}",
                     }
                 )
-                if e.first_cluster >= 2 and e.size and len(carve_rows) < (
-                    _MAX_RECOVERED_FILES
-                ):
-                    carve_rows.extend(
-                        _recover_exfat(exf, read, out_dir, e, child, ek, run_id)
-                    )
+                if e.first_cluster >= 2 and e.size and len(carve_rows) < (_MAX_RECOVERED_FILES):
+                    carve_rows.extend(_recover_exfat(exf, read, out_dir, e, child, ek, run_id))
         return file_rows, carve_rows
 
 

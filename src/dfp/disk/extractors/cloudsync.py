@@ -34,12 +34,8 @@ _EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 
 _CLIENTS = {
     "onedrive": {
-        "install": re.compile(
-            r"\\users\\[^\\]+\\appdata\\local\\microsoft\\onedrive\\", re.I
-        ),
-        "sync_root": re.compile(
-            r"\\users\\[^\\]+\\onedrive(?:[ -][^\\]+)?(\\|$)", re.I
-        ),
+        "install": re.compile(r"\\users\\[^\\]+\\appdata\\local\\microsoft\\onedrive\\", re.I),
+        "sync_root": re.compile(r"\\users\\[^\\]+\\onedrive(?:[ -][^\\]+)?(\\|$)", re.I),
         "config": re.compile(
             r"\\users\\[^\\]+\\appdata\\local\\microsoft\\onedrive\\settings\\"
             r"(personal|business)[^\\]*\\[^\\]+\.ini$",
@@ -108,8 +104,7 @@ class DiskCloudSync:
         img = _tsk.open_image(request.evidence.path)
         found: dict[str, dict] = {}
         offset_by_path = {
-            frow.get("path"): int(frow.get("volume_offset") or 0)
-            for frow in files.to_pylist()
+            frow.get("path"): int(frow.get("volume_offset") or 0) for frow in files.to_pylist()
         }
         try:
             for frow in files.to_pylist():
@@ -119,8 +114,9 @@ class DiskCloudSync:
                 low = path.lower()
                 mtime = frow.get("mtime")
                 for client, spec in _CLIENTS.items():
-                    state = found.setdefault(client, {"installs": 0, "roots": set(),
-                                                      "last": None, "configs": []})
+                    state = found.setdefault(
+                        client, {"installs": 0, "roots": set(), "last": None, "configs": []}
+                    )
                     if spec["install"].search(low):
                         state["installs"] += 1
                         if mtime and (state["last"] is None or mtime > state["last"]):
@@ -139,9 +135,7 @@ class DiskCloudSync:
                         blob = self._read_config(img, offset_by_path, cfg)
                         if not blob:
                             continue
-                        for entry in parse_dropbox_info_json(
-                            blob.decode("utf-8", "replace")
-                        ):
+                        for entry in parse_dropbox_info_json(blob.decode("utf-8", "replace")):
                             rows.append(
                                 {
                                     "client": client,

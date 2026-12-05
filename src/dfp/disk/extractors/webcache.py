@@ -4,7 +4,7 @@ Provided artifacts: browser_history. Requires file_record.
 
 WebCacheV01.dat (\\Users\\<u>\\AppData\\Local\\Microsoft\\Windows\\WebCache\\)
 is an ESE database holding the IE and legacy-Edge containers: a
-"Containers" catalog (ContainerId, Name — History, MSHistory, Cookie, ...) 
+"Containers" catalog (ContainerId, Name — History, MSHistory, Cookie, ...)
 and one data table per container (named by hex container id) whose rows
 carry Url + access times. Decoding goes through the in-repo ESE engine
 (ADR-0039); column mapping follows the published WebCache table set —
@@ -97,9 +97,7 @@ def decode_webcache_db(blob: bytes, source_path: str, profile: str) -> list[dict
         cols = {c.name.lower(): c for c in tables[tname].columns}
         for i, row in enumerate(table_rows):
             url = row.get(cols["url"].name) if "url" in cols else None
-            if not isinstance(url, str) or not url[:4].lower().startswith(
-                ("http", "file", "ftp")
-            ):
+            if not isinstance(url, str) or not url[:4].lower().startswith(("http", "file", "ftp")):
                 continue
             visit_time = None
             for col in cols.values():

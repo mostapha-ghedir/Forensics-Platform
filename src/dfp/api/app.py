@@ -239,14 +239,12 @@ def create_app(
             # The analysis stores the graph in the catalog: reading it is instant. Rebuilding it
             # from every artifact table (millions of handle rows) is only the fallback.
             nodes = cat.query(
-                "SELECT entity_id, kind, label, props FROM nodes"
-                " WHERE evidence_key = ?",
+                "SELECT entity_id, kind, label, props FROM nodes WHERE evidence_key = ?",
                 [ev.cache_key],
             ).to_pylist()
             if nodes:
                 edges = cat.query(
-                    "SELECT src, dst, kind, source_ref FROM edges"
-                    " WHERE evidence_key = ?",
+                    "SELECT src, dst, kind, source_ref FROM edges WHERE evidence_key = ?",
                     [ev.cache_key],
                 ).to_pylist()
                 return {"nodes": nodes, "edges": edges}
@@ -315,8 +313,9 @@ def create_app(
         )
 
     @app.get("/api/evidence/{key}/tables/{kind}/row", **read)
-    def table_row(key: str, kind: str, f: str = Query(..., max_length=300),
-        n: int = Query(..., ge=0)) -> dict:
+    def table_row(
+        key: str, kind: str, f: str = Query(..., max_length=300), n: int = Query(..., ge=0)
+    ) -> dict:
         return raw_call(raw.row, evidence_or_404(key).cache_key, kind, f, n)
 
     # Kept for older clients: same data, now served from the Parquet files.
@@ -325,8 +324,12 @@ def create_app(
         return raw_call(raw.artifact_types, evidence_or_404(key).cache_key)
 
     @app.get("/api/evidence/{key}/artifacts/{kind}", **read)
-    def artifacts(key: str, kind: str, limit: int = Query(50, ge=1, le=raw.MAX_LIMIT),
-        offset: int = Query(0, ge=0)) -> dict:
+    def artifacts(
+        key: str,
+        kind: str,
+        limit: int = Query(50, ge=1, le=raw.MAX_LIMIT),
+        offset: int = Query(0, ge=0),
+    ) -> dict:
         return raw_call(raw.rows, evidence_or_404(key).cache_key, kind, limit=limit, offset=offset)
 
     @app.get("/api/evidence/{key}/incidents", **read)
@@ -357,10 +360,16 @@ def create_app(
             for i in load_incidents(cat, ev.cache_key):
                 flagged.update(i.get("entities") or [])
         return raw_call(
-            tl.timeline, ev.cache_key, start=start, end=end, q=q,
+            tl.timeline,
+            ev.cache_key,
+            start=start,
+            end=end,
+            q=q,
             kinds=[k for k in kinds.split(",") if k] or None,
             entities=sorted(flagged) if only_flagged else None,
-            flagged=flagged, limit=limit, offset=offset,
+            flagged=flagged,
+            limit=limit,
+            offset=offset,
         )
 
     @app.get("/api/evidence/{key}/report", dependencies=[Depends(auth), Depends(reading)])
@@ -381,13 +390,15 @@ def create_app(
         failures = []
         for e in entries:
             if e.get("action") == "extractor_failed":
-                failures.append({
-                    "ts": e.get("ts"),
-                    "extractor": e.get("details", {}).get("extractor"),
-                    "error": e.get("details", {}).get("error"),
-                    "attempt": e.get("details", {}).get("attempt"),
-                    "stderr": e.get("details", {}).get("stderr"),
-                })
+                failures.append(
+                    {
+                        "ts": e.get("ts"),
+                        "extractor": e.get("details", {}).get("extractor"),
+                        "error": e.get("details", {}).get("error"),
+                        "attempt": e.get("details", {}).get("attempt"),
+                        "stderr": e.get("details", {}).get("stderr"),
+                    }
+                )
         return failures
 
     return app

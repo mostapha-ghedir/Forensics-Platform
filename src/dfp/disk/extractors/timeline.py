@@ -578,9 +578,7 @@ class DiskTimeline:
                         "time": when,
                         "source": "device_mount",
                         "event_kind": kind,
-                        "summary": (
-                            f"{kind}: {r.get('friendly_name') or r.get('device_id')}"
-                        ),
+                        "summary": (f"{kind}: {r.get('friendly_name') or r.get('device_id')}"),
                         "ref_entity_id": r.get("entity_id"),
                         "detail": json.dumps(
                             {

@@ -160,9 +160,7 @@ class DiskUsnJrnl:
         candidates = [
             r
             for r in files.to_pylist()
-            if not r.get("is_deleted")
-            and not r.get("snapshot_id")
-            and self._is_journal_name(r)
+            if not r.get("is_deleted") and not r.get("snapshot_id") and self._is_journal_name(r)
         ]
         if not candidates:
             return

@@ -554,9 +554,7 @@ class DiskCarve:
                 out.append((start, end, "unallocated"))
         return out
 
-    def _ntfs_unallocated(
-        self, img, part_start: int, part_len: int
-    ) -> list[tuple[int, int, str]]:
+    def _ntfs_unallocated(self, img, part_start: int, part_len: int) -> list[tuple[int, int, str]]:
         """Free clusters straight from the NTFS $Bitmap (ADR-0038; the
         documented gap in ADR-0032). The $MFT is located from the boot
         sector, parsed structure-aware (USA fixup, data runs) and record 6's
@@ -572,8 +570,10 @@ class DiskCarve:
         spc = boot[0x0D]
         cluster_size = bps * spc
         mft_lcn = struct.unpack_from("<Q", boot, 0x30)[0]
-        if not cluster_size or mft_lcn < 0 or part_start + mft_lcn * cluster_size > (
-            part_start + part_len
+        if (
+            not cluster_size
+            or mft_lcn < 0
+            or part_start + mft_lcn * cluster_size > (part_start + part_len)
         ):
             return []
         # record 0 ($MFT): its own runlist says where the table lives

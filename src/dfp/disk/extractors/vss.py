@@ -534,8 +534,8 @@ class DiskVss:
                 blob = _tsk.read_file_bytes(fs, _tsk.tsk_path(path), _MAX_HIVE_BYTES)
                 if not blob or blob[:4] != b"regf":
                     continue
-                hive_reg, hive_service, hive_bam, hive_amcache, hive_shells = (
-                    extract_hive_rows(blob, name, path, start, out_dir, RegistryHive, {})
+                hive_reg, hive_service, hive_bam, hive_amcache, hive_shells = extract_hive_rows(
+                    blob, name, path, start, out_dir, RegistryHive, {}
                 )
                 # historical amcache/shellbag rows are typed artifacts too:
                 # they carry the snapshot provenance and are emitted by run()

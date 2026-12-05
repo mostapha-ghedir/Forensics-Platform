@@ -646,8 +646,7 @@ def test_vss_historical_reconstruction(analyzed_case):
     live_sam = [
         r
         for r in reg
-        if not r["snapshot_id"]
-        and "\\SAM\\Domains\\Account\\Users\\Names" in (r["key_path"] or "")
+        if not r["snapshot_id"] and "\\SAM\\Domains\\Account\\Users\\Names" in (r["key_path"] or "")
     ]
     assert hist_sam, "the historical SAM hive was decoded through the view"
     hist_names = {r["value_name"] for r in hist_sam if r["value_name"]}
@@ -751,6 +750,7 @@ def test_vss_historical_rows_do_not_double_count_signals(analyzed_case):
         if r["snapshot_id"] and "currentversion\\run" in (r["key_path"] or "").lower()
     ]
     assert hist_run, "the snapshot view decodes the same Run keys the live volume has"
+
     def _writable(r) -> bool:
         data = (r.get("value_data") or "").lower()
         return any(p in data for p in ("\\temp\\", "\\appdata\\", "\\users\\public\\"))
@@ -855,8 +855,8 @@ def test_ese_roundtrip_and_checksums(tmp_path):
     rows = db.rows(db.tables()["SampleTable"])
     assert len(rows) == 3
     assert rows[0]["Id"] == 1 and rows[0]["Count"] == 10
-    assert rows[0]["Name"] == "app1.exe"          # variable column
-    assert rows[0]["Note"] == "x" * 300            # tagged column, flags byte skipped
+    assert rows[0]["Name"] == "app1.exe"  # variable column
+    assert rows[0]["Note"] == "x" * 300  # tagged column, flags byte skipped
     assert rows[1]["Name"] == "app2.exe" and rows[1]["Time"] is None
     assert rows[2]["Time"] is not None and rows[2]["Name"] is None
     assert db.verify_checksums() == []

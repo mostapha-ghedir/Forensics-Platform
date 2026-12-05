@@ -100,7 +100,7 @@ class Attr:
                 len(self.name),
                 name_off,
                 0,
-                attr_id
+                attr_id,
             )
             struct.pack_into("<QQ", head, 0x10, 0, total_clusters - 1)  # start/last VCN
             struct.pack_into("<HHI", head, 0x20, runs_off, 0, 0)
@@ -139,7 +139,7 @@ def fn_attr(
     modify: int = 0,
     real_size: int = 0,
     namespace: int = 1,
-    seq: int = 1
+    seq: int = 1,
 ) -> Attr:
     value = (
         struct.pack(
@@ -271,9 +271,7 @@ class Record:
 # ---------------------------------------------------------------------------
 
 
-def build_indx_block(
-    live_entries: list[dict], slack_entries: list[dict], vcn: int = 0
-) -> bytes:
+def build_indx_block(live_entries: list[dict], slack_entries: list[dict], vcn: int = 0) -> bytes:
     body = b"".join(index_entry_bytes(e) for e in live_entries)
     body += index_entry_bytes({"end": True})
     slack = b"".join(index_entry_bytes(e) for e in slack_entries)
@@ -432,10 +430,12 @@ def attr_header_bytes(attr: Attr, attr_id: int = 1) -> bytes:
     return attr.encode(attr_id)
 
 
-def fn_payload_attr(name: str, parent: int, *, create: int = 0, modify: int = 0,
-    real_size: int = 0) -> bytes:
-    return attr_header_bytes(fn_attr(parent, name, create=create, modify=modify,
-        real_size=real_size))
+def fn_payload_attr(
+    name: str, parent: int, *, create: int = 0, modify: int = 0, real_size: int = 0
+) -> bytes:
+    return attr_header_bytes(
+        fn_attr(parent, name, create=create, modify=modify, real_size=real_size)
+    )
 
 
 def si_payload_attr(create: int, modify: int) -> bytes:
@@ -497,7 +497,7 @@ class NtfsVolume:
         struct.pack_into("<i", bs, 0x40, CLUSTERS_PER_RECORD)
         struct.pack_into("<i", bs, 0x44, CLUSTERS_PER_INDX)
         struct.pack_into("<Q", bs, 0x48, 0x1234567890ABCDEF)  # volume serial
-        bs[0x1FE : 0x200] = b"\x55\xaa"
+        bs[0x1FE:0x200] = b"\x55\xaa"
         self.data[0:512] = bs
 
     # -- fixed metadata ---------------------------------------------------
@@ -548,8 +548,9 @@ class NtfsVolume:
             ("$DATA", 0x80, 0x40),
             ("$INDEX_ROOT", 0x90, 0x02),
         ):
-            defs += name.encode("utf-16-le").ljust(128, b"\x00") + struct.pack("<III",
-                atype, 0, flags)
+            defs += name.encode("utf-16-le").ljust(128, b"\x00") + struct.pack(
+                "<III", atype, 0, flags
+            )
         rec = Record(4)
         rec.attrs = [si_attr(t, t), fn_attr(5, "$AttrDef"), Attr(0x80, defs)]
         self.records[4] = rec
@@ -578,8 +579,9 @@ class NtfsVolume:
         rec.attrs = [
             si_attr(t, t),
             fn_attr(5, "$Secure"),
-            Attr(0x80, name="$SDS", runs=[(LCN_SECURE, max(1, sds_size // CS))],
-                real_size=sds_size),
+            Attr(
+                0x80, name="$SDS", runs=[(LCN_SECURE, max(1, sds_size // CS))], real_size=sds_size
+            ),
             index_root_attr([], name="$SDH"),
             index_root_attr([], name="$SII"),
         ]
@@ -640,9 +642,7 @@ class NtfsVolume:
         usn_lcn, usn_n = self.alloc_clusters(len(usnjrnl_j))
         self.usn_runs = [(usn_lcn, usn_n)]
         self.write_clusters(usn_lcn, usnjrnl_j)
-        self._metadata_records(
-            16 * 1024, max(1, len(secure_sds)), max(1, len(usnjrnl_j))
-        )
+        self._metadata_records(16 * 1024, max(1, len(secure_sds)), max(1, len(usnjrnl_j)))
         # finalize the root directory's $I30 with the scenario's entries
         root = self.records[5]
         root.attrs = [

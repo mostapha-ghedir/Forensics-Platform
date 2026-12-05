@@ -61,8 +61,10 @@ def _epoch(value: int) -> datetime | None:
 
 def parse_wer_file(blob: bytes, path: str) -> list[dict]:
     """One .wer INI-ish report -> one wer_report row (kind wer_file)."""
-    text = blob.decode("utf-16-le", "replace") if blob[:2] == b"\xff\xfe" else blob.decode(
-        "utf-8", "replace"
+    text = (
+        blob.decode("utf-16-le", "replace")
+        if blob[:2] == b"\xff\xfe"
+        else blob.decode("utf-8", "replace")
     )
     fields: dict[str, str] = {}
     for line in text.splitlines()[:2000]:
@@ -80,20 +82,14 @@ def parse_wer_file(blob: bytes, path: str) -> list[dict]:
         when = _filetime(int(raw_time, 10 if raw_time.isdigit() else 0))
     except ValueError:
         when = None
-    sig = {
-        k: v
-        for k, v in fields.items()
-        if k.lower().startswith(("sig[", "dynamickey", "ui"))
-    }
+    sig = {k: v for k, v in fields.items() if k.lower().startswith(("sig[", "dynamickey", "ui"))}
     report_id = ""
     if "ReportArchive" in path or "ReportQueue" in path:
         # .../ReportArchive/AppCrash_foo_59c5/Report.wer -> folder is the id
         parts = [p for p in path.split("\\") if p]
         report_id = parts[-2] if len(parts) >= 2 else ""
     app_path = fields.get("AppPath") or fields.get("TargetAppPath")
-    friendly = fields.get("FriendlyEventName") or fields.get(
-        "EventType", ""
-    )
+    friendly = fields.get("FriendlyEventName") or fields.get("EventType", "")
     return [
         {
             "source_path": path,
@@ -159,9 +155,7 @@ def parse_minidump(blob: bytes, path: str) -> list[dict]:
             off = rec_off + rec_size * i
             if off + rec_size > len(blob):
                 break
-            base, size_img, _csum, tstamp, name_rva = struct.unpack_from(
-                "<QIIII", blob, off
-            )
+            base, size_img, _csum, tstamp, name_rva = struct.unpack_from("<QIIII", blob, off)
             name = _minidump_string(blob, name_rva)
             if not name:
                 continue

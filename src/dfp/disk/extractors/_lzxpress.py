@@ -64,9 +64,7 @@ def decompress(src: bytes, expected_size: int | None = None) -> bytes:
     table = build_decoding_table(src[:256])
     if table is None:
         raise ValueError("invalid Huffman table (incomplete or oversubscribed)")
-    lengths = [
-        src[i // 2] & 0x0F if i % 2 == 0 else (src[i // 2] >> 4) & 0x0F for i in range(512)
-    ]
+    lengths = [src[i // 2] & 0x0F if i % 2 == 0 else (src[i // 2] >> 4) & 0x0F for i in range(512)]
     out = bytearray()
     pos = 256
 
@@ -173,7 +171,6 @@ def decompress_mam(src: bytes) -> bytes:
 def _canonical_codes(freq: list[int]) -> tuple[list[int], list[int]]:
     """Canonical codes (MS-XCA section 2.1.4.2) from measured frequencies."""
 
-
     heap = [(freq[s], s, (s,)) for s in range(512) if freq[s] > 0]
     heapq.heapify(heap)
     lengths = [0] * 512
@@ -194,9 +191,7 @@ def _canonical_codes(freq: list[int]) -> tuple[list[int], list[int]]:
     codes = [0] * 512
     code = 0
     prev_len = 0
-    for symbol in sorted(
-        (s for s in range(512) if lengths[s]), key=lambda s: (lengths[s], s)
-    ):
+    for symbol in sorted((s for s in range(512) if lengths[s]), key=lambda s: (lengths[s], s)):
         code <<= lengths[symbol] - prev_len
         codes[symbol] = code
         code += 1

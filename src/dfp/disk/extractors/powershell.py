@@ -47,8 +47,10 @@ _TRANSCRIPT_RE = re.compile(
 )
 
 # Transcript header fields ("Username: WIN10\\user")
-_FIELD_RE = re.compile(r"^(Start time|Username|RunAs user|Host application|Machine)"
-    r":\s*(.*)$")
+_FIELD_RE = re.compile(
+    r"^(Start time|Username|RunAs user|Host application|Machine)"
+    r":\s*(.*)$"
+)
 # A recorded command: the prompt and the command share one transcript line
 # (e.g. "PS C:\\Users\\x> whoami"), or the command follows a
 # "Command invocation:"/"Command invocation" marker.
@@ -129,8 +131,10 @@ def parse_transcript(text: str) -> dict:
             cmd = m.group(1).strip()
             if cmd:
                 commands.append(
-                    {"command": cmd[:4096], "command_time": pending_time or header.get(
-                        "start_time") or None}
+                    {
+                        "command": cmd[:4096],
+                        "command_time": pending_time or header.get("start_time") or None,
+                    }
                 )
                 pending_time = None
                 if len(commands) >= _MAX_COMMANDS:
@@ -179,7 +183,8 @@ class DiskPowershell:
                                 "sequence": i,
                                 "note": (
                                     "transcript times are host-local, recorded as UTC"
-                                    if c["command_time"] else None
+                                    if c["command_time"]
+                                    else None
                                 ),
                                 "source_ref": f"ps:{path}:{i}",
                             }

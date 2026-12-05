@@ -129,11 +129,11 @@ _RECURSIVE_KEYS = {
     "NTUSER.DAT": [
         r"\Software\SimonTatham\PuTTY\Sessions",
         r"\Software\Martin Prikryl\WinSCP 2\Sessions",
-    
-        r'\Software\Microsoft\Terminal Server Client\Servers',  # RDP targets
+        r"\Software\Microsoft\Terminal Server Client\Servers",  # RDP targets
         # HKCU COM server overrides (InprocServer32 defaults): hijacking
         # evidence — compared against HKLM's classes by correlation signals
-        r'\Software\Classes\CLSID',],
+        r"\Software\Classes\CLSID",
+    ],
 }
 
 _START_NAMES = {0: "boot", 1: "system", 2: "automatic", 3: "manual", 4: "disabled"}
@@ -288,8 +288,6 @@ class DiskRegistry:
         return extract_hive_rows(
             blob, name, path, volume_offset, out_dir, RegistryHive, request.params
         )
-
-
 
     # -- flat / recursive reads -------------------------------------------------
 
@@ -616,7 +614,6 @@ class DiskRegistry:
             )
         return rows
 
-
     def _amcache(self, reg, hive: str) -> list[dict]:
         """Amcache.hve per-entry decoding (ADR-0041).
 
@@ -798,9 +795,7 @@ class DiskRegistry:
                     "note": decoded.get("note"),
                 }
             )
-            self._walk_bagmru(
-                reg, sub, f"{key_path}\\{sub.name}", slot, hive, rows, depth + 1
-            )
+            self._walk_bagmru(reg, sub, f"{key_path}\\{sub.name}", slot, hive, rows, depth + 1)
 
 
 def _value_repr(value) -> str | None:
@@ -830,7 +825,6 @@ def _service_type_name(raw) -> str | None:
     if raw & 0x20:
         bits.append("share_process")
     return "|".join(bits) or f"0x{raw:x}"
-
 
 
 def _parse_iso(text):

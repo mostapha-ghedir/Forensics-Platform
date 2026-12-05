@@ -87,8 +87,10 @@ def decode_search_db(blob: bytes, source_path: str) -> list[dict]:
                 path = raw if _PATHISH_RE.search(raw) else None
             work_id = None
             for key, val in row.items():
-                if isinstance(val, int) and not isinstance(val, bool) and (
-                    key.lower() in ("workid", "workid64", "docid", "id")
+                if (
+                    isinstance(val, int)
+                    and not isinstance(val, bool)
+                    and (key.lower() in ("workid", "workid64", "docid", "id"))
                 ):
                     work_id = val
                     break

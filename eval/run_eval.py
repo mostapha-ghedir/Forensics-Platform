@@ -151,9 +151,7 @@ def run(corpus: Path, truth_dir: Path, kind: str, manifest: Path | None = None) 
 
     def accumulate(acc: dict, per: dict) -> None:
         for key, m in per.items():
-            cur = acc.setdefault(
-                key, {"tp": 0, "fp": 0, "fn": 0, "precision": 0.0, "recall": 0.0}
-            )
+            cur = acc.setdefault(key, {"tp": 0, "fp": 0, "fn": 0, "precision": 0.0, "recall": 0.0})
             for field in ("tp", "fp", "fn"):
                 cur[field] += m[field]
 
@@ -193,8 +191,10 @@ def run(corpus: Path, truth_dir: Path, kind: str, manifest: Path | None = None) 
                 continue
             if not truth.get("labelled_by"):
                 skipped.append(
-                    {"item": name,
-                        "reason": "independent truth must name its labeller (labelled_by)"}
+                    {
+                        "item": name,
+                        "reason": "independent truth must name its labeller (labelled_by)",
+                    }
                 )
                 continue
             if not truth.get("source"):

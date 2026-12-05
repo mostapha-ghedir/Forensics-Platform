@@ -209,9 +209,9 @@ def _hash_stream(f, limit: int, file_size: int | None):
             hashed += len(blob)
     except OSError:
         return None, hashed, False
-    complete = (
-        file_size is not None and hashed == file_size and file_size <= _MAX_FILE_BYTES
-    ) or (file_size is None and hashed == limit)
+    complete = (file_size is not None and hashed == file_size and file_size <= _MAX_FILE_BYTES) or (
+        file_size is None and hashed == limit
+    )
     return h.hexdigest(), hashed, complete
 
 

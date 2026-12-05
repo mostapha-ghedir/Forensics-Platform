@@ -2399,9 +2399,7 @@ def build_prefetch(filename: str, run_count: int, ft: int, *, mam: bool = False)
     # section C (filename strings): [u32 char count][UTF-16] per entry —
     # the executable plus the files it referenced at launch
     strings = [filename, "\\DEVICE\\HARDDISKVOLUME3\\WINDOWS\\SYSTEM32\\NTDLL.DLL"]
-    c = b"".join(
-        struct.pack("<I", len(text)) + text.encode("utf-16-le") for text in strings
-    )
+    c = b"".join(struct.pack("<I", len(text)) + text.encode("utf-16-le") for text in strings)
     # section D (volume information): one 104-byte v23-style entry
     d = bytearray(104)
     struct.pack_into("<IIQI", d, 0, 0, 0, filetime(2026, 1, 1, 0, 0, 0), 0xA1B2C3D4)
@@ -3747,9 +3745,7 @@ def build_ntfs_volume() -> bytes:
 
     # ---- deleted non-resident executable: content at FREE clusters ----
     # a structurally valid PE so the carving engine can validate it end-to-end
-    invoice_exe = build_minimal_pe(
-        payload=bytes((i * 41 + 7) % 256 for i in range(10240))
-    )
+    invoice_exe = build_minimal_pe(payload=bytes((i * 41 + 7) % 256 for i in range(10240)))
     lcn_inv, n_inv = vol.alloc_clusters(len(invoice_exe), keep_free=True)
     vol.write_clusters(lcn_inv, invoice_exe)
     rec = nx.Record(31, in_use=False, seq=2)
@@ -3758,8 +3754,9 @@ def build_ntfs_volume() -> bytes:
         # the $FILE_NAME parent ref must carry the PARENT's sequence (Temp=1);
         # the file's own sequence 2 lives in the record header and any index
         # entry that still references it
-        nx.fn_attr(25, "invoice.pdf.exe", real_size=len(invoice_exe), create=t_create,
-            modify=t_del),
+        nx.fn_attr(
+            25, "invoice.pdf.exe", real_size=len(invoice_exe), create=t_create, modify=t_del
+        ),
         nx.Attr(0x80, runs=[(lcn_inv, n_inv)], real_size=len(invoice_exe)),
     ]
     vol.records[31] = rec
@@ -3807,14 +3804,20 @@ def build_ntfs_volume() -> bytes:
     # ---- live files (resident data) ----
     notes = b"system inventory 2026-12-02\r\n"
     rec = nx.Record(26)
-    rec.attrs = [nx.si_attr(t_base), nx.fn_attr(5, "note.txt", real_size=len(notes)),
-        nx.Attr(0x80, notes)]
+    rec.attrs = [
+        nx.si_attr(t_base),
+        nx.fn_attr(5, "note.txt", real_size=len(notes)),
+        nx.Attr(0x80, notes),
+    ]
     vol.records[26] = rec
 
     report = b"Q4 revenue follows plan.\r\n"
     rec = nx.Record(29)
-    rec.attrs = [nx.si_attr(t_base), nx.fn_attr(28, "report.txt", real_size=len(report)),
-        nx.Attr(0x80, report)]
+    rec.attrs = [
+        nx.si_attr(t_base),
+        nx.fn_attr(28, "report.txt", real_size=len(report)),
+        nx.Attr(0x80, report),
+    ]
     vol.records[29] = rec
 
     readme = b"see the zone stream\r\n"
@@ -3839,8 +3842,11 @@ def build_ntfs_volume() -> bytes:
 
     # ---- directories ----
     rec = nx.Record(24, is_dir=True)
-    rec.attrs = [nx.si_attr(t_base), nx.fn_attr(5, "Users"), nx.index_root_attr([{"mft_ref": 27,
-        "name": "alice", "parent": 24}])]
+    rec.attrs = [
+        nx.si_attr(t_base),
+        nx.fn_attr(5, "Users"),
+        nx.index_root_attr([{"mft_ref": 27, "name": "alice", "parent": 24}]),
+    ]
     vol.records[24] = rec
     rec = nx.Record(27, is_dir=True)
     rec.attrs = [
@@ -3858,10 +3864,12 @@ def build_ntfs_volume() -> bytes:
     rec.attrs = [
         nx.si_attr(t_base),
         nx.fn_attr(27, "Documents"),
-        nx.index_root_attr([
-            {"mft_ref": 29, "name": "report.txt", "parent": 28, "size": len(report)},
-            {"mft_ref": 30, "name": "readme.txt", "parent": 28, "size": len(readme)},
-        ]),
+        nx.index_root_attr(
+            [
+                {"mft_ref": 29, "name": "report.txt", "parent": 28, "size": len(report)},
+                {"mft_ref": 30, "name": "readme.txt", "parent": 28, "size": len(readme)},
+            ]
+        ),
     ]
     vol.records[28] = rec
     # Temp: INDEX_ROOT empty; entries live in one INDX allocation block whose
@@ -3982,12 +3990,14 @@ def build_ntfs_volume() -> bytes:
     rec31_bytes = vol.records[31].encode()
     create_page = nx.build_logfile_page(
         [
-            nx.log_client_record(0x1001, nx.REDO_INITIALIZE, 0, struct.pack("<Q",
-                31 | (2 << 48)), transaction_id=1),
-            nx.log_client_record(0x1002, nx.REDO_CREATE_ATTR, 0,
-                nx.fn_payload_attr(
-                    "invoice.pdf.exe", 25, create=t_create, real_size=10240
-                ),
+            nx.log_client_record(
+                0x1001, nx.REDO_INITIALIZE, 0, struct.pack("<Q", 31 | (2 << 48)), transaction_id=1
+            ),
+            nx.log_client_record(
+                0x1002,
+                nx.REDO_CREATE_ATTR,
+                0,
+                nx.fn_payload_attr("invoice.pdf.exe", 25, create=t_create, real_size=10240),
                 transaction_id=1,
             ),
             nx.log_client_record(0x1003, nx.REDO_WRITE_END, 0, rec31_bytes, transaction_id=1),
@@ -3996,18 +4006,25 @@ def build_ntfs_volume() -> bytes:
     )
     delete_page = nx.build_logfile_page(
         [
-            nx.log_client_record(0x2001, nx.REDO_UPDATE_RESIDENT, 0,
-                nx.si_payload_attr(t_create, t_del), transaction_id=2),
-            nx.log_client_record(0x2002, nx.REDO_DEALLOC, nx.REDO_COMPENSATION,
-                struct.pack("<Q", 31 | (2 << 48)), transaction_id=2),
+            nx.log_client_record(
+                0x2001,
+                nx.REDO_UPDATE_RESIDENT,
+                0,
+                nx.si_payload_attr(t_create, t_del),
+                transaction_id=2,
+            ),
+            nx.log_client_record(
+                0x2002,
+                nx.REDO_DEALLOC,
+                nx.REDO_COMPENSATION,
+                struct.pack("<Q", 31 | (2 << 48)),
+                transaction_id=2,
+            ),
             nx.log_client_record(0x2003, nx.REDO_COMMIT, 0, transaction_id=2),
         ]
     )
     logfile = (
-        nx.build_restart_page(0x2003)
-        + nx.build_restart_page(0x1001)
-        + create_page
-        + delete_page
+        nx.build_restart_page(0x2003) + nx.build_restart_page(0x1001) + create_page + delete_page
     )
 
     return vol.build(logfile_bytes=logfile, secure_sds=bytes(sds), usnjrnl_j=usn_j)
@@ -4065,9 +4082,7 @@ def build_pdf(pages: int = 1) -> bytes:
     kids = " ".join(f"{3 + i} 0 R" for i in range(pages))
     objects.append(f"<< /Type /Pages /Kids [{kids}] /Count {pages} >>".encode())
     for i in range(pages):
-        objects.append(
-            f"<< /Type /Page /Parent 2 0 R /Contents {3 + pages + i} 0 R >>".encode()
-        )
+        objects.append(f"<< /Type /Page /Parent 2 0 R /Contents {3 + pages + i} 0 R >>".encode())
     for i in range(pages):
         stream = f"BT /F1 12 Tf 72 720 Td (page {i + 1}) Tj ET".encode()
         objects.append(
@@ -4084,11 +4099,8 @@ def build_pdf(pages: int = 1) -> bytes:
     for off in offsets[1:]:
         out += f"{off:010d} 00000 n \n".encode()
     out += (
-        (
-            f"trailer\n<< /Size {len(objects) + 1} /Root 1 0 R >>\n"
-            f"startxref\n{xref_pos}\n%%EOF\n"
-        ).encode()
-    )
+        f"trailer\n<< /Size {len(objects) + 1} /Root 1 0 R >>\nstartxref\n{xref_pos}\n%%EOF\n"
+    ).encode()
     return bytes(out)
 
 
@@ -4154,13 +4166,9 @@ def build_sqlite(tables: int = 1, rows: int = 3) -> bytes:
 
     db = _sq.connect(":memory:")
     for t in range(tables):
-        db.execute(
-            f"CREATE TABLE t{t} (id INTEGER PRIMARY KEY, name TEXT, value TEXT)"
-        )
+        db.execute(f"CREATE TABLE t{t} (id INTEGER PRIMARY KEY, name TEXT, value TEXT)")
         for i in range(rows):
-            db.execute(
-                f"INSERT INTO t{t} (name, value) VALUES ('row{i}', 'data{i}')"
-            )
+            db.execute(f"INSERT INTO t{t} (name, value) VALUES ('row{i}', 'data{i}')")
     db.commit()
     return db.serialize()
 
@@ -4225,22 +4233,48 @@ def build_usrclass_hive() -> bytes:
     ft = filetime(2026, 11, 28, 9, 30, 0)
     ft_late = filetime(2026, 12, 2, 11, 20, 0)
     # BagMRU children: numbered subkeys; deeper numbered children extend the path
-    exfil = _bagmru_key("1", shell_item_volume(drive_letter="E"), [
-        _bagmru_key("0", shell_item_file("exfil", ft_late), [
-            _bagmru_key("0", shell_item_file("loot", ft_late)),
-            _bagmru_key("1", shell_item_file("ntds.dmp", ft_late, folder=False, size=18874368)),
-        ]),
-    ])
-    user_dir = _bagmru_key("0", shell_item_volume(drive_letter="C"), [
-        _bagmru_key("0", shell_item_file("Users", ft), [
-            _bagmru_key("0", shell_item_file("alice", ft), [
-                _bagmru_key("0", shell_item_file("Documents", ft)),
-            ]),
-        ]),
-    ])
-    share = _bagmru_key("2", shell_item_network(r"\\fileserver\backup"), [
-        _bagmru_key("0", shell_item_file("nightly", ft, folder=False, size=4096)),
-    ])
+    exfil = _bagmru_key(
+        "1",
+        shell_item_volume(drive_letter="E"),
+        [
+            _bagmru_key(
+                "0",
+                shell_item_file("exfil", ft_late),
+                [
+                    _bagmru_key("0", shell_item_file("loot", ft_late)),
+                    _bagmru_key(
+                        "1", shell_item_file("ntds.dmp", ft_late, folder=False, size=18874368)
+                    ),
+                ],
+            ),
+        ],
+    )
+    user_dir = _bagmru_key(
+        "0",
+        shell_item_volume(drive_letter="C"),
+        [
+            _bagmru_key(
+                "0",
+                shell_item_file("Users", ft),
+                [
+                    _bagmru_key(
+                        "0",
+                        shell_item_file("alice", ft),
+                        [
+                            _bagmru_key("0", shell_item_file("Documents", ft)),
+                        ],
+                    ),
+                ],
+            ),
+        ],
+    )
+    share = _bagmru_key(
+        "2",
+        shell_item_network(r"\\fileserver\backup"),
+        [
+            _bagmru_key("0", shell_item_file("nightly", ft, folder=False, size=4096)),
+        ],
+    )
     root = RegKey(
         name="Root",
         children=[
@@ -4261,8 +4295,13 @@ def build_usrclass_hive() -> bytes:
                                                 children=[
                                                     RegKey(
                                                         name="BagMRU",
-                                                        values=[RegValue("NodeSlots",
-                                                            REG_BINARY, b"\x00" * 16)],
+                                                        values=[
+                                                            RegValue(
+                                                                "NodeSlots",
+                                                                REG_BINARY,
+                                                                b"\x00" * 16,
+                                                            )
+                                                        ],
                                                         children=[user_dir, exfil, share],
                                                     ),
                                                     RegKey(name="Bags", children=[]),
@@ -4432,11 +4471,19 @@ def build_chromium_history(
         """
     )
     urls = [
-        ("https://files.example.net/exfil-tool.zip", "staging download", 3,
-         _webkit_time(2026, 12, 1, 10, 0, 0)),
+        (
+            "https://files.example.net/exfil-tool.zip",
+            "staging download",
+            3,
+            _webkit_time(2026, 12, 1, 10, 0, 0),
+        ),
         ("https://mail.corp.example/", "Webmail", 12, _webkit_time(2026, 11, 28, 9, 0, 0)),
-        ("https://raw.githubusercontent.com/evil/payload.ps1", "", 1,
-         _webkit_time(2026, 12, 2, 11, 0, 0)),
+        (
+            "https://raw.githubusercontent.com/evil/payload.ps1",
+            "",
+            1,
+            _webkit_time(2026, 12, 2, 11, 0, 0),
+        ),
     ]
     con.executemany(
         "INSERT INTO urls (url, title, visit_count, last_visit_time) VALUES (?,?,?,?)", urls
@@ -4445,14 +4492,16 @@ def build_chromium_history(
     rows = []
     for i in range(visits):
         for url_id, _u, _t, _c, lvt in [
-            (1, *urls[0]), (2, *urls[1]),
+            (1, *urls[0]),
+            (2, *urls[1]),
         ]:
             rows.append((url_id, lvt + i * 60_000_000, 0, 1))
     if not wal:
         for url_id, _u, _t, _c, lvt in [(3, *urls[2])]:
             rows.append((url_id, lvt, 80, 1))
-    con.executemany("INSERT INTO visits (url, visit_time, from_visit, session_id) VALUES (?,?,?,?)",
-        rows)
+    con.executemany(
+        "INSERT INTO visits (url, visit_time, from_visit, session_id) VALUES (?,?,?,?)", rows
+    )
     con.execute(
         "INSERT INTO downloads (target_path, received_bytes, total_bytes, danger_type, start_time)"
         " VALUES (?,?,?,?,?)",
@@ -4508,16 +4557,21 @@ def build_firefox_places() -> bytes:
         """
     )
     places = [
-        ("https://docs.example.internal/ad-creds.html", "credential doc", 4,
-         (1764547200 + 3600) * 1_000_000),
-        ("https://github.com/example/dfir-tools", "dfir tools", 2,
-         (1764547200 + 7200) * 1_000_000),
+        (
+            "https://docs.example.internal/ad-creds.html",
+            "credential doc",
+            4,
+            (1764547200 + 3600) * 1_000_000,
+        ),
+        ("https://github.com/example/dfir-tools", "dfir tools", 2, (1764547200 + 7200) * 1_000_000),
     ]
     con.executemany(
         "INSERT INTO moz_places (url, title, visit_count, last_visit_date) VALUES (?,?,?,?)", places
     )
     con.execute("INSERT INTO moz_bookmarks (fk, title) VALUES (1, 'creds')")
-    con.execute("INSERT INTO moz_historyvisits (place_id, visit_date) VALUES (1, ?)",
-                ((1764547200 + 3600) * 1_000_000,))
+    con.execute(
+        "INSERT INTO moz_historyvisits (place_id, visit_date) VALUES (1, ?)",
+        ((1764547200 + 3600) * 1_000_000,),
+    )
     con.commit()
     return con.serialize()

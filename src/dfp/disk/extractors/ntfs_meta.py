@@ -63,9 +63,7 @@ class DiskNtfsMeta:
                     continue
                 records: dict[int, _ntfs.MftRecord] = {}
                 for num in range(len(blob) // 1024):
-                    rec = _ntfs.parse_mft_record(
-                        blob[num * 1024 : (num + 1) * 1024], num
-                    )
+                    rec = _ntfs.parse_mft_record(blob[num * 1024 : (num + 1) * 1024], num)
                     if rec is not None:
                         records[num] = rec
                 if not records:

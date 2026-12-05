@@ -46,8 +46,14 @@ def _parquet_stats(path: Path) -> dict:
     rows = table.num_rows
     cols = table.column_names
     null_counts = {
-        c: table.column(c).null_count for c in cols if c not in (
-            "entity_id", "evidence_key", "extractor_id", "extractor_version",
+        c: table.column(c).null_count
+        for c in cols
+        if c
+        not in (
+            "entity_id",
+            "evidence_key",
+            "extractor_id",
+            "extractor_version",
             "run_id",
         )
     }
@@ -57,17 +63,13 @@ def _parquet_stats(path: Path) -> dict:
     if rows and note_cols:
         col = table.column(note_cols[0]).to_pylist()
         warning_rows = sum(
-            1
-            for v in col
-            if v and ("engine_warnings" in str(v) or "warning" in str(v).lower())
+            1 for v in col if v and ("engine_warnings" in str(v) or "warning" in str(v).lower())
         )
     return {
         "rows": rows,
         "columns": len(cols),
         "columns_with_nulls": len(filled),
-        "null_ratio_worst": (
-            round(max(filled.values()) / rows, 3) if filled and rows else 0.0
-        ),
+        "null_ratio_worst": (round(max(filled.values()) / rows, 3) if filled and rows else 0.0),
         "rows_carrying_warnings": warning_rows,
     }
 
@@ -104,8 +106,7 @@ def main() -> int:
         p = case / path if path else None
         if p and Path(p).is_file() and row_count:
             stats = _parquet_stats(Path(p))
-            for key in ("columns_with_nulls", "null_ratio_worst",
-                        "rows_carrying_warnings"):
+            for key in ("columns_with_nulls", "null_ratio_worst", "rows_carrying_warnings"):
                 entry.setdefault(key, 0)
                 if key == "null_ratio_worst":
                     entry[key] = max(entry[key], stats[key])
@@ -116,12 +117,9 @@ def main() -> int:
 
     # honesty metrics: recovery statuses and hash completeness
     honesty: dict[str, dict] = {}
-    for atype, field in (("carve_hit", "recovery_status"),
-                         ("file_data_hash", "hash_complete")):
+    for atype, field in (("carve_hit", "recovery_status"), ("file_data_hash", "hash_complete")):
         try:
-            vals = con.execute(
-                f'SELECT "{field}", count(*) FROM "{atype}" GROUP BY 1'
-            ).fetchall()
+            vals = con.execute(f'SELECT "{field}", count(*) FROM "{atype}" GROUP BY 1').fetchall()
         except duckdb.Error:
             continue
         if vals:
@@ -130,12 +128,31 @@ def main() -> int:
 
     # coverage: which canonical disk artifacts exist for this evidence
     disk_types = {
-        "file_record", "event_record", "usn_record", "registry_value",
-        "prefetch_entry", "amcache_entry", "shellbag_entry", "browser_history",
-        "srum_entry", "bam_entry", "task_entry", "recycle_item", "vss_snapshot",
-        "command_history", "device_mount", "mru_entry", "sam_account",
-        "wmi_subscription", "bits_job", "search_entry", "sync_trace",
-        "fw_event", "wer_report", "reparse_point", "ntfs_object_id",
+        "file_record",
+        "event_record",
+        "usn_record",
+        "registry_value",
+        "prefetch_entry",
+        "amcache_entry",
+        "shellbag_entry",
+        "browser_history",
+        "srum_entry",
+        "bam_entry",
+        "task_entry",
+        "recycle_item",
+        "vss_snapshot",
+        "command_history",
+        "device_mount",
+        "mru_entry",
+        "sam_account",
+        "wmi_subscription",
+        "bits_job",
+        "search_entry",
+        "sync_trace",
+        "fw_event",
+        "wer_report",
+        "reparse_point",
+        "ntfs_object_id",
     }
     present = set(artifact_rows)
     metrics["coverage"] = {
@@ -145,9 +162,7 @@ def main() -> int:
     con.close()
 
     if args.json:
-        Path(args.json).write_text(
-            json.dumps(metrics, indent=2, default=str), encoding="utf-8"
-        )
+        Path(args.json).write_text(json.dumps(metrics, indent=2, default=str), encoding="utf-8")
         print(f"metrics written to {args.json}")
     print(f"extractors producing artifacts: {len(per_extractor)}")
     for xid, e in sorted(per_extractor.items()):

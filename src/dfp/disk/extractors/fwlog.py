@@ -36,9 +36,7 @@ _MAX_LOG_BYTES = 64 * 1024 * 1024
 _MAX_ROWS = 50_000
 
 _TIME_RE = re.compile(r"^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})$")
-_LOCAL_PRIVATE_RE = re.compile(
-    r"^(?:10\.|127\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)"
-)
+_LOCAL_PRIVATE_RE = re.compile(r"^(?:10\.|127\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)")
 
 
 def parse_fw_log(text: str, source_path: str) -> list[dict]:
@@ -85,10 +83,13 @@ def parse_fw_log(text: str, source_path: str) -> list[dict]:
         else:
             local_ip, local_port = rec.get("dst-ip"), rec.get("dst-port")
             remote_ip, remote_port = rec.get("src-ip"), rec.get("src-port")
-        note_bits = {k: v for k, v in rec.items() if k in (
-            "size", "tcpflags", "tcpsyn", "tcpack", "tcpwin", "icmptype",
-            "icmpcode", "info"
-        ) and v not in ("-", "")}
+        note_bits = {
+            k: v
+            for k, v in rec.items()
+            if k
+            in ("size", "tcpflags", "tcpsyn", "tcpack", "tcpwin", "icmptype", "icmpcode", "info")
+            and v not in ("-", "")
+        }
 
         def _port(v: str | None) -> int | None:
             try:

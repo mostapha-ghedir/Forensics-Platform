@@ -74,8 +74,7 @@ def _usbstor_rows(reg, hive: str) -> list[dict]:
             friendly = None
             for inst in _key_children(reg, f"{base}\\{hw.name}"):
                 vals = {
-                    v.name: v.value
-                    for v in _key_values(reg, f"{base}\\{hw.name}\\{inst.name}")
+                    v.name: v.value for v in _key_values(reg, f"{base}\\{hw.name}\\{inst.name}")
                 }
                 friendly = vals.get("FriendlyName") or friendly
                 serial = inst.name
@@ -94,8 +93,11 @@ def _usbstor_rows(reg, hive: str) -> list[dict]:
                         "user_sid": None,
                         "note": (
                             "instance key last-write bounds enumeration"
-                            + ("; serial ends &0 (Windows-generated, not vendor-stamped)"
-                               if fake else "")
+                            + (
+                                "; serial ends &0 (Windows-generated, not vendor-stamped)"
+                                if fake
+                                else ""
+                            )
                         ),
                         "source_ref": f"usbstor:{hw.name}\\{serial}@{hive}",
                     }
@@ -201,9 +203,7 @@ def parse_setupapi_log(text: str) -> list[dict]:
         m = _SECTION_START_RE.match(line)
         if m and current is not None:
             try:
-                when = datetime.strptime(m.group(1), "%Y/%m/%d %H:%M:%S").replace(
-                    tzinfo=UTC
-                )
+                when = datetime.strptime(m.group(1), "%Y/%m/%d %H:%M:%S").replace(tzinfo=UTC)
             except ValueError:
                 continue
             dev = current["device_id"]
@@ -262,15 +262,9 @@ class DiskDevices:
                 if _SETUPAPI_RE.search(path):
                     fs = _tsk.open_volume_fs(img, int(row.get("volume_offset") or 0))
                     if fs is not None:
-                        blob = _tsk.read_file_bytes(
-                            fs, _tsk.tsk_path(row["path"]), _MAX_LOG_BYTES
-                        )
+                        blob = _tsk.read_file_bytes(fs, _tsk.tsk_path(row["path"]), _MAX_LOG_BYTES)
                         if blob:
-                            rows.extend(
-                                parse_setupapi_log(
-                                    blob.decode("utf-8", "replace")
-                                )
-                            )
+                            rows.extend(parse_setupapi_log(blob.decode("utf-8", "replace")))
                     continue
                 for pattern, name in _HIVE_PATTERNS:
                     if pattern.search(path) and name in ("SYSTEM", "UsrClass.dat"):
